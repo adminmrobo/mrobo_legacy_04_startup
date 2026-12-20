@@ -1,0 +1,114 @@
+{
+ "series_ko": "M-Robo 레거시 04 · startup2017",
+ "title_ko": "2017년 창업선도대학 — Money-Robo 투자비서 · 9개월 사업 기록",
+ "site_title": "startup2017 — 2017년 창업선도대학 두 편",
+ "site_url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/",
+ "ontology": {
+  "pages": [
+   {
+    "path": "startup2017/01_money_robo/index.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "startup2017/02_service_record/index.html",
+    "kg": true,
+    "export": true
+   }
+  ],
+  "files": []
+ },
+ "i18n": {
+  "langs": [
+   "ko"
+  ],
+  "pages": {
+   "ko": 3
+  },
+  "readme_langs": [
+   "ko"
+  ]
+ },
+ "languages": [
+  "ko"
+ ],
+ "items": [
+  {
+   "id": "cover_00",
+   "role": "cover",
+   "path": "startup2017/assets/img/cover_00.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "place": "startup2017 목차·포트폴리오 소분류 상자",
+   "status": "placeholder"
+  },
+  {
+   "id": "cover_01",
+   "role": "cover",
+   "path": "startup2017/assets/img/cover_01.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "place": "01편 표지·포트폴리오 카드",
+   "status": "placeholder"
+  },
+  {
+   "id": "cover_02",
+   "role": "cover",
+   "path": "startup2017/assets/img/cover_02.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "place": "02편 표지·포트폴리오 카드",
+   "status": "placeholder"
+  },
+  {
+   "id": "scene_01_investor",
+   "role": "scene",
+   "path": "startup2017/assets/img/scene_01_investor.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "place": "01편 「왜 이 서비스가 필요했나」",
+   "status": "todo"
+  },
+  {
+   "id": "scene_01_wrongword",
+   "role": "scene",
+   "path": "startup2017/assets/img/scene_01_wrongword.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "place": "01편 AI 판단 코너",
+   "status": "todo"
+  },
+  {
+   "id": "scene_02_servers",
+   "role": "scene",
+   "path": "startup2017/assets/img/scene_02_servers.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "place": "02편 2단계 두 곳 운영",
+   "status": "todo"
+  },
+  {
+   "id": "scene_02_roadshow",
+   "role": "scene",
+   "path": "startup2017/assets/img/scene_02_roadshow.webp",
+   "size": [
+    1200,
+    800
+   ],
+   "place": "02편 4단계 판로",
+   "status": "todo"
+  }
+ ]
+}

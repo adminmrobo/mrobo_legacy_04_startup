@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실</title>
+<meta name="description" content="(주)M-Robo가 2017년 창업선도대학 육성사업(창업아이템 사업화)으로 개발한 개인투자자용 투자비서 Money-Robo를 소개하고, 투자 원칙 거르기 → 이벤트 찾기 → 선별 → 한·영·중 기사 쓰기를 브라우저에서 실제로 돌아가게 다시 구현한 페이지.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서">
+<meta property="og:description" content="2017 창업선도대학 · 창업아이템 사업화. 세 조건으로 회사를 거르고, 공시에서 사건을 찾아 기사로 쓰는 과정을 직접 돌려 보세요.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.ez{display:inline-block;margin-top:6px;font-size:14px;color:#7a3fd6}
+.art{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff;margin:10px 0}
+.art h4{margin:0 0 6px;font-size:17px}
+.mail{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.mail .mh{background:var(--panel2);padding:8px 14px;font-size:13.5px;color:var(--muted)}
+.mail .mb{padding:4px 14px 12px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+table.t td.y{color:var(--good);font-weight:700}table.t td.n{color:var(--bad);font-weight:700}
+table.t tr.pass td:first-child{box-shadow:inset 4px 0 0 var(--good)}
+.tw{overflow:auto}
+.seg{display:inline-flex;border:1px solid #b9c1cc;border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;background:#fff;color:var(--ink);font-weight:600;padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=range]{width:220px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["로봇저널리즘","투자 원칙","이벤트 추출","자동 기사 작성","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="안상선">
+<meta name="dcterms.isPartOf" content="startup2017 — 2017년 창업선도대학 두 편">
+<!-- /lab-kg:head -->
+</head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 01</b>
+<nav aria-label="페이지 안 이동"><a href="#three">3줄 요약</a><a href="#project">사업 개요</a><a href="#try">서비스 체험</a><a href="#s1">1 원칙</a><a href="#s2">2 사건</a><a href="#s3">3 선별</a><a href="#s4">4 기사</a><a href="#duel">대결</a><a href="#kg">색인</a><a href="../">목차</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="연구실 식구들이 공시 서류 더미와 주식 차트 화면 앞에서 메일로 나가는 투자 리포트를 들여다보는 표지 그림"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo 레거시 04 · 2017 창업선도대학 육성사업</span>
+  <h1>투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서</h1>
+  <p class="sub">개인투자자를 위한 투자비서. 믿을 수 있는 공시 자료만 쓰고, 2,000여 개 전 종목을 살피고, 로봇저널리즘으로 쉽고 빠르게 알려 준다.</p>
+  <div class="say" data-who="doc" data-face="doc_front">2017년, 창업 2년 차에 이 서비스를 사업화 과제로 들고 갔어요. 목표는 하나였습니다. 개인투자자가 덜 실패하게 돕는 것.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">아래 체험 화면은 실제로 돌아가요. 가상 회사의 공시를 넣으면 원칙 검사부터 한·영·중 기사까지 바로 나옵니다.</div>
+  <div class="say" data-who="fly" data-face="fly_point">로봇이 쓴 투자 기사라… 숫자 하나 틀리면 그대로 손해 아니야?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">2,000개 종목을 하루에 다 훑는 건 사람이 못 하지. 빠른 쪽이 남는 장사야.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">처음 오신 분께 — 이 페이지를 3줄로</h2>
+    <ol>
+      <li><span class="tag">무엇을:</span> 기업 공시 숫자로 좋은 회사를 거르고, 눈에 띄는 변화(사건)를 찾아 기사로 써서 메일로 보내 줍니다.</li>
+      <li><span class="tag">왜 중요한가:</span> 개인투자자는 지식·시간·돈이 모자라, 쉬운 정보는 못 믿고 믿을 정보는 어렵기 때문입니다.</li>
+      <li><span class="tag">업무에서는:</span> 기자는 기사 초안을, 투자자는 매일 아침 받아 보는 맞춤 리포트를 얻습니다.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">코드나 수식을 몰라도 됩니다. 버튼을 누르고 결과를 읽기만 해도 끝까지 따라올 수 있어요.</p>
+    <details class="abbr"><summary>이 페이지의 영어 약어 풀이</summary>
+      <p>DART — 금융감독원 전자공시시스템 · KIND — 한국거래소 기업공시채널 · API — 프로그램끼리 자료를 주고받는 창구(Application Programming Interface) · %p — 퍼센트포인트, 퍼센트끼리의 차이</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>사업 개요 — 무엇을 지원받아 어디까지 만들었나</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>지원사업</h3>
+      <p><b>2017년 창업선도대학 육성사업 · 창업아이템 사업화</b><br><span class="muted">신청 분야: 기술 분야(전문기술인력)</span></p>
+      <p><b>과제</b> 로봇저널리즘 기반 개인투자자를 위한 큐레이션 서비스 <b>Money-Robo</b></p>
+      <p><b>사업 기간</b> 2017년 7월 ~ 2018년 3월</p>
+      <p><b>도달 단계</b> 시제품(서비스) 개발 완료 → 알파 테스트 → 상용 서비스 등록 준비</p>
+    </div>
+    <div class="box">
+      <h3>당시 만든 것</h3>
+      <ol>
+        <li>탐색 엔진 — 공시 수집 → 사건(이벤트) 추출 → 선별. 사건은 126개 분류로 나눔</li>
+        <li>리포팅 — 기사 관점(시점) 설정 → 기사 작성 → 메일 발송. 영업실적·지분율 기사 완성, 영문·중문 기사까지</li>
+        <li>투자 원칙 검색 — 성장성·수익성·유동성을 모두 만족하는 회사 찾기(챗봇 시연)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">이 페이지는 그 서비스를 <b>소개</b>하는 글입니다. 아래 체험 화면은 <b>당시 만들어진 처리 순서</b>(원칙 거르기 → 사건 찾기 → 선별 → 기사 쓰기)를 브라우저에서 돌아가게 다시 구현한 것입니다. 회사 이름과 숫자는 모두 교육용으로 새로 만든 가상 자료입니다.</div>
+  <div class="say" data-who="doc" data-face="doc_board">이 사업은 같은 해 빅카인즈 사업(로봇기자 가르치기)과 짝을 이룹니다. 거기서 '기사 쓰는 법'을 배웠다면, 여기서는 '누구에게 무엇을 쓸지'를 서비스로 만들었어요.</div>
+</section>
+
+<section id="cast">
+  <h2>등장인물</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="박사" width="96" height="96"><figcaption>박사 · 해설과 판정</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="조수 하루" width="96" height="96"><figcaption>조수 하루 · 실험과 숫자 발표</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="초파리 연구원" width="96" height="96"><figcaption>초파리 연구원 · 의심하는 쪽</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="주판봇" width="96" height="96"><figcaption>주판봇 · 확신하는 쪽</figcaption></figure>
+    <figure><img data-sprite="sia_smile" data-size="192" alt="인턴 시아" width="96" height="96"><figcaption>인턴 시아 · 정리</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>왜 이 서비스가 필요했나</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_investor.webp" width="1200" height="800" loading="lazy" alt="밤늦게 신문과 공시 서류 더미 앞에서 머리를 감싼 직장인 투자자에게 조수 하루가 한 장짜리 리포트를 건네는 장면" onerror="this.parentNode.hidden=true"></figure>
+  <div class="grid3">
+    <div class="box soft"><h3>① 지식이 모자람</h3><p>재무제표를 읽는 기본 지식이 없으면 공시를 봐도 무엇이 좋은 소식인지 알기 어렵습니다.</p></div>
+    <div class="box soft"><h3>② 시간이 모자람</h3><p>직장인 투자자는 정보를 모으고 분석할 여유 시간이 없습니다. 종목은 2,000개가 넘습니다.</p></div>
+    <div class="box soft"><h3>③ 돈이 모자람</h3><p>믿을 만한 유료 정보와 전문 서비스는 구독료가 비싸, 소액 투자자에게 부담이 됩니다.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>종목추천 서비스</h3><p>이해하기는 쉽지만 <b>믿을 수 없다</b>는 한계가 있습니다.</p></div>
+    <div class="box"><h3>전문 서적·공시 원문</h3><p>믿을 만하지만 <b>어렵고 시간이 많이 듭니다.</b> 중소형주 정보는 공시에만 있는 경우가 많습니다.</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">그래서 목표는 '믿을 수 있는 자료를 쉬운 말로, 빨리'였어요. 이 딜레마는 <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/01_dilemma/">빅카인즈 01편</a>에서 숫자로 더 자세히 다뤘습니다.</div>
+</section>
+
+<section id="map">
+  <h2>큰 그림 — 공시 한 건이 내 메일함의 기사가 되기까지</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>공시 자료</b>매출·이익·현금흐름·지분</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 원칙 거르기</b>세 조건을 모두 만족하나</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 사건 찾기</b>흑자전환·급증 같은 변화</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 선별</b>무엇부터 쓸지 점수 매기기</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 기사 쓰기</b>독자에 맞춰 한·영·중으로</div>
+  </div>
+  <p class="small muted">당시 설계: 탐색(엔진) 파트가 '데이터 수집 → 이벤트 추출 → 이벤트 선별'을, 리포팅 파트가 '기사 작성 관점(시점) 설정 → 기사 작성'을 맡았습니다. 1단계 원칙 거르기는 챗봇으로 우량 기업을 찾아 주는 기능이었습니다.</p>
+</section>
+
+<section id="try">
+  <h2>서비스 체험 — 가상 회사 12곳의 연간 공시 <span class="stamp real">실제 동작</span></h2>
+  <div class="panel">
+    <p class="small">회사 이름과 숫자는 모두 교육용 가상 자료입니다(단위: 억 원). 아래 1~4단계 실험 패널이 이 자료 하나로 함께 움직입니다.</p>
+    <div class="tw"><table class="t" id="mr-data"></table></div>
+  </div>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>1단계 · 세 조건으로 좋은 회사 거르기 <span class="tagline">방법: 투자 원칙 검사</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">상황 하나. 친구가 "매출이 엄청 늘었대!" 하며 어떤 회사를 추천합니다. 매출 하나만 보고 사도 될까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 매출이 늘어도 손해를 보거나, 장부상 이익만 있고 현금이 안 들어오는 회사가 있습니다.</p>
+      <p><b>앞 방법의 한계</b> 숫자 하나(매출)만 보는 종목추천은 쉽지만 함정에 빠지기 쉽습니다.</p>
+      <p><b>해법</b> 세 조건을 <b>모두</b> 만족해야 통과시킵니다. ① 성장성: 매출이 늘었나 ② 수익성: 본업에서 이익(영업이익)을 냈나 ③ 유동성: 실제 현금(영업활동 현금흐름)이 들어왔나.</p>
+      <p class="muted">쉽게 말하면, 가게를 고를 때 손님이 늘었는지, 남는 게 있는지, 금고에 돈이 실제로 쌓이는지를 다 보는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">"매출 증가율"이라는 말만 들어도 머리가 하얘져요. 어떻게 계산해요?</div>
+      <p><b>학교 수학으로 보면</b> 비율과 백분율 단원이에요.</p>
+      <div class="formula">증가율(%) = (올해 − 작년) ÷ 작년 × 100</div>
+      <table><tr><th>조각</th><th>읽는 법</th><th>뜻</th></tr>
+        <tr><td>올해 − 작년</td><td>늘어난 양</td><td>얼마나 더 팔았나</td></tr>
+        <tr><td>÷ 작년</td><td>작년으로 나누기</td><td>작년에 비해 몇 배만큼 늘었나</td></tr>
+        <tr><td>× 100</td><td>백 곱하기</td><td>퍼센트로 바꾸기</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 가람소재 매출: 작년 410억 → 올해 560억</p>
+      <p>(560 − 410) ÷ 410 × 100 = 150 ÷ 410 × 100 ≈ <b>36.6%</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">150억이 늘었는데, 작년의 3분의 1쯤이니까 36.6%군요. 표에서 같은 값이 나오는지 볼게요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>중고차를 살 때 겉모습(매출), 연비(이익), 실제 주행 기록(현금)을 모두 확인하는 것과 같습니다.</div><div><b>투자 리포트에서는</b>세 조건을 통과한 회사만 '우량 후보'로 표시하고, 떨어진 조건을 함께 알려 줍니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">새봄화장품은 매출이 57% 늘고 영업이익도 흑자인데, 왜 떨어질까요?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">매출 57%면 볼 것도 없지. 조건 하나쯤 빼자고.</div>
+    <div class="say" data-who="fly" data-face="fly_point">현금 항목을 봐. 이익은 났다는데 돈이 안 들어왔잖아. 아래 조건 상자를 끄고 켜 봐.</div>
+    <div class="say" data-who="asst" data-face="asst_report">세 조건을 모두 켠 결과예요. 성장 기준선도 움직일 수 있어요.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ① 투자 원칙 검사</h3>
+    <div class="row"><label><input type="checkbox" id="c1" checked> ① 성장성</label><label><input type="checkbox" id="c2" checked> ② 수익성</label><label><input type="checkbox" id="c3" checked> ③ 유동성</label></div>
+    <div class="row"><label for="gth" class="small">매출 증가율 기준선</label><input type="range" id="gth" min="0" max="30" step="5" value="0"><b id="gth-v">0%</b> 초과</div>
+    <div id="mr-filter" aria-live="polite"></div>
+  </div>
+  <p><b>풀이</b> 세 조건을 모두 켜면 12곳 가운데 <b id="pass-n">–</b>곳이 남습니다. 조건을 하나 끌 때마다 통과하는 회사가 늘어나는 것을 보세요. 늘어난 회사가 바로 그 조건이 걸러 주던 함정입니다.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">이 숫자는 업무에서 이런 뜻이에요. "통과"는 '살 만하다'가 아니라 '더 들여다볼 만하다'입니다. 주가가 이미 비싼지는 이 검사가 보지 않아요.</div>
+  <div class="limit"><b>이 단계의 한계</b> 1년치 숫자만 봅니다. 한 해 반짝 좋았던 회사도 통과합니다. 당시 서비스도 여러 해 추세를 함께 보여 주는 쪽으로 고쳐 갔습니다. 여기서는 단순하게 봤어요.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 이익은 났지만 영업활동 현금흐름이 마이너스라 ③ 유동성에서 떨어져요." data-no="표의 마지막 숫자, 현금흐름을 다시 보세요.">
+    <p class="q">확인 퀴즈 — 새봄화장품이 떨어진 조건은?</p>
+    <div class="opts"><button data-k="a">① 성장성</button><button data-k="b">② 수익성</button><button data-k="c">③ 유동성</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">다음 단계와의 연결 — 좋은 회사를 골랐으면, 이제 '오늘 알려 줄 만한 일'이 생긴 회사를 찾을 차례입니다.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>2단계 · 공시에서 '사건' 찾기 <span class="tagline">방법: 이벤트 추출 규칙</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">상황 하나. 하루에도 공시가 수백 건 올라옵니다. 기자는 그중 무엇을 '뉴스'라고 부를까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 숫자가 조금 바뀐 공시는 뉴스가 아닙니다. 독자가 알아야 할 건 '큰 변화'입니다.</p>
+      <p><b>앞 방법의 한계</b> 1단계는 좋은 회사를 고를 뿐, 오늘 무슨 일이 있었는지는 말해 주지 않습니다.</p>
+      <p><b>해법</b> 변화의 종류마다 규칙을 정해 '사건(이벤트)'으로 이름을 붙입니다. 당시에는 126개 분류를 만들었고, 여기서는 대표 6개를 씁니다.</p>
+      <p class="muted">쉽게 말하면, 체온계가 37.5도를 넘을 때만 '발열'이라고 적는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">지분이 25%에서 27.6%가 되면 몇 % 늘어난 거예요? 2.6%요?</div>
+      <p><b>학교 수학으로 보면</b> 백분율의 차이와 비율의 차이를 구별하는 문제예요.</p>
+      <div class="formula">퍼센트포인트(%p) = 올해 % − 작년 %</div>
+      <table><tr><th>규칙</th><th>사건 이름</th></tr>
+        <tr><td>영업이익 0 이하 → 0 초과</td><td>흑자전환</td></tr>
+        <tr><td>영업이익 0 초과 → 0 이하</td><td>적자전환</td></tr>
+        <tr><td>매출 증가율 30% 이상 / −30% 이하</td><td>매출 급증 / 급감</td></tr>
+        <tr><td>영업이익 증가율 50% 이상(둘 다 흑자)</td><td>영업이익 급증</td></tr>
+        <tr><td>최대주주 지분 1%p 이상 변동</td><td>지분 변동</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b> 자연에너지 최대주주 지분: 25.0% → 27.6%</p>
+      <p>차이: 27.6 − 25.0 = <b>2.6%p</b><br>비율로는: 2.6 ÷ 25.0 × 100 = <b>10.4%</b> 늘어남</p>
+      <div class="say" data-who="asst" data-face="asst_spark">둘 다 맞는 숫자인데 뜻이 다르네요. 기사에서는 2.6%p라고 써야 헷갈리지 않겠어요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>시험 점수가 60점에서 66점이 되면 '6점 올랐다'와 '10% 올랐다'가 둘 다 맞지만 듣는 사람 느낌은 다릅니다.</div><div><b>증권 기사에서는</b>지분·금리·점유율처럼 원래 %인 값은 %p로, 매출·이익처럼 금액인 값은 %로 씁니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">급증 기준을 30%에서 10%로 낮추면 어떻게 될까요?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">사건이 많을수록 기사도 많지. 기준은 낮을수록 좋아.</div>
+    <div class="say" data-who="fly" data-face="fly_point">작은 변화까지 다 '급증'이라 부르면 독자가 믿을까? 기준선을 움직여서 사건 수를 봐.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ② 사건 목록</h3>
+    <div class="row"><label for="evth" class="small">매출 급증·급감 기준</label><input type="range" id="evth" min="10" max="50" step="5" value="30"><b id="evth-v">30%</b></div>
+    <div id="mr-events" aria-live="polite"></div>
+  </div>
+  <p><b>풀이</b> 기준을 낮추면 사건 수가 늘지만, 새로 잡히는 것은 대개 작은 변화입니다. 사건이 너무 많으면 3단계 선별이 더 중요해집니다.</p>
+  <div class="limit"><b>이 단계의 한계</b> 규칙에 없는 변화는 놓칩니다. 소송·공급 계약처럼 숫자가 아닌 공시는 따로 규칙을 만들어야 했습니다. 126개 분류가 필요했던 이유입니다.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 금리·지분처럼 원래 %인 값의 차이는 %p로 써요." data-no="'퍼센트끼리의 차이'는 무엇이라고 불렀죠?">
+    <p class="q">확인 퀴즈 — 기준금리가 3%에서 3.5%가 됐다. 기사에 맞는 표현은?</p>
+    <div class="opts"><button data-k="a">0.5% 올랐다</button><button data-k="b">0.5%p 올랐다</button><button data-k="c">50% 올랐다</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">다음 단계와의 연결 — 사건을 찾았으니, 지면(메일 한 통)에 무엇부터 실을지 순서를 정합니다.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>3단계 · 무엇부터 알릴지 점수 매기기 <span class="tagline">방법: 선별 점수(스코어링)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">상황 하나. 메일 한 통에 기사 네 건만 담을 수 있습니다. 사건이 열두 건이면 무엇을 뺄까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 사건마다 무게가 다릅니다. 흑자전환과 작은 지분 변동을 같은 줄에 세울 수는 없습니다.</p>
+      <p><b>앞 방법의 한계</b> 2단계는 사건 이름만 붙일 뿐 순서를 정하지 않습니다.</p>
+      <p><b>해법</b> 사건 종류마다 무게를 주고, 변화 크기를 곱해 점수를 냅니다. 당시에는 무게와 우선순위를 사용자 인터뷰와 시장 테스트로 고쳐 나갔습니다.</p>
+      <p class="muted">쉽게 말하면, 응급실이 환자를 '얼마나 위급한가 × 얼마나 심한가'로 줄 세우는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">무게 곱하기 크기… 곱셈 하나인데 왜 이렇게 긴장되죠?</div>
+      <p><b>학교 수학으로 보면</b> 일차함수 y = a·x 꼴이에요. a가 무게, x가 변화 크기입니다.</p>
+      <div class="formula">선별 점수 = 무게 × 변화 크기(%) ÷ 10</div>
+      <table><tr><th>사건</th><th>무게</th></tr>
+        <tr><td>흑자전환·적자전환</td><td>3 (변화 크기는 100으로 봄)</td></tr>
+        <tr><td>매출 급증·급감, 영업이익 급증</td><td>2</td></tr>
+        <tr><td>지분 변동</td><td>1.5 (1%p를 20으로 환산)</td></tr></table>
+      <p><b>숫자로 한 번 해 보기</b></p>
+      <p>가람소재 흑자전환: 3 × 100 ÷ 10 = <b>30</b><br>새봄화장품 매출 급증(57.1%): 2 × 57.1 ÷ 10 ≈ <b>11.4</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">흑자전환이 거의 세 배 점수네요. 변화 크기는 100에서 멈추게 해서, 한 사건이 혼자 너무 커지지 않게 했군요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>할 일 목록을 '중요도 × 급한 정도'로 정렬하는 것과 같습니다.</div><div><b>뉴스룸에서는</b>데스크가 오늘 지면에 올릴 기사 순서를 정하는 일을 숫자로 옮긴 것입니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">흑자전환 무게를 3에서 1로 낮추면 순위가 어떻게 바뀔까요?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">무게는 내가 정하면 돼. 순위야 금방 다시 뽑지.</div>
+    <div class="say" data-who="fly" data-face="fly_point">무게를 바꾸면 메일에 실리는 회사가 통째로 바뀌어. 슬라이더 움직이고 위 네 줄을 봐.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ③ 선별 순위 (위 네 건이 오늘 메일에 실림)</h3>
+    <div class="row"><label for="w-turn" class="small">흑자·적자전환 무게</label><input type="range" id="w-turn" min="1" max="4" step="0.5" value="3"><b id="w-turn-v">3</b></div>
+    <div id="mr-rank" aria-live="polite"></div>
+  </div>
+  <p><b>풀이</b> 무게는 '우리 독자가 무엇을 더 중요하게 여기는가'에 대한 가정입니다. 숫자처럼 보이지만 사람의 판단이 들어 있습니다.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">이 숫자는 업무에서 이런 뜻이에요. 점수 30은 '30% 확률'이 아니라 '오늘 메일의 맨 위 자리'라는 순서 정보일 뿐입니다.</div>
+  <div class="limit"><b>이 단계의 한계</b> 무게를 누가, 어떻게 정했는지 독자는 모릅니다. 그래서 당시에도 설문과 시장 테스트로 무게를 다시 맞췄습니다(02편).</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 2 × 40 ÷ 10 = 8이에요." data-no="무게 2 × 변화 크기 40 ÷ 10을 계산해 보세요.">
+    <p class="q">확인 퀴즈 — 매출이 40% 급증한 사건의 선별 점수는?</p>
+    <div class="opts"><button data-k="a">8</button><button data-k="b">80</button><button data-k="c">40</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">다음 단계와의 연결 — 실을 사건이 정해졌으니, 누구에게 어떤 말로 쓸지 정합니다.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>4단계 · 독자에 맞춰 기사 쓰기 <span class="tagline">방법: 관점 설정 + 틀 채우기</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">상황 하나. 같은 흑자전환 소식을 증권 기자와 투자 초보에게 똑같이 보내도 될까요?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> 기자는 숫자만 빨리 원하고, 초보 투자자는 그 숫자가 무슨 뜻인지 알고 싶어 합니다.</p>
+      <p><b>앞 방법의 한계</b> 사람이 독자별로 따로 쓰면 2,000개 종목을 따라갈 수 없습니다.</p>
+      <p><b>해법</b> 사건마다 문장 틀을 만들어 두고 숫자를 채웁니다. 먼저 관점(누구에게, 어느 기간과 비교해)을 정하고, 초보 관점이면 풀이 문장을 덧붙입니다. 같은 틀을 영어·중국어로도 만들었습니다.</p>
+      <p class="muted">쉽게 말하면, 같은 일기예보를 어린이 방송과 뉴스 방송이 다른 말로 전하는 것과 같아요.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">틀에 숫자를 넣는 거면 계산할 게 없지 않아요?</div>
+      <p><b>학교 수학으로 보면</b> 함수의 대입이에요. 틀 f(회사, 사건)에 값을 넣으면 문장이 나옵니다.</p>
+      <div class="formula">기사 = 틀(사건 종류, 관점, 언어) ← 회사 숫자 대입</div>
+      <p><b>숫자로 한 번 해 보기</b> 틀 「{회사}의 영업이익이 지난해 {작년} 원에서 올해 {올해} 원으로 흑자로 돌아섰다.」에 가람소재(−12억, 8억)를 넣으면</p>
+      <p>「가람소재의 영업이익이 지난해 <b>-12억</b> 원에서 올해 <b>8억</b> 원으로 흑자로 돌아섰다.」</p>
+      <div class="say" data-who="asst" data-face="asst_spark">계산은 없는데, 어느 틀을 고르느냐가 핵심이네요. 틀을 잘못 고르면 이상한 문장이 나오겠어요.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>일상으로 치면</b>문자 알림 "OO님, 택배가 OO시에 도착합니다"처럼 빈 곳에 이름과 시간만 바꿔 넣는 것과 같습니다.</div><div><b>투자 리포트에서는</b>매일 아침 구독자 메일함에 '내 관심 종목' 기사만 골라 보냅니다.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">한국어 틀을 영어로 바꿀 때 무엇이 가장 조심스러울까요?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">번역기 돌리면 끝이지. 단어만 바꾸면 돼.</div>
+    <div class="say" data-who="fly" data-face="fly_point">'억'은 영어에 없는 단위야. 영어판에서 금액이 어떻게 바뀌는지 확인해 봐.</div>
+    <div class="say" data-who="asst" data-face="asst_report">영어판은 10억 원 단위(billion)로 바꿔 쓰게 했어요. 8억은 0.8 billion이에요.</div>
+  </div>
+  <div class="panel"><h3>실험 패널 ④ 오늘 아침 메일</h3>
+    <div class="row"><span class="small"><b>관점</b></span><div class="seg" id="v-seg"><button aria-pressed="true" data-v="easy">초보 투자자</button><button aria-pressed="false" data-v="pro">증권 기자</button></div>
+      <span class="small"><b>언어</b></span><div class="seg" id="l-seg"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="zh">中文</button></div></div>
+    <div id="mr-mail" aria-live="polite"></div>
+  </div>
+  <p><b>풀이</b> 3단계에서 고른 네 건이 그대로 기사가 됩니다. 관점을 바꾸면 풀이 문장이 붙거나 빠지고, 언어를 바꾸면 단위 표기까지 바뀝니다.</p>
+
+  <div class="aicheck" id="ai-check">
+    <b>AI 판단 코너 — 로봇기자 1차 버전의 문장을 검사해 보세요</b>
+    <figure class="scene"><img src="../assets/img/scene_01_wrongword.webp" width="1200" height="800" loading="lazy" alt="초파리 연구원이 돋보기로 출력된 기사 한 줄을 들여다보고 주판봇이 땀을 흘리는 장면" onerror="this.parentNode.hidden=true"></figure>
+    <p>초기 버전은 모든 이익 변화를 같은 증가율 틀로 썼습니다. 아래는 그 틀이 가람소재에 대해 쓴 문장입니다.</p>
+    <div class="art" id="bug-art"></div>
+    <div class="say" data-who="robo" data-face="robo_coin">계산은 공식대로 했어. 틀린 데 없지?</div>
+    <p class="q"><b>질문</b> 이 문장에서 이상한 곳은?</p>
+    <div class="quiz" data-answer="b" data-ok="맞아요. 작년 값이 음수(손실)이면 증가율 공식이 뜻을 잃어요. −166.7%가 '증가'라니, 숫자도 말도 틀렸죠. 그래서 흑자전환이라는 별도 사건과 틀을 만든 거예요." data-no="작년 영업이익의 부호(+, −)를 보세요. 음수로 나누면 어떻게 될까요?">
+      <div class="opts"><button data-k="a">회사 이름이 틀렸다</button><button data-k="b">손실에서 이익으로 바뀐 것을 증가율로 계산했다</button><button data-k="c">금액 단위가 빠졌다</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">공식대로 계산했다고 맞는 건 아니야. 기준이 되는 숫자가 음수면 퍼센트는 쓰면 안 돼.</div>
+    <div class="say" data-who="doc" data-face="doc_judge">AI나 프로그램이 낸 문장도 '가정이 맞나, 숫자가 그럴듯한가'를 꼭 물어야 합니다. 이 함정은 <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/03_newsbot/">빅카인즈 03편</a>의 1·2·3차 봇 비교에서도 나옵니다.</div>
+  </div>
+
+  <div class="limit"><b>이 단계의 한계</b> 틀에 없는 사건은 쓸 수 없고, 문장이 늘 비슷합니다. 대신 원문 숫자에 없는 말을 지어내지 않는다는 장점이 있습니다.</div>
+  <details class="code"><summary>당시 코드의 생각으로 보면 (몰라도 됩니다)</summary>
+    <pre>if prev_op &lt;= 0 &lt; cur_op: template = "흑자전환"</pre><p>작년이 0 이하이고 올해가 0보다 크면 증가율 대신 흑자전환 틀을 쓴다는 뜻이에요.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 틀은 정해진 숫자만 채우니 없는 사실을 지어내지 않아요." data-no="틀 채우기는 문장 모양이 정해져 있어요. 그 덕분에 생기는 장점은?">
+    <p class="q">확인 퀴즈 — 틀 채우기 방식의 가장 큰 장점은?</p>
+    <div class="opts"><button data-k="a">문장이 매번 새롭다</button><button data-k="b">원문 숫자에 없는 말을 지어내지 않는다</button><button data-k="c">어떤 공시든 다 쓸 수 있다</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>대결 — 오늘 메일의 네 자리, 누구 것을 실을까?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="초파리 연구원" width="120" height="120"><div><b>초파리 연구원</b><br><span class="small">이름 있는 큰 회사부터</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="주판봇" width="120" height="120"><div><b>주판봇</b><br><span class="small">선별 점수 높은 순</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">독자는 아는 회사 소식을 읽어. 시가총액 큰 회사 네 곳이면 안전하지.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">큰 회사는 오늘 별일 없어. 변화가 큰 곳에 걸어야 수익이 나지.</div>
+    <p class="small muted">채점 기준: 가상 회사 12곳 가운데 '큰 변화'(흑자·적자전환, 매출 ±30% 이상, 영업이익 50% 이상 증가)가 생긴 곳을 네 자리에 몇 곳 담았나. 함께 중소형주를 몇 곳 담았는지도 셉니다.</p>
+    <button id="d-run">결과 보기</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>정리</h2>
+  <div class="box">
+    <ol>
+      <li>성장성·수익성·유동성 세 조건을 모두 만족하는 회사를 거릅니다(1단계).</li>
+      <li>공시 숫자에서 흑자전환·급증 같은 사건을 규칙으로 찾고(2단계), 무게 × 변화 크기로 순서를 정합니다(3단계).</li>
+      <li>독자 관점과 언어를 정해 틀에 숫자를 채워 기사를 쓰고, 메일로 보냅니다(4단계).</li>
+    </ol>
+    <p><b>이 숫자는 업무에서 이런 뜻</b> — 이 서비스가 주는 것은 '살 종목'이 아니라 '들여다볼 이유'입니다. 투자 판단과 책임은 투자자에게 있습니다.</p>
+  </div>
+  <div class="box soft">
+    <h3>사업 이후 — 다음 편으로</h3>
+    <p>이 서비스를 9개월 동안 실제로 돌려 5,000여 건의 기사를 자동으로 만들고, 기자에게 보내 테스트하고, 바다 건너 판로까지 두드려 본 기록이 02편입니다.</p>
+    <p><a class="btn" href="../02_service_record/">02편 · 만들고, 돌리고, 팔아 본 9개월 보기</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>아웃트로</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">투자비서의 핵심은 '많이'가 아니라 '골라서'입니다. 원칙으로 거르고, 사건으로 고르고, 독자에 맞춰 씁니다.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">변화 큰 순으로 건 판, 이번엔 남았지. 그래도 음수로 나눈 그 문장은… 본전도 못 찾았다.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">큰 회사만 보면 오늘 뉴스를 놓친다는 건 인정. 대신 숫자 검사는 계속 내가 맡을게.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">다음 편에서는 이 서비스를 실제로 돌리고, 테스트하고, 팔아 본 이야기를 해요.</div>
+  <div class="say" data-who="sia" data-face="sia_smile">여기까지 정리하면 네 단계예요. 거르고, 찾고, 고르고, 쓰고. 수고하셨어요.</div>
+</section>
+
+<section id="kg-table">
+  <h2>이 페이지의 개념</h2>
+  <table class="t">
+    <tr><th>개념</th><th>이 페이지에서</th><th>이어지는 개념</th></tr>
+    <tr><td>증가율·백분율</td><td>1단계 성장성</td><td>연평균 성장률</td></tr>
+    <tr><td>영업활동 현금흐름</td><td>1단계 유동성</td><td>현금흐름표, 이익의 질</td></tr>
+    <tr><td>퍼센트포인트</td><td>2단계 지분 변동</td><td>금리·점유율 보도</td></tr>
+    <tr><td>규칙 기반 이벤트 추출</td><td>2단계 사건 목록</td><td>이상 탐지, 사건 연구</td></tr>
+    <tr><td>가중 점수(스코어링)</td><td>3단계 선별 순위</td><td>추천 시스템, 개인화</td></tr>
+    <tr><td>템플릿 기반 자연어 생성</td><td>4단계 기사 쓰기</td><td>생성형 요약, 환각 점검</td></tr>
+  </table>
+  <div class="hashtags"><span>#창업선도대학</span><span>#창업아이템사업화</span><span>#MoneyRobo</span><span>#투자비서</span><span>#로봇저널리즘</span><span>#흑자전환</span><span>#퍼센트포인트</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념과 방법을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__01_money_robo__index", "nodes": [{"id": "lab:concept/growth-rate", "type": "Concept", "label": {"ko": "증가율", "en": "growth rate"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "definition": {"ko": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다."}}, {"id": "lab:concept/operating-cash-flow", "type": "Concept", "label": {"ko": "영업활동 현금흐름", "en": "operating cash flow"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다."}}, {"id": "lab:concept/percentage-point", "type": "Concept", "label": {"ko": "퍼센트포인트", "en": "percentage point"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p."}}, {"id": "lab:concept/event-extraction", "type": "Concept", "label": {"ko": "규칙 기반 이벤트 추출", "en": "rule-based event extraction"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "data"], "match": [], "definition": {"ko": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일."}}, {"id": "lab:concept/weighted-scoring", "type": "Concept", "label": {"ko": "가중 점수", "en": "weighted scoring"}, "page": "startup2017__01_money_robo__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "biz"], "match": [], "definition": {"ko": "사건 무게 × 변화 크기로 우선순위를 정하는 방법."}}, {"id": "lab:concept/template-nlg", "type": "Concept", "label": {"ko": "템플릿 기반 자연어 생성", "en": "template-based NLG"}, "page": "startup2017__01_money_robo__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "genai"], "match": [], "definition": {"ko": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법."}}, {"id": "lab:topic/financial-ratios", "type": "Topic", "label": {"ko": "재무비율 분석", "en": "Financial ratio analysis"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/information-extraction", "type": "Topic", "label": {"ko": "정보 추출", "en": "Information extraction"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/recommender-systems", "type": "Topic", "label": {"ko": "추천 시스템", "en": "Recommender systems"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/robot-journalism", "type": "Topic", "label": {"ko": "로봇저널리즘", "en": "Robot journalism"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/growth-rate", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/operating-cash-flow", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/percentage-point", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/event-extraction", "p": "lab:broader", "o": "lab:topic/information-extraction", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/weighted-scoring", "p": "lab:broader", "o": "lab:topic/recommender-systems", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/template-nlg", "p": "lab:broader", "o": "lab:topic/robot-journalism", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/01", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/growth-rate"}, {"@id": "lab:concept/operating-cash-flow"}, {"@id": "lab:concept/percentage-point"}, {"@id": "lab:concept/event-extraction"}, {"@id": "lab:concept/weighted-scoring"}, {"@id": "lab:concept/template-nlg"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/growth-rate", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "증가율", "@language": "ko"}, {"@value": "growth rate", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/operating-cash-flow", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "영업활동 현금흐름", "@language": "ko"}, {"@value": "operating cash flow", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/percentage-point", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "퍼센트포인트", "@language": "ko"}, {"@value": "percentage point", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/event-extraction", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "규칙 기반 이벤트 추출", "@language": "ko"}, {"@value": "rule-based event extraction", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/information-extraction"}]}, {"@id": "lab:concept/weighted-scoring", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "가중 점수", "@language": "ko"}, {"@value": "weighted scoring", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/recommender-systems"}]}, {"@id": "lab:concept/template-nlg", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "템플릿 기반 자연어 생성", "@language": "ko"}, {"@value": "template-based NLG", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/robot-journalism"}]}, {"@id": "lab:topic/financial-ratios", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "재무비율 분석", "@language": "ko"}, {"@value": "Financial ratio analysis", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/information-extraction", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "정보 추출", "@language": "ko"}, {"@value": "Information extraction", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/recommender-systems", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "추천 시스템", "@language": "ko"}, {"@value": "Recommender systems", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/robot-journalism", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "로봇저널리즘", "@language": "ko"}, {"@value": "Robot journalism", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "number": "01", "series": "startup2017 — 2017년 창업선도대학 두 편", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/growth-rate", "lab:concept/operating-cash-flow", "lab:concept/percentage-point", "lab:concept/event-extraction", "lab:concept/weighted-scoring", "lab:concept/template-nlg"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0."}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>글 · 안상선 (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · (주)M-Robo 대표</p>
+  <p class="privacy">원래 사업 문서에 있던 연락처, 사업장 주소, 구성원 이름·생년월일, 사업비·지원금, 매출·투자·재무, 고용 인원, 지식재산권 출원 번호, 거래처 이름 같은 정보는 이 페이지에 싣지 않았습니다. 회사 이름과 숫자는 교육용 가상 자료이며 실제 기업과 관계없고, 투자 권유가 아닙니다.</p>
+  <p class="small"><a href="../">startup2017 목차</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">GitHub 저장소</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="moneyrobo.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

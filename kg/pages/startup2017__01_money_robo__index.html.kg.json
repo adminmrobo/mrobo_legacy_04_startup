@@ -1,0 +1,260 @@
+{
+ "version": "1.0",
+ "page": "startup2017__01_money_robo__index",
+ "nodes": [
+  {
+   "id": "lab:concept/growth-rate",
+   "type": "Concept",
+   "label": {
+    "ko": "증가율",
+    "en": "growth rate"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#s1",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats",
+    "biz"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다."
+   }
+  },
+  {
+   "id": "lab:concept/operating-cash-flow",
+   "type": "Concept",
+   "label": {
+    "ko": "영업활동 현금흐름",
+    "en": "operating cash flow"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#s1",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "biz"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다."
+   }
+  },
+  {
+   "id": "lab:concept/percentage-point",
+   "type": "Concept",
+   "label": {
+    "ko": "퍼센트포인트",
+    "en": "percentage point"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#s2",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p."
+   }
+  },
+  {
+   "id": "lab:concept/event-extraction",
+   "type": "Concept",
+   "label": {
+    "ko": "규칙 기반 이벤트 추출",
+    "en": "rule-based event extraction"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#s2",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "ai",
+    "data"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일."
+   }
+  },
+  {
+   "id": "lab:concept/weighted-scoring",
+   "type": "Concept",
+   "label": {
+    "ko": "가중 점수",
+    "en": "weighted scoring"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#s3",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "data",
+    "biz"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "사건 무게 × 변화 크기로 우선순위를 정하는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/template-nlg",
+   "type": "Concept",
+   "label": {
+    "ko": "템플릿 기반 자연어 생성",
+    "en": "template-based NLG"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#s4",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "ai",
+    "genai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법."
+   }
+  },
+  {
+   "id": "lab:topic/financial-ratios",
+   "type": "Topic",
+   "label": {
+    "ko": "재무비율 분석",
+    "en": "Financial ratio analysis"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/descriptive-stats",
+   "type": "Topic",
+   "label": {
+    "ko": "기술통계",
+    "en": "Descriptive statistics"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/information-extraction",
+   "type": "Topic",
+   "label": {
+    "ko": "정보 추출",
+    "en": "Information extraction"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/recommender-systems",
+   "type": "Topic",
+   "label": {
+    "ko": "추천 시스템",
+    "en": "Recommender systems"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/robot-journalism",
+   "type": "Topic",
+   "label": {
+    "ko": "로봇저널리즘",
+    "en": "Robot journalism"
+   },
+   "page": "startup2017__01_money_robo__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/growth-rate",
+   "p": "lab:broader",
+   "o": "lab:topic/financial-ratios",
+   "anchor": "#s1",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/operating-cash-flow",
+   "p": "lab:broader",
+   "o": "lab:topic/financial-ratios",
+   "anchor": "#s1",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/percentage-point",
+   "p": "lab:broader",
+   "o": "lab:topic/descriptive-stats",
+   "anchor": "#s2",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/event-extraction",
+   "p": "lab:broader",
+   "o": "lab:topic/information-extraction",
+   "anchor": "#s2",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/weighted-scoring",
+   "p": "lab:broader",
+   "o": "lab:topic/recommender-systems",
+   "anchor": "#s3",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/template-nlg",
+   "p": "lab:broader",
+   "o": "lab:topic/robot-journalism",
+   "anchor": "#s4",
+   "confidence": "medium"
+  }
+ ]
+}

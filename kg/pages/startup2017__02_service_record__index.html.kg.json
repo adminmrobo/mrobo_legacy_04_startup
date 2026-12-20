@@ -1,0 +1,273 @@
+{
+ "version": "1.0",
+ "page": "startup2017__02_service_record__index",
+ "nodes": [
+  {
+   "id": "lab:concept/mean-throughput",
+   "type": "Concept",
+   "label": {
+    "ko": "하루 평균 생산량",
+    "en": "daily throughput"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#s1",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건."
+   }
+  },
+  {
+   "id": "lab:concept/independent-events",
+   "type": "Concept",
+   "label": {
+    "ko": "독립 사건의 곱셈 법칙",
+    "en": "multiplication rule for independent events"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#s2",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats",
+    "math"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱."
+   }
+  },
+  {
+   "id": "lab:concept/redundancy",
+   "type": "Concept",
+   "label": {
+    "ko": "이중화",
+    "en": "redundancy"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#s2",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "data"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계."
+   }
+  },
+  {
+   "id": "lab:concept/margin-of-error",
+   "type": "Concept",
+   "label": {
+    "ko": "오차범위",
+    "en": "margin of error"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#s3",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다."
+   }
+  },
+  {
+   "id": "lab:concept/sampling-bias",
+   "type": "Concept",
+   "label": {
+    "ko": "표본 편향",
+    "en": "sampling bias"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#ai-check",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등."
+   }
+  },
+  {
+   "id": "lab:concept/unit-economics",
+   "type": "Concept",
+   "label": {
+    "ko": "단위 경제성",
+    "en": "unit economics"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#s4",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "biz"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법."
+   }
+  },
+  {
+   "id": "lab:topic/descriptive-stats",
+   "type": "Topic",
+   "label": {
+    "ko": "기술통계",
+    "en": "Descriptive statistics"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/probability",
+   "type": "Topic",
+   "label": {
+    "ko": "확률",
+    "en": "Probability"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/availability",
+   "type": "Topic",
+   "label": {
+    "ko": "가용성",
+    "en": "Availability"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/confidence-interval",
+   "type": "Topic",
+   "label": {
+    "ko": "신뢰구간",
+    "en": "Confidence intervals"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/survey-design",
+   "type": "Topic",
+   "label": {
+    "ko": "표본 설계",
+    "en": "Survey design"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  },
+  {
+   "id": "lab:topic/business-model",
+   "type": "Topic",
+   "label": {
+    "ko": "사업 모델",
+    "en": "Business models"
+   },
+   "page": "startup2017__02_service_record__index",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/mean-throughput",
+   "p": "lab:broader",
+   "o": "lab:topic/descriptive-stats",
+   "anchor": "#s1",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/independent-events",
+   "p": "lab:broader",
+   "o": "lab:topic/probability",
+   "anchor": "#s2",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/redundancy",
+   "p": "lab:broader",
+   "o": "lab:topic/availability",
+   "anchor": "#s2",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/margin-of-error",
+   "p": "lab:broader",
+   "o": "lab:topic/confidence-interval",
+   "anchor": "#s3",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sampling-bias",
+   "p": "lab:broader",
+   "o": "lab:topic/survey-design",
+   "anchor": "#ai-check",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/unit-economics",
+   "p": "lab:broader",
+   "o": "lab:topic/business-model",
+   "anchor": "#s4",
+   "confidence": "medium"
+  }
+ ]
+}

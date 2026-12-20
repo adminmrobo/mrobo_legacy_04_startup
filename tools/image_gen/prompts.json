@@ -1,0 +1,126 @@
+{
+ "_guide": "startup2017 그림 요청서. style + 캐릭터 고정 외형(characters) + 장면(scene)을 이어 붙여 한 장씩 요청한다. refs = 함께 올릴 참고 그림. 그림 안 글자 금지.",
+ "style": "Detailed 16-bit SNES-era RPG pixel art drawn directly at high resolution with tiny, dense pixels; faces, hands and props finely detailed; crisp outlines, limited warm palette; bright clean white laboratory background. Absolutely no text, no letters, no numbers, no logos, no watermarks, no UI captions. Keep every character exactly as in the reference images.",
+ "characters": {
+  "doc": "the professor: chibi scientist, thin teal rectangular glasses, spiky black hair with one white streak, small ponytail at the back, white lab coat over black vest and tie",
+  "asst": "assistant Haru: girl researcher, long pink hair with two round buns and a navy streak, blue eyes, white lab coat over lavender hoodie, jeans",
+  "fly": "the fruit fly researcher: anthropomorphic fruit fly, black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat over a black vest, black gloves, transparent wings",
+  "robo": "Jupanbot: boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes and mouth, short antenna topped with a red-brown abacus bead, gray segmented arms, two small tank treads, holding a wooden abacus",
+  "sia": "intern Sia: calm girl maid intern, long straight jet-black hair with side-swept bangs, no headdress, gray eyes, small silver drop earrings, charcoal-black long-sleeved maid dress, large gray bow, long white frilled apron",
+  "moa": "intern Moa: gentle girl maid intern, long ash-beige wavy hair, white frilled maid headband with a ribbon over the left ear, amber-brown eyes, red and navy plaid bow tie, camel knit cardigan, white frilled apron, black skirt"
+ },
+ "items": [
+  {
+   "id": "cover_00",
+   "role": "cover",
+   "out": "startup2017/assets/img/cover_00.webp",
+   "target": [
+    1600,
+    900
+   ],
+   "max_kb": 220,
+   "cast": [
+    "doc",
+    "asst",
+    "robo",
+    "fly",
+    "sia",
+    "moa"
+   ],
+   "scene": "Wide 16:9 hero illustration. A small, cozy 2017 startup office inside a bank fintech lab: two desks, a whiteboard with blank sticky notes, a server rack blinking in the corner. Above the team a large monitor shows a rising candlestick stock chart, and small white envelope icons fly out of the monitor like a flock of paper birds toward the viewer. The six lab members stand in a row in front: the professor raises one hand toward the monitor, Haru smiles holding a tablet, Jupanbot proudly lifts its abacus, the fruit fly researcher holds a clipboard, Sia and Moa stand at the right end. Leave calm white space at the top."
+  },
+  {
+   "id": "cover_01",
+   "role": "cover",
+   "out": "startup2017/assets/img/cover_01.webp",
+   "target": [
+    1600,
+    900
+   ],
+   "max_kb": 220,
+   "cast": [
+    "doc",
+    "asst",
+    "robo",
+    "fly"
+   ],
+   "scene": "Wide 16:9 illustration of a robot investment assistant. On the left a tall stack of corporate disclosure papers drawn only with gray lines (no words). In the middle three glowing sieve-like filter rings stacked vertically, colored green, blue and gold, through which a few small company building icons pass while others bounce away. On the right a big email window with four short article cards drawn as gray lines with tiny charts. The professor points at the filters with a pointer, Haru carries a tray of article cards, Jupanbot holds its abacus with a confident grin, the fruit fly researcher checks a card through a magnifying glass."
+  },
+  {
+   "id": "cover_02",
+   "role": "cover",
+   "out": "startup2017/assets/img/cover_02.webp",
+   "target": [
+    1600,
+    900
+   ],
+   "max_kb": 220,
+   "cast": [
+    "doc",
+    "asst",
+    "robo",
+    "fly"
+   ],
+   "scene": "Wide 16:9 illustration of a startup's first nine months. Left: a small office server and a cloud-shaped server floating above it, connected by a glowing rope; one server light is orange but the other keeps sending envelopes. Center: a calendar wall of tiny green squares with only one red square. Right: a big pixel world map of Southeast Asia with a dotted route from Korea to Malaysia and Indonesia and a small exhibition booth. The professor and Haru wave from the booth, the fruit fly researcher holds a survey clipboard, Jupanbot sweats nervously holding a coin purse."
+  },
+  {
+   "id": "scene_01_investor",
+   "role": "scene",
+   "out": "startup2017/assets/img/scene_01_investor.webp",
+   "target": [
+    1200,
+    800
+   ],
+   "max_kb": 180,
+   "cast": [
+    "asst"
+   ],
+   "scene": "3:2 scene. Late at night, a tired office-worker investor (generic adult, back view, no face details) sits at a kitchen table buried under newspapers and thick disclosure binders drawn only with gray lines. Assistant Haru leans in from the side with a gentle smile and hands over a single neat one-page report with a small green upward chart. Warm lamp light, white walls."
+  },
+  {
+   "id": "scene_01_wrongword",
+   "role": "scene",
+   "out": "startup2017/assets/img/scene_01_wrongword.webp",
+   "target": [
+    1200,
+    800
+   ],
+   "max_kb": 180,
+   "cast": [
+    "fly",
+    "robo"
+   ],
+   "scene": "3:2 scene. A printer outputs one long strip of paper with gray lines and a single short line highlighted in red. The fruit fly researcher inspects the red line closely through a big magnifying glass, eyebrows raised. Jupanbot stands beside the printer sweating, a negative minus sign symbol floating above its abacus. Bright clean white lab."
+  },
+  {
+   "id": "scene_02_servers",
+   "role": "scene",
+   "out": "startup2017/assets/img/scene_02_servers.webp",
+   "target": [
+    1200,
+    800
+   ],
+   "max_kb": 180,
+   "cast": [
+    "asst",
+    "fly"
+   ],
+   "scene": "3:2 scene. Inside a small office, a short server rack with its lights switched off and a tiny lightning bolt above it; through the window a cloud-shaped server in the sky keeps glowing and passes a stream of white envelopes down a rope into an email inbox screen. Haru gives a thumbs-up at the inbox screen, the fruit fly researcher checks a clipboard with two check marks."
+  },
+  {
+   "id": "scene_02_roadshow",
+   "role": "scene",
+   "out": "startup2017/assets/img/scene_02_roadshow.webp",
+   "target": [
+    1200,
+    800
+   ],
+   "max_kb": 180,
+   "cast": [
+    "doc",
+    "asst"
+   ],
+   "scene": "3:2 scene. A bright fintech exhibition booth in Southeast Asia with palm plants and lanterns. The professor and Haru demo a laptop showing a small stock chart to three friendly local business visitors (generic adults, simple faces) who lean in with interest. A small camera crew in the background. No text on banners."
+  }
+ ]
+}

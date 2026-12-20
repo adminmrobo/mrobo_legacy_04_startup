@@ -1,0 +1,34 @@
+{
+ "title": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실",
+ "number": "01",
+ "series": "startup2017 — 2017년 창업선도대학 두 편",
+ "date": "2026-12-20",
+ "version": "1.0",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:concept/growth-rate",
+  "lab:concept/operating-cash-flow",
+  "lab:concept/percentage-point",
+  "lab:concept/event-extraction",
+  "lab:concept/weighted-scoring",
+  "lab:concept/template-nlg"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "CC BY-NC 4.0",
+ "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/index.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0."
+}
