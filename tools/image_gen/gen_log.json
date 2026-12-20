@@ -1,0 +1,86 @@
+{
+ "cover_00": {
+  "model": "built-in image generation (회원님 실행, startup2017_GPT작업_7장)",
+  "quality": "auto",
+  "refs": [
+   "ref_doc.png",
+   "ref_asst.png",
+   "ref_robo.png",
+   "ref_fly.png",
+   "ref_sia.png",
+   "ref_moa.png"
+  ],
+  "at": "2026-12-20T14:39:48",
+  "out": "startup2017/assets/img/cover_00.webp",
+  "kb": 208
+ },
+ "cover_01": {
+  "model": "built-in image generation (회원님 실행, startup2017_GPT작업_7장)",
+  "quality": "auto",
+  "refs": [
+   "ref_doc.png",
+   "ref_asst.png",
+   "ref_robo.png",
+   "ref_fly.png"
+  ],
+  "at": "2026-12-20T14:39:49",
+  "out": "startup2017/assets/img/cover_01.webp",
+  "kb": 201
+ },
+ "cover_02": {
+  "model": "built-in image generation (회원님 실행, startup2017_GPT작업_7장)",
+  "quality": "auto",
+  "refs": [
+   "ref_doc.png",
+   "ref_asst.png",
+   "ref_robo.png",
+   "ref_fly.png"
+  ],
+  "at": "2026-12-20T14:39:51",
+  "out": "startup2017/assets/img/cover_02.webp",
+  "kb": 210
+ },
+ "scene_01_investor": {
+  "model": "built-in image generation (회원님 실행, startup2017_GPT작업_7장)",
+  "quality": "auto",
+  "refs": [
+   "ref_asst.png"
+  ],
+  "at": "2026-12-20T14:39:52",
+  "out": "startup2017/assets/img/scene_01_investor.webp",
+  "kb": 168
+ },
+ "scene_01_wrongword": {
+  "model": "built-in image generation (회원님 실행, startup2017_GPT작업_7장)",
+  "quality": "auto",
+  "refs": [
+   "ref_fly.png",
+   "ref_robo.png"
+  ],
+  "at": "2026-12-20T14:39:52",
+  "out": "startup2017/assets/img/scene_01_wrongword.webp",
+  "kb": 176
+ },
+ "scene_02_servers": {
+  "model": "built-in image generation (회원님 실행, startup2017_GPT작업_7장)",
+  "quality": "auto",
+  "refs": [
+   "ref_asst.png",
+   "ref_fly.png"
+  ],
+  "at": "2026-12-20T14:39:53",
+  "out": "startup2017/assets/img/scene_02_servers.webp",
+  "kb": 178
+ },
+ "scene_02_roadshow": {
+  "model": "built-in image generation (회원님 실행, startup2017_GPT작업_7장)",
+  "quality": "auto",
+  "refs": [
+   "ref_doc.png",
+   "ref_asst.png"
+  ],
+  "at": "2026-12-20T14:39:55",
+  "out": "startup2017/assets/img/scene_02_roadshow.webp",
+  "kb": 181
+ }
+}

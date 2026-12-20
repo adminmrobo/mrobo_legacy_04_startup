@@ -42,7 +42,7 @@
     900
    ],
    "place": "startup2017 목차·포트폴리오 소분류 상자",
-   "status": "placeholder"
+   "status": "ok"
   },
   {
    "id": "cover_01",
@@ -53,7 +53,7 @@
     900
    ],
    "place": "01편 표지·포트폴리오 카드",
-   "status": "placeholder"
+   "status": "ok"
   },
   {
    "id": "cover_02",
@@ -64,7 +64,7 @@
     900
    ],
    "place": "02편 표지·포트폴리오 카드",
-   "status": "placeholder"
+   "status": "ok"
   },
   {
    "id": "scene_01_investor",
@@ -75,7 +75,7 @@
     800
    ],
    "place": "01편 「왜 이 서비스가 필요했나」",
-   "status": "todo"
+   "status": "ok"
   },
   {
    "id": "scene_01_wrongword",
@@ -86,7 +86,7 @@
     800
    ],
    "place": "01편 AI 판단 코너",
-   "status": "todo"
+   "status": "ok"
   },
   {
    "id": "scene_02_servers",
@@ -97,7 +97,7 @@
     800
    ],
    "place": "02편 2단계 두 곳 운영",
-   "status": "todo"
+   "status": "ok"
   },
   {
    "id": "scene_02_roadshow",
@@ -108,7 +108,8 @@
     800
    ],
    "place": "02편 4단계 판로",
-   "status": "todo"
+   "status": "ok"
   }
- ]
+ ],
+ "updated": "2026-12-20"
 }
