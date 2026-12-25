@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine Months of Building, Running, and Selling Across the Sea — Money-Robo Business Record · 2017 Startup Leading University | AHNBOAT Lab</title>
+<meta name="description" content="A record of running Money-Robo in practice for nine months under the 2017 Startup Leading University program: over 5,000 automatically generated articles, operation in two environments (local and cloud), an alpha test and survey with reporters, and overseas-market development and a B2B pivot, reworked as experiments.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nine Months of Building, Running, and Selling Across the Sea — Money-Robo Business Record">
+<meta property="og:description" content="Calculate directly the three goals and achievement levels, the probabilities of the two server setups, the margins of error in the survey, and the advertising-based and B2B business models.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+.tw{overflow:auto}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) 220px 56px;gap:12px;align-items:center;border-bottom:1px dashed var(--rule);padding:10px 0}
+.goal .bar{height:14px}.goal .bar>i{background:var(--good)}.goal .bar.part>i{background:var(--warn)}
+@media (max-width:640px){.goal{grid-template-columns:1fr 70px}.goal .bar{grid-column:1/-1}}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:2px;margin:10px 0}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:#cfe8d5}
+.cal i.local{background:#ffd98a}.cal i.cloud{background:#bcd7ff}.cal i.both,.cal i.miss{background:#e57373}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+input[type=range]{width:200px}
+input[type=number]{font:inherit;font-size:15px;border:1px solid #b9c1cc;border-radius:10px;padding:6px 10px;width:130px}
+.big{font-size:26px;font-weight:900}
+.tl{border-left:3px solid var(--ink);margin:14px 0 0 8px;padding-left:18px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div::before{content:"";position:absolute;left:-26px;top:7px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.tl b{display:block}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["서비스 운영","이중화","표본 오차","사업 모델","피봇팅","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="Nine Months of Building, Running, and Selling Across the Sea — Money-Robo Business Record · 2017 Startup Leading University | AHNBOAT Lab">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — Two 2017 Startup Leading University pieces">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 02</b>
+<nav aria-label="On-page navigation"><a href="#three">3-line summary</a><a href="#goals">Goals and results</a><a href="#s1">1 Production</a><a href="#s2">2 Two-site operation</a><a href="#s3">3 Testing</a><a href="#s4">4 Market access</a><a href="#duel">Showdown</a><a href="#after">What came after</a><a href="../">Contents</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Cover art: a cloud server sending a mail envelope down to the office server, a single red day on a green calendar, and a map from Korea to Southeast Asia, with the Doctor and Haru waving at an event booth."></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo Legacy 04 · 2017 Startup Leading University program</span>
+  <h1>Nine Months of Building, Running, and Selling Across the Sea — Money-Robo Business Record</h1>
+  <p class="sub">From July 2017 to March 2018. A record of completing the service, running it live, having reporters test it, and knocking on doors in Southeast Asia.</p>
+  <div class="say" data-who="doc" data-face="doc_front">A prototype doesn't end at "we built it." It has to run every day, satisfy the people using it, and find people willing to pay. Only then is it a business.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">This page follows those three questions in numbers. The server, the survey, and the business model calculations all run for real.</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Revenue is what matters. 5,000 articles, and surely that's already a profitable business?</div>
+  <div class="say" data-who="fly" data-face="fly_point">We still need to separately check who read those 5,000 articles and who paid.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">For first-time visitors — this page in three lines</h2>
+    <ol>
+      <li><span class="tag">What:</span> We look at how the three business goals (service development, operation and testing, securing market access) were achieved and where they fell short.</li>
+      <li><span class="tag">Why it matters:</span> A small company's first service is decided by whether it keeps running, whether people trust it, and whether it can find paying customers.</li>
+      <li><span class="tag">In practice:</span> We judge why to keep servers in two places, how many survey respondents make results trustworthy, and whether an ad model or a sell-to-businesses model fits.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">You don't need to know code or formulas. Move the sliders and read the results, and you can follow to the end.</p>
+    <details class="abbr"><summary>Glossary of English abbreviations on this page</summary>
+      <p>B2B: Business to Business, selling to companies · B2C: Business to Consumer, selling to individual consumers · API: a channel for programs to exchange data · MOU: a memorandum of understanding, a business cooperation agreement · VC: venture capital, a firm that invests in startups</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Characters</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Doctor" width="96" height="96"><figcaption>Doctor · explanation and verdicts</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Assistant Haru" width="96" height="96"><figcaption>Assistant Haru · experiments and number reports</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Fruit Fly Researcher" width="96" height="96"><figcaption>Fruit Fly Researcher · the skeptic</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="AbaBot" width="96" height="96"><figcaption>AbaBot · the confident one</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="Intern Moa" width="96" height="96"><figcaption>Intern Moa · Cheering</figcaption></figure>
+  </div>
+</section>
+
+<section id="goals">
+  <h2>Goals and results: three promises, how far did we keep them?</h2>
+  <p>The business goal was to successfully finish the Developing stage, split into three parts. The achievement rates in the final report are as follows.</p>
+  <div class="box">
+    <div class="goal"><div><b>① Develop a service that can run in practice</b><span class="small muted">Completed a service that runs live, auto-generating about 5,000 securities news items and content</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>② Service operation and alpha testing</b><span class="small muted">Ran it on two sites, local and cloud; sent about 5,000 auto-generated articles to economic newspaper reporters; ran on-site and online surveys</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>③ Secure customers and expand market access</b><span class="small muted">First revenue and secondary revenue (a probability analysis algorithm); Southeast Asia demo day, buyer meetings, and MOUs with local VCs</span></div><div class="bar part"><i style="width:70%"></i></div><b>70%</b></div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_board">The last of the three came in at 70%. We managed to build and run it, but selling carried over into the following year. This page also looks at why that remaining 30% was left.</div>
+  <div class="calm">This page <b>introduces</b> the business record. Revenue and business expense amounts, headcount, and counterparty names are not included, and all amounts in the calculators are educational example values.</div>
+</section>
+
+<section id="map">
+  <h2>The big picture: the flow of nine months</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>1 Production</b>Auto-generating articles daily</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Two sites</b>Local + cloud</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Testing</b>Sent to reporters, surveyed</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Market access</b>Southeast Asia market, shift to B2B</div>
+  </div>
+  <p class="small muted">Part 01 covered "what we built"; Part 02 covers "how what we built held up in the world." Each stage is the next worry after the one before. We worry that it might stop, and if it doesn't, we worry about whether it's useful, and if it is useful, we worry about money.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Stage 1 · How many articles a day is 5,000? <span class="tagline">Setting: production calculation</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Scenario: the boss announces, "We wrote 5,000 articles over nine months." Is that a lot, or a little?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why we look at it this way</h3>
+      <p><b>Problem</b> A large cumulative number is impressive, but it doesn't tell you how steady the daily output was.</p>
+      <p><b>Limits of the previous approach</b> Looking only at "5,000 articles" gives no sense of how many human reporters' worth that is, or how hard the server worked.</p>
+      <p><b>Solution</b> Divide by the period to get a daily average, and compare it against human reporters.</p>
+      <p class="muted">Put simply, it's like turning "I read 50 books this year" into "about one book a week."</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant, who is unsure about math formulas, asks on our behalf</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Nine months is about 270 days, right? How many days exactly?</div>
+      <p><b>From school math</b> It's division and averages.</p>
+      <div class="formula">Daily average = total articles ÷ number of days</div>
+      <p><b>Try the numbers once</b> July 1, 2017 to March 31, 2018</p>
+      <p>31+31+30+31+30+31+31+28+31 = <b>274 days</b><br>5,000 ÷ 274 ≈ <b>18.2 articles</b> / day</p>
+      <div class="say" data-who="asst" data-face="asst_spark">So 18 articles a day, weekends included. If a human reporter writes 3 to 4 earnings articles a day, that's about five reporters' worth of output.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> It's like converting a monthly salary into an hourly rate to see what your time is worth.</div><div><b>In service operation</b> You need the daily average to decide server size, send volume, and how many people to test with.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">If we double the number of articles, will the service be twice as good?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">More is better. Let's go for 100 a day.</div>
+    <div class="say" data-who="fly" data-face="fly_point">We saw it in Part 01. One email can carry at most four articles. Use the calculator below to see how many articles are actually read.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ① Production calculator</h3>
+    <div class="row"><label class="small">Cumulative articles <input type="number" id="n-arts" value="5000" min="0" step="100"></label><label class="small">Days <input type="number" id="n-days" value="274" min="1"></label><label class="small">Articles per email <input type="number" id="n-mail" value="4" min="1" max="20"></label></div>
+    <div id="prod-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Explanation</b> Even at 18 articles a day, each subscriber receives one email with four articles. The rest are for other subscribers' stocks of interest or are used as reporter materials. That's why "who gets what" mattered more than output.</p>
+  <div class="limit"><b>Limits of this stage</b> An average erases day-to-day variation. In months with a lot of earnings announcements, there are hundreds a day; on quiet days, only a few. Here we kept it simple.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 1,800 ÷ 90 = 20건이에요." data-no="전체 건수를 일수로 나눠 보세요.">
+    <p class="q">Check quiz: If 1,800 articles over 90 days, what's the daily average?</p>
+    <div class="opts"><button data-k="a">20</button><button data-k="b">18</button><button data-k="c">200</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Link to the next stage: to write 18 articles a day, the server can't stop even one day. That's why we put it in two places.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Stage 2 · How much safer are two servers? <span class="tagline">Method: two-way operation (redundancy)</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_servers.webp" width="1200" height="800" loading="lazy" alt="A scene: while lightning shows on the office server, a cloud server outside the window lowers a mail envelope on a rope, Haru gives a thumbs-up, and the fruit fly researcher checks a list." onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Scenario: one morning the office server went down in a power outage, and no emails reached subscribers. How do we prevent that?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> A single server occasionally stops due to power outages, failures, or updates. Articles from a day it's down don't come back.</p>
+      <p><b>Limits of the previous approach</b> Even if you buy a good server, the chance it stops never becomes zero.</p>
+      <p><b>Solution</b> Run the same service at two places, a local server in the office and a cloud server. Articles are lost only if <b>both</b> stop at the same time.</p>
+      <p class="muted">Put simply, it's like setting both your phone alarm and a bedside clock alarm.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant, who is unsure about math formulas, asks on our behalf</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">4% and 2%... so is it 6% added together? Or 2% subtracted?</div>
+      <p><b>From school math</b> It's multiplication of probabilities, namely independent trials.</p>
+      <div class="formula">Probability both stop = p₁ × p₂</div>
+      <table><tr><th>Symbol</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>p₁</td><td>p₁</td><td>Probability the local server stops in a day</td></tr>
+        <tr><td>p₂</td><td>p₂</td><td>Probability the cloud server stops in a day</td></tr></table>
+      <p><b>Try the numbers once</b> p₁ = 0.04 (4%), p₂ = 0.02 (2%)</p>
+      <p>0.04 × 0.02 = <b>0.0008</b> (0.08%)<br>274 days × 0.04 ≈ <b>11 days</b> (days lost when using only one site)<br>274 days × 0.0008 ≈ <b>0.2 days</b> (with two sites)</p>
+      <div class="say" data-who="asst" data-face="asst_spark">So it's multiplication, not addition. 11 days drops to 0.2 days!</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> If you make a second house key and leave it with family, the chance of losing both is almost zero.</div><div><b>In service operation</b> Banks and portals spread servers across regions, so if one stops, another takes over.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">What happens if both servers are in the same building, on the same power?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Just multiply. 0.08%. Done.</div>
+    <div class="say" data-who="fly" data-face="fly_point">If there's a power outage, both go off. Then they aren't independent. That's why we put one on the cloud.</div>
+    <div class="say" data-who="asst" data-face="asst_report">The calendar below imitates 274 days. Move the slider to change the probability of stopping.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ② 274-day operations calendar</h3>
+    <div class="row"><label for="p1" class="small">Probability the local server stops</label><input type="range" id="p1" min="0" max="10" step="1" value="4"><b id="p1-v">4%</b></div>
+    <div class="row"><label for="p2" class="small">Probability the cloud server stops</label><input type="range" id="p2" min="0" max="10" step="1" value="2"><b id="p2-v">2%</b><button class="ghost" id="reseed">Run again with a different year</button></div>
+    <div class="legend"><span style="--c:#cfe8d5">Normal</span><span style="--c:#ffd98a">Local stopped (cloud took over)</span><span style="--c:#bcd7ff">Cloud stopped (local took over)</span><span style="--c:#e57373">Both stopped (articles lost)</span></div>
+    <div class="cal" id="cal" aria-label="274-day operations calendar"></div>
+    <div id="cal-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Explanation</b> On yellow and blue days, one side stopped but the other took over and articles went out. Only red days were actually lost. Even when you raise the probability, red days remain rare.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Here's what these numbers mean for work. "Two-site operation" is insurance: instead of paying twice, it nearly eliminates days when subscribers don't get the morning email.</div>
+  <div class="limit"><b>Limits of this stage</b> In reality the two servers aren't fully independent. The same program bug stops both. Also, the cloud charges by usage, so during testing we ran within the credits we received.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 0.1 × 0.1 = 0.01, 곧 1%예요." data-no="독립이면 두 확률을 곱해요.">
+    <p class="q">Check quiz: Two servers that each stop with 10% probability (independent of each other) both stop at the same time with what probability?</p>
+    <div class="opts"><button data-k="a">20%</button><button data-k="b">10%</button><button data-k="c">1%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Link to the next stage: now that it doesn't stop, it's time to ask people whether it's useful.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Stage 3 · Send to reporters, ask people <span class="tagline">Method: alpha testing and surveys</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Scenario: we received 63 survey responses, and 70% said "satisfied." Can we trust that 70%?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> To the person who built it, every article looks fine. We need the judgment of the people using it.</p>
+      <p><b>Limits of the previous approach</b> A few people's opinions are easily swayed by chance.</p>
+      <p><b>Solution</b> We asked in two ways. ① We had economic newspaper reporters as testers and sent them about 5,000 auto-generated articles to refine the format ② on-site surveys of 63 at a personal finance expo and a youth event, plus an online survey of 400 people. The results settled the content draft.</p>
+      <p class="muted">Put simply, it's like tasting a soup several spoonfuls rather than just one.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant, who is unsure about math formulas, asks on our behalf</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">I hear "margin of error ±X percentage points" on the news every day, but this is my first time calculating it.</div>
+      <p><b>From school math</b> It's square roots and ratios. The more people, the less the wobble.</p>
+      <div class="formula">Margin of error ≈ 1.96 × √( p × (1 − p) ÷ n )</div>
+      <table><tr><th>Symbol</th><th>How to read it</th><th>Meaning</th></tr>
+        <tr><td>n</td><td>n</td><td>Number of people who responded</td></tr>
+        <tr><td>p</td><td>p</td><td>Share who answered "yes" (if unknown, use the widest, 0.5)</td></tr>
+        <tr><td>1.96</td><td>one point nine six</td><td>A fixed number used at 95% confidence level</td></tr></table>
+      <p><b>Try the numbers once</b> when p = 0.5</p>
+      <p>n = 400: √(0.25 ÷ 400) = 0.025 → 1.96 × 0.025 ≈ <b>±4.9%p</b><br>n = 63: √(0.25 ÷ 63) ≈ 0.063 → 1.96 × 0.063 ≈ <b>±12.3%p</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">So 70% from 63 on-site responses could really be anywhere from about 58% to 82%. That's why they asked 400 people online.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> A restaurant with a 4.5 rating from 300 reviews is more trustworthy than a 5.0 rating from just 3 reviews.</div><div><b>In product testing</b> On site, you get deep stories; online, you get large numbers. Each makes up for the other.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">If we quadruple the respondents, does the margin of error become one quarter?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">If you ask four times as many, you get four times the accuracy. You get what you invest.</div>
+    <div class="say" data-who="fly" data-face="fly_point">There's a square root in the formula. Change n from 100 to 400 and see for yourself.</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ③ Survey margin of error</h3>
+    <div class="row"><label for="sn" class="small">Number of respondents n</label><input type="range" id="sn" min="20" max="1000" step="1" value="63"><b id="sn-v">63 people</b></div>
+    <div class="row"><label for="sp" class="small">"Satisfied" share p</label><input type="range" id="sp" min="5" max="95" step="5" value="70"><b id="sp-v">70%</b></div>
+    <div class="row"><button class="ghost" data-n="63">63 on-site responses</button><button class="ghost" data-n="400">400 online</button><button class="ghost" data-n="100">100 people</button></div>
+    <div id="sv-out" aria-live="polite"></div>
+  </div>
+  <p><b>Explanation</b> Quadrupling the respondents only halves the margin of error, because of the square root. That's why small companies mix "deep, few" with "wide, many."</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Here's what these numbers mean for work. A 70% with ±12 points can only support "mostly like it"; you shouldn't announce "70% like it."</div>
+
+  <div class="aicheck" id="ai-check">
+    <b>AI judgment corner: can we trust this report sentence as is?</b>
+    <p>Suppose an AI summary tool summarized the on-site survey results like this.</p>
+    <div class="box soft"><p style="margin:0">「Of 63 respondents, 70% are satisfied, suggesting that 3.5 million of the 5 million individual investors would want this service.」</p></div>
+    <div class="say" data-who="robo" data-face="robo_happy">3.5 million people? Great! Let's put it in the business plan right away.</div>
+    <div class="quiz" data-answer="c" data-ok="맞아요. 박람회에 온 사람은 이미 투자에 관심이 많은 사람이라 전체 투자자를 대표하지 않아요. 게다가 오차범위도 ±12%p 가까이 됩니다." data-no="설문을 받은 장소가 어디였는지 떠올려 보세요.">
+      <p class="q">What's the biggest problem?</p>
+      <div class="opts"><button data-k="a">The calculation is wrong (70% of 5 million is not 3.5 million)</button><button data-k="b">The unit of the number is missing</button><button data-k="c">It extended 63 expo visitors to all investors</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">The math is right, but the question is wrong. Who was asked comes before the number.</div>
+  </div>
+
+  <div class="limit"><b>Limits of this stage</b> The margin of error formula assumes "randomly chosen people." It doesn't apply to people who came on their own, like expo visitors. This page doesn't publish the satisfaction figures themselves; the 70% is an example value for practicing calculation.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. √4 = 2라서 오차범위는 절반이 돼요." data-no="식에 제곱근이 있어요. √4는?">
+    <p class="q">Check quiz: If we quadruple the respondents, what happens to the margin of error?</p>
+    <div class="opts"><button data-k="a">One quarter</button><button data-k="b">Half</button><button data-k="c">Stays the same</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Link to the next stage: now that usefulness is confirmed, we need to find who will pay. That's the story of goal ③.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Stage 4 · Ads or selling to businesses? <span class="tagline">Method: business model comparison and pivoting</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_roadshow.webp" width="1200" height="800" loading="lazy" alt="A scene at a Southeast Asian fintech event: at a table, the Doctor and assistant Haru demo a stock chart on a laptop, three local visitors peer at it, and a TV camera films from behind." onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Scenario: the original plan was free service with lots of viewers and revenue from ads. How many visitors a day would the company need to keep running?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>Problem</b> The ad (traffic) model only earns money with a very large number of visitors. It's hard for a small company to gather that many.</p>
+      <p><b>Limits of the previous approach</b> Estimated revenue in a business plan swings wildly if even one assumption about visit or click rates is wrong.</p>
+      <p><b>Solution</b> Work backward to figure out how many visitors are needed for the same revenue, and turn toward B2B, charging business customers (such as newspapers) a monthly fee. Changing the service's direction this way is called pivoting.</p>
+      <p class="muted">Put simply, instead of selling a thousand street-stall fish-shaped pastries, we found a way to deliver monthly to a company cafeteria.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>The assistant, who is unsure about math formulas, asks on our behalf</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">There are five multiplications in a row. Let's read them one at a time.</div>
+      <p><b>From school math</b> A linear expression built from multiplication, and an equation that solves that expression backward.</p>
+      <div class="formula">Monthly ad revenue = daily visitors × clicks per visitor × number of ads × price per ad impression × 30</div>
+      <p><b>Try the numbers once</b> (all example values) 3 clicks per visitor, 2 ads, 1 won per impression:</p>
+      <p>Revenue from one visitor in a month = 3 × 2 × 1 × 30 = <b>180 won</b><br>To equal 5 B2B customers × 1 million won a month = 5 million won<br>5,000,000 ÷ 180 ≈ <b>27,778 people</b> / day</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Five companies are worth 28,000 visitors a day. The numbers show why a small company went for B2B.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>In everyday terms</b> It's the difference between living off YouTube views and signing video production contracts with a few companies.</div><div><b>In startups</b> First revenue usually comes from B2B; B2C grows after the name is known.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">If the price per ad impression goes from 1 won to 2 won, how do the required visitors change?</div>
+    <div class="say" data-who="robo" data-face="robo_wow">If the price doubles, ad-based definitely wins! Visitors will flock in.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Even halved, it's over 10,000 people. Move the slider and look at the "required visitors."</div>
+  </div>
+  <div class="panel"><h3>Experiment panel ④ Business model calculator (all example values)</h3>
+    <div class="row"><label for="bv" class="small">Daily visitors</label><input type="range" id="bv" min="500" max="50000" step="500" value="5000"><b id="bv-v">5,000 people</b></div>
+    <div class="row"><label for="bc" class="small">Clicks per visitor</label><input type="range" id="bc" min="1" max="6" step="0.5" value="3"><b id="bc-v">3</b>
+      <label for="bp" class="small">Price per ad impression</label><input type="range" id="bp" min="0.5" max="3" step="0.5" value="1"><b id="bp-v">1 won</b></div>
+    <div class="row"><label for="bn" class="small">B2B customers</label><input type="range" id="bn" min="1" max="20" step="1" value="5"><b id="bn-v">5 companies</b>
+      <label for="bf" class="small">Monthly fee</label><input type="range" id="bf" min="10" max="300" step="10" value="100"><b id="bf-v">1 million won</b></div>
+    <div id="bm-out" aria-live="polite"></div>
+  </div>
+  <p><b>Explanation</b> Ad revenue is directly proportional to visitor count; B2B revenue is directly proportional to the number of customer companies. For a small company, finding five customer companies is faster than gathering tens of thousands of visitors.</p>
+  <div class="box soft">
+    <h3>Market access we actually pursued</h3>
+    <ol>
+      <li><b>Domestic B2B</b> We discussed a contract to supply articles (with a monthly fee) to newspapers, and signed a content agreement to revise the investment information service for a credit rating firm.</li>
+      <li><b>API service</b> We built an investment reporting API so other services could use it. The same year, our fintech API development project passed its final evaluation.</li>
+      <li><b>Southeast Asia</b> We took part in a demo day (KOTRA and the fintech support center), gave a local Malaysian TV interview, held buyer meetings, and signed an MOU with an Indonesian venture capital firm. The English and Chinese auto-generated articles were used at this time.</li>
+    </ol>
+  </div>
+  <div class="limit"><b>Limits of this stage</b> The calculator only shows the minimum conditions for ad-based revenue. It leaves out the cost of gathering visitors and the time spent on business sales. Goal ③ stayed at 70% because contracts slipped past the project period.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 한 명이 벌어 주는 돈이 두 배가 되니 필요한 방문자는 절반이에요." data-no="필요한 방문자 = 목표 매출 ÷ (한 명이 벌어 주는 돈)이에요.">
+    <p class="q">Check quiz: If the ad price doubles, how many daily visitors are needed for the same revenue?</p>
+    <div class="opts"><button data-k="a">Half</button><button data-k="b">Double</button><button data-k="c">Stays the same</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Showdown: save with one server, or split across two?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Fruit Fly Researcher" width="120" height="120"><div><b>Fruit Fly Researcher</b><br><span class="small">Two sites: local + cloud</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">One local server to save money</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="robo" data-face="robo_coin">Cloud fees are money leaking out. One server in the office is enough.</div>
+    <div class="say" data-who="fly" data-face="fly_point">If the morning email goes missing and subscribers leave, that's a bigger loss.</div>
+    <p class="small muted">Scoring: we simulate 274 days ten times (local 4%, cloud 2%) and count the average number of mornings the email goes missing. Fewer wins. The numbers are results from educational simulation.</p>
+    <button id="d-run">See result</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="after">
+  <h2>What came after: where the business went</h2>
+  <div class="tl">
+    <div><b>December 2017 · Intellectual property</b> We filed two patents and a trademark related to robot journalism. The patent story is on the <a href="https://adminmrobo.github.io/patent_lab/">Patent Lab</a>.</div>
+    <div><b>December 2017 · Data upgrade</b> With in-kind support for upgrading the big-data service and a content support agreement, we began pivoting toward credit rating.</div>
+    <div><b>January–March 2018 · Overseas and publicity</b> An MOU with an Indonesian VC, ICT promotion at the PyeongChang Olympics, participation in a Korea-Malaysia fintech event, and selection for a patent voucher program.</div>
+    <div><b>2018 · Marketing support for one-person creative businesses</b> We surveyed about 100 local customers in Thailand, Indonesia, and Vietnam, grouped into five types, and planned to revise the prototype for local conditions based on the results.</div>
+    <div><b>Next task · Blockchain</b> The "follow-up support needed" opinion in the final report was for a service combining cryptocurrency and blockchain, and this idea led to the 2019 crypto Token data API under the <a href="https://adminmrobo.github.io/mrobo_legacy_01_kisa/">fintech API development support project</a>.</div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_judge">The overall opinion in the final report was "very satisfied." We had completed the original goal of service development, and we learned where to change the service while knocking on overseas markets.</div>
+</section>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <div class="box">
+    <ol>
+      <li>Over 274 days in nine months, we automatically produced about 5,000 articles, averaging about 18 a day (Stage 1).</li>
+      <li>We ran it on two sites, local and cloud, so articles were lost only when both stopped at the same time (Stage 2).</li>
+      <li>We refined the format with reporter testers and on-site and online surveys, keeping in mind that smaller samples mean larger errors (Stage 3).</li>
+      <li>We confirmed that ad-based revenue needs high visitor counts and broadened our market access to B2B, API, and Southeast Asia (Stage 4).</li>
+    </ol>
+    <p><b>What these numbers mean for work</b> The achievement rates of 100%, 100%, and 70% are a status report: "building and running are done; selling is in progress."</p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Outro</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">A small company's first service takes three tests: does it keep running, is it useful, and who will pay? The first two can be designed with numbers.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Two-site operation, and this time I won. Insurance is bought before the accident happens.</div>
+  <div class="say" data-who="robo" data-face="robo_sigh">I saved on server costs and then lost ten mornings of email... we didn't even break even.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">The continuing story is in the 2017 Bigkinds and fintech API parts. You can go straight to them from the contents.</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">Thanks to everyone who read both parts! Stay for a cup of tea.</div>
+</section>
+
+<section id="kg-table">
+  <h2>Concepts on this page</h2>
+  <table class="t">
+    <tr><th>Concept</th><th>On this page</th><th>Concepts that follow</th></tr>
+    <tr><td>Average (daily production)</td><td>Stage 1 production calculator</td><td>Throughput, capacity planning</td></tr>
+    <tr><td>Multiplication rule for independent events</td><td>Stage 2 two-site operation</td><td>Redundancy, availability</td></tr>
+    <tr><td>Sampling error, margin of error</td><td>Stage 3 survey</td><td>Confidence interval, sample design</td></tr>
+    <tr><td>Sampling bias</td><td>AI judgment corner</td><td>Random sampling, representativeness</td></tr>
+    <tr><td>Unit economics (what each customer brings in)</td><td>Stage 4 business model calculator</td><td>Break-even point, pivoting</td></tr>
+  </table>
+  <div class="hashtags"><span>#StartupLeadingUniversity</span><span>#AlphaTest</span><span>#Redundancy</span><span>#MarginOfError</span><span>#B2B</span><span>#Pivoting</span><span>#SoutheastAsiaMarket</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">The concepts and methods that appear on this page are gathered in one place. Search, click an entry to see its neighbors, and return to the body text with 'Go to explanation.'</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index with sources as a file. Use it for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__02_service_record__index", "nodes": [{"id": "lab:concept/mean-throughput", "type": "Concept", "label": {"ko": "하루 평균 생산량", "en": "daily throughput"}, "page": "startup2017__02_service_record__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "en": "Total articles ÷ number of days. 5,000 ÷ 274 ≈ 18.2 articles."}}, {"id": "lab:concept/independent-events", "type": "Concept", "label": {"ko": "독립 사건의 곱셈 법칙", "en": "multiplication rule for independent events"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math"], "match": [], "definition": {"ko": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "en": "The probability that two events that don't affect each other both happen is the product of their two probabilities."}}, {"id": "lab:concept/redundancy", "type": "Concept", "label": {"ko": "이중화", "en": "redundancy"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data"], "match": [], "definition": {"ko": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "en": "A design that runs the same service at two or more places so that it continues even if one stops."}}, {"id": "lab:concept/margin-of-error", "type": "Concept", "label": {"ko": "오차범위", "en": "margin of error"}, "page": "startup2017__02_service_record__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "en": "1.96 × √(p(1−p)/n). Quadruple the sample and it halves."}}, {"id": "lab:concept/sampling-bias", "type": "Concept", "label": {"ko": "표본 편향", "en": "sampling bias"}, "page": "startup2017__02_service_record__index", "anchor": "#ai-check", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "en": "A skew caused when the sample fails to represent the whole, such as a survey of expo visitors."}}, {"id": "lab:concept/unit-economics", "type": "Concept", "label": {"ko": "단위 경제성", "en": "unit economics"}, "page": "startup2017__02_service_record__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "en": "A way to evaluate a business model by how much money each customer (visitor) brings in."}}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/probability", "type": "Topic", "label": {"ko": "확률", "en": "Probability"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/availability", "type": "Topic", "label": {"ko": "가용성", "en": "Availability"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/confidence-interval", "type": "Topic", "label": {"ko": "신뢰구간", "en": "Confidence intervals"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/survey-design", "type": "Topic", "label": {"ko": "표본 설계", "en": "Survey design"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/business-model", "type": "Topic", "label": {"ko": "사업 모델", "en": "Business models"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/mean-throughput", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/independent-events", "p": "lab:broader", "o": "lab:topic/probability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/redundancy", "p": "lab:broader", "o": "lab:topic/availability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/margin-of-error", "p": "lab:broader", "o": "lab:topic/confidence-interval", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/sampling-bias", "p": "lab:broader", "o": "lab:topic/survey-design", "anchor": "#ai-check", "confidence": "medium"}, {"s": "lab:concept/unit-economics", "p": "lab:broader", "o": "lab:topic/business-model", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/02", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/mean-throughput"}, {"@id": "lab:concept/independent-events"}, {"@id": "lab:concept/redundancy"}, {"@id": "lab:concept/margin-of-error"}, {"@id": "lab:concept/sampling-bias"}, {"@id": "lab:concept/unit-economics"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/mean-throughput", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "하루 평균 생산량", "@language": "ko"}, {"@value": "daily throughput", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/independent-events", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "독립 사건의 곱셈 법칙", "@language": "ko"}, {"@value": "multiplication rule for independent events", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/probability"}]}, {"@id": "lab:concept/redundancy", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "이중화", "@language": "ko"}, {"@value": "redundancy", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/availability"}]}, {"@id": "lab:concept/margin-of-error", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "오차범위", "@language": "ko"}, {"@value": "margin of error", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/confidence-interval"}]}, {"@id": "lab:concept/sampling-bias", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 편향", "@language": "ko"}, {"@value": "sampling bias", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#ai-check", "skos:definition": [{"@value": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/survey-design"}]}, {"@id": "lab:concept/unit-economics", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "단위 경제성", "@language": "ko"}, {"@value": "unit economics", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/business-model"}]}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/probability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "확률", "@language": "ko"}, {"@value": "Probability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/availability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "가용성", "@language": "ko"}, {"@value": "Availability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/confidence-interval", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "신뢰구간", "@language": "ko"}, {"@value": "Confidence intervals", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/survey-design", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 설계", "@language": "ko"}, {"@value": "Survey design", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/business-model", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "사업 모델", "@language": "ko"}, {"@value": "Business models", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Nine Months of Building, Running, and Selling Across the Sea — Money-Robo Business Record · 2017 Startup Leading University | AHNBOAT Lab", "number": "02", "series": "startup2017 — Two 2017 Startup Leading University pieces", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean-throughput", "lab:concept/independent-events", "lab:concept/redundancy", "lab:concept/margin-of-error", "lab:concept/sampling-bias", "lab:concept/unit-economics"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Nine Months of Building, Running, and Selling Across the Sea — Money-Robo Business Record · 2017 Startup Leading University | AHNBOAT Lab. startup2017 — two parts on the 2017 Startup Leading University, v1.0.", "title_ko": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Written by Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · CEO, M-Robo Inc.</p>
+  <p class="privacy">Contact details, business address, names and birth dates of team members, business expenses and grants, revenue and investment amounts, headcount, IP application numbers, and counterparty or partner names from the original business documents are not included on this page. The amounts in the calculators and satisfaction rates are educational example values.</p>
+  <p class="small"><a href="../">startup2017 contents</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">GitHub repository</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="record.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

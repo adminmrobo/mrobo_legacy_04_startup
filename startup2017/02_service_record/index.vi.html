@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chín tháng làm, vận hành và bán ra nước ngoài — Hồ sơ dự án Money-Robo · 2017 Đại học tiên phong khởi nghiệp | Phòng thí nghiệm AHNBOAT</title>
+<meta name="description" content="Ghi chép việc vận hành thực tế Money-Robo trong chín tháng thuộc chương trình Đại học Khởi nghiệp 2017: hơn 5.000 bài tự động, vận hành ở hai nơi (cục bộ và đám mây), thử nghiệm alpha và khảo sát với nhà báo, tìm thị trường Đông Nam Á và chuyển hướng sang B2B, được tái hiện bằng thí nghiệm.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chín tháng làm, vận hành và bán ra nước ngoài — Hồ sơ dự án Money-Robo">
+<meta property="og:description" content="Hãy tự tính trực tiếp mức đạt ba mục tiêu, xác suất của hai máy chủ, khoảng sai số của khảo sát, và hai mô hình kinh doanh quảng cáo và B2B.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+.tw{overflow:auto}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) 220px 56px;gap:12px;align-items:center;border-bottom:1px dashed var(--rule);padding:10px 0}
+.goal .bar{height:14px}.goal .bar>i{background:var(--good)}.goal .bar.part>i{background:var(--warn)}
+@media (max-width:640px){.goal{grid-template-columns:1fr 70px}.goal .bar{grid-column:1/-1}}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:2px;margin:10px 0}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:#cfe8d5}
+.cal i.local{background:#ffd98a}.cal i.cloud{background:#bcd7ff}.cal i.both,.cal i.miss{background:#e57373}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+input[type=range]{width:200px}
+input[type=number]{font:inherit;font-size:15px;border:1px solid #b9c1cc;border-radius:10px;padding:6px 10px;width:130px}
+.big{font-size:26px;font-weight:900}
+.tl{border-left:3px solid var(--ink);margin:14px 0 0 8px;padding-left:18px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div::before{content:"";position:absolute;left:-26px;top:7px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.tl b{display:block}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["서비스 운영","이중화","표본 오차","사업 모델","피봇팅","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="Chín tháng làm, vận hành và bán ra nước ngoài — Hồ sơ dự án Money-Robo · 2017 Đại học tiên phong khởi nghiệp | Phòng thí nghiệm AHNBOAT">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — Hai bài về Đại học Khởi nghiệp 2017">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 02</b>
+<nav aria-label="Điều hướng trong trang"><a href="#three">Tóm tắt 3 dòng</a><a href="#goals">Mục tiêu và kết quả</a><a href="#s1">1 Sản xuất</a><a href="#s2">2 Vận hành hai nơi</a><a href="#s3">3 Thử nghiệm</a><a href="#s4">4 Thị trường</a><a href="#duel">Đối đầu</a><a href="#after">Sau đó</a><a href="../">Mục lục</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Ảnh bìa: máy chủ đám mây gửi phong bì thư xuống máy chủ văn phòng, lịch xanh chỉ có một ngày đỏ, và trước bản đồ nối Hàn Quốc với Đông Nam Á, Tiến sĩ và Haru vẫy tay ở gian hàng sự kiện"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">Di sản M-Robo 04 · Đại học Khởi nghiệp 2017</span>
+  <h1>Chín tháng làm, vận hành và bán ra nước ngoài — Hồ sơ dự án Money-Robo</h1>
+  <p class="sub">Từ tháng 7/2017 đến tháng 3/2018. Đây là ghi chép về việc hoàn thiện dịch vụ, vận hành thật, nhờ phóng viên thử nghiệm và tìm thị trường Đông Nam Á.</p>
+  <div class="say" data-who="doc" data-face="doc_front">Sản phẩm mẫu không dừng ở chữ 'đã làm xong'. Phải kiểm tra xem nó có chạy mỗi ngày không, người dùng có hài lòng không, và có ai trả tiền không thì mới là kinh doanh.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Trang này đi theo ba việc đó bằng con số. Máy chủ, khảo sát và tính toán mô hình kinh doanh đều chạy thật.</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Cuối cùng vẫn là doanh thu. 5.000 bài rồi, chẳng phải đã có lời rồi sao?</div>
+  <div class="say" data-who="fly" data-face="fly_point">Phải xem riêng: 5.000 bài ấy ai đã đọc, và ai đã trả tiền.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Dành cho người mới đến — trang này trong 3 dòng</h2>
+    <ol>
+      <li><span class="tag">Làm gì:</span> Xem ba mục tiêu kinh doanh (phát triển dịch vụ, vận hành và thử nghiệm, mở thị trường) đã đạt được thế nào và thiếu ở đâu.</li>
+      <li><span class="tag">Vì sao quan trọng:</span> Dịch vụ đầu tiên của một công ty nhỏ phân ra thắng thua ở việc 'không dừng', 'được tin' và 'tìm được người trả tiền'.</li>
+      <li><span class="tag">Trong công việc:</span> Đánh giá vì sao đặt máy chủ ở hai nơi, khảo sát bao nhiêu người thì đáng tin, và bán theo mô hình quảng cáo hay bán cho doanh nghiệp.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Không cần biết code hay công thức. Chỉ cần kéo thanh trượt và đọc kết quả là theo được đến cuối.</p>
+    <details class="abbr"><summary>Chú giải các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p>B2B — kinh doanh bán cho doanh nghiệp (Business to Business) · B2C — kinh doanh bán cho người tiêu dùng cá nhân (Business to Consumer) · API — cửa để các chương trình trao đổi dữ liệu với nhau · MOU — thỏa thuận hợp tác (biên bản ghi nhớ) · VC — quỹ đầu tư mạo hiểm, công ty đầu tư vào công ty khởi nghiệp</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Nhân vật</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Tiến sĩ" width="96" height="96"><figcaption>Tiến sĩ · giải thích và phán quyết</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Trợ lý Haru" width="96" height="96"><figcaption>Trợ lý Haru · thí nghiệm và công bố con số</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96"><figcaption>Nhà nghiên cứu Ruồi giấm · phe hoài nghi</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="AbaBot" width="96" height="96"><figcaption>AbaBot · phe tự tin</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="Thực tập sinh Moa" width="96" height="96"><figcaption>Thực tập sinh Moa · cổ vũ</figcaption></figure>
+  </div>
+</section>
+
+<section id="goals">
+  <h2>Mục tiêu và kết quả — ba cam kết, đã giữ được đến đâu</h2>
+  <p>Mục tiêu kinh doanh là hoàn thành tốt giai đoạn phát triển (Developing), chia thành ba phần. Mức đạt được ghi trong báo cáo cuối cùng như sau.</p>
+  <div class="box">
+    <div class="goal"><div><b>① Phát triển dịch vụ có thể vận hành thật</b><span class="small muted">Hoàn thiện dịch vụ, tự động tạo hơn 5.000 bài tin và nội dung chứng khoán</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>② Vận hành dịch vụ và thử nghiệm alpha</b><span class="small muted">Vận hành ở hai nơi, local và cloud; gửi tự động hơn 5.000 bài cho phóng viên báo kinh tế; khảo sát tại chỗ và trực tuyến</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>③ Có khách hàng và mở rộng thị trường</b><span class="small muted">Doanh thu đầu tiên và doanh thu phụ (thuật toán phân tích xác suất), demo day Đông Nam Á, gặp gỡ người mua, MOU với VC địa phương</span></div><div class="bar part"><i style="width:70%"></i></div><b>70%</b></div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_board">Mục cuối cùng đạt 70%. Việc làm ra và chạy được đã xong, nhưng việc bán ra thì chuyển sang năm sau. Trang này cũng xem vì sao 30% còn lại không đạt.</div>
+  <div class="calm">Trang này <b>giới thiệu</b> hồ sơ kinh doanh. Doanh thu, chi phí, số nhân sự và tên đối tác không được đưa vào, và các số tiền trong máy tính là số ví dụ cho mục đích giáo dục.</div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — dòng chảy chín tháng</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>1 Sản xuất</b>Tự động tạo bài mỗi ngày</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Vận hành hai nơi</b>Local + cloud</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Thử nghiệm</b>Gửi phóng viên và khảo sát</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Thị trường</b>Đông Nam Á, chuyển sang B2B</div>
+  </div>
+  <p class="small muted">Phần 01 nói 'đã làm gì', phần 02 nói 'thứ đã làm ra đã trụ được thế nào trong đời thật'. Mỗi bước là nỗi lo kế tiếp của bước trước. Làm xong thì lo sẽ dừng, không dừng thì lo không ai cần, có người cần thì lo ai trả tiền.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Bước 1 · 5.000 bài thì mỗi ngày là bao nhiêu <span class="tagline">Thiết lập: tính sản lượng</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Tình huống. Giám đốc công bố 'chín tháng đã viết 5.000 bài'. Nhiều hay ít?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao phải xem như vậy</h3>
+      <p><b>Tình huống</b> Con số tích lũy lớn gây ấn tượng, nhưng không cho biết mỗi ngày đều đặn đến đâu.</p>
+      <p><b>Giới hạn của cách trước</b> Chỉ nhìn '5.000 bài' thì không biết tương đương bao nhiêu phóng viên người làm, máy chủ làm việc ra sao.</p>
+      <p><b>Cách giải</b> Chia theo số ngày để có trung bình mỗi ngày, rồi so với phóng viên người.</p>
+      <p class="muted">Nói đơn giản, giống như đổi 'một năm đọc 50 cuốn sách' thành 'mỗi tuần một cuốn'.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Chín tháng thì khoảng 270 ngày đúng không? Chính xác là mấy ngày?</div>
+      <p><b>Nhìn theo toán học ở trường</b> là phép chia và trung bình.</p>
+      <div class="formula">Trung bình mỗi ngày = tổng số bài ÷ số ngày</div>
+      <p><b>Thử tính bằng số</b> từ 1/7/2017 đến 31/3/2018</p>
+      <p>31+31+30+31+30+31+31+28+31 = <b>274 ngày</b><br>5.000 ÷ 274 ≈ <b>18,2 bài</b> / ngày</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Không nghỉ cả cuối tuần, mỗi ngày 18 bài. Nếu một phóng viên người viết 3–4 bài tin thành tích mỗi ngày, thì cần khoảng năm người.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Giống như đổi lương tháng thành lương giờ để thấy thời gian của mình đáng bao nhiêu.</div><div><b>Khi vận hành dịch vụ</b> Phải thấy trung bình mỗi ngày thì mới định được cỡ máy chủ, lượng gửi và số người thử nghiệm.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Tăng số bài gấp đôi thì dịch vụ cũng tốt gấp đôi chứ?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Càng nhiều càng tốt. Cố lên 100 bài một ngày.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Phần 01 đã thấy rồi mà. Một email chỉ chở được bốn bài thôi. Xem máy tính dưới đây để biết có bao nhiêu bài 'thật sự được đọc'.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ① Máy tính sản lượng</h3>
+    <div class="row"><label class="small">Số bài tích lũy <input type="number" id="n-arts" value="5000" min="0" step="100"></label><label class="small">Số ngày <input type="number" id="n-days" value="274" min="1"></label><label class="small">Số bài trong một email <input type="number" id="n-mail" value="4" min="1" max="20"></label></div>
+    <div id="prod-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Giải</b> Dù viết 18 bài một ngày, mỗi người đăng ký chỉ nhận một email gồm bốn bài. Phần còn lại được dùng cho mã cổ phiếu khác hoặc làm tài liệu cho phóng viên. Đây là lý do 'gửi cho ai, cái gì' quan trọng hơn sản lượng.</p>
+  <div class="limit"><b>Giới hạn của bước này</b> Trung bình làm mất đi chênh lệch từng ngày. Tháng có đợt công bố dày đặc thì có cả trăm bài mỗi ngày, còn ngày vắng thì chỉ vài bài. Ở đây chúng tôi xem đơn giản.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 1,800 ÷ 90 = 20건이에요." data-no="전체 건수를 일수로 나눠 보세요.">
+    <p class="q">Quiz kiểm tra — 1.800 bài trong 90 ngày thì trung bình mỗi ngày là bao nhiêu?</p>
+    <div class="opts"><button data-k="a">20 bài</button><button data-k="b">18 bài</button><button data-k="c">200 bài</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết với bước sau — để viết 18 bài mỗi ngày thì máy chủ không được dừng một ngày nào. Vì vậy đặt ở hai nơi.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Bước 2 · Đặt máy chủ ở hai nơi thì an toàn hơn bao nhiêu <span class="tagline">Cách: vận hành hai chiều (dự phòng)</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_servers.webp" width="1200" height="800" loading="lazy" alt="Cảnh máy chủ văn phòng có biểu tượng sấm sét, ngoài cửa sổ máy chủ đám mây thả phong bì thư xuống bằng dây, Haru giơ ngón cái và nhà nghiên cứu Ruồi giấm đánh dấu tick lên bảng kiểm tra" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Một buổi sáng máy chủ văn phòng mất điện, email không gửi tới người đăng ký. Làm sao ngăn chuyện này?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> Một máy chủ thỉnh thoảng dừng vì mất điện, hỏng hóc hoặc cập nhật. Bài của ngày bị dừng không được gửi lại.</p>
+      <p><b>Giới hạn của cách trước</b> Dù mua một máy chủ tốt, xác suất dừng vẫn không bằng 0.</p>
+      <p><b>Cách giải</b> Chạy cùng dịch vụ ở hai nơi: máy chủ local trong văn phòng và máy chủ đám mây. Chỉ khi cả hai dừng <b>cùng lúc</b> thì bài mới bị mất.</p>
+      <p class="muted">Nói đơn giản, giống như đặt báo thức cả trên điện thoại lẫn đồng hồ để bàn.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">4% và 2% thì… cộng lại là 6% hả? Hay trừ đi còn 2%?</div>
+      <p><b>Nhìn theo toán học ở trường</b> là phép nhân xác suất, tức các phép thử độc lập.</p>
+      <div class="formula">Xác suất cả hai cùng dừng = p₁ × p₂</div>
+      <table><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Ý nghĩa</th></tr>
+        <tr><td>p₁</td><td>p₁</td><td>Xác suất máy chủ local dừng trong một ngày</td></tr>
+        <tr><td>p₂</td><td>p₂</td><td>Xác suất máy chủ đám mây dừng trong một ngày</td></tr></table>
+      <p><b>Thử tính bằng số</b> p₁ = 0,04 (4%), p₂ = 0,02 (2%)</p>
+      <p>0,04 × 0,02 = <b>0,0008</b> (0,08%)<br>274 ngày × 0,04 ≈ <b>11 ngày</b> (số ngày bị hụt nếu chỉ dùng một nơi)<br>274 ngày × 0,0008 ≈ <b>0,2 ngày</b> (khi dùng hai nơi)</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Hóa ra là nhân chứ không phải cộng. 11 ngày giảm xuống 0,2 ngày!</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Giống như làm thêm một chìa khóa nhà và giao cho người nhà giữ, khả năng mất cả hai gần như bằng không.</div><div><b>Khi vận hành dịch vụ</b> Ngân hàng và cổng thông tin đặt máy chủ ở nhiều vùng, để nơi này dừng thì nơi khác tiếp quản.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Nếu hai máy chủ cùng nằm trong một tòa nhà, dùng chung một nguồn điện thì sao?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Cứ nhân là xong. 0,08%. Kết thúc.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Mất điện thì cả hai đều tắt chứ gì. Vậy là không 'độc lập'. Vì thế mới đặt một bên lên đám mây.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Lịch dưới đây mô phỏng 274 ngày. Kéo thanh trượt để đổi xác suất dừng.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ② Lịch vận hành 274 ngày</h3>
+    <div class="row"><label for="p1" class="small">Xác suất máy chủ local dừng</label><input type="range" id="p1" min="0" max="10" step="1" value="4"><b id="p1-v">4%</b></div>
+    <div class="row"><label for="p2" class="small">Xác suất máy chủ đám mây dừng</label><input type="range" id="p2" min="0" max="10" step="1" value="2"><b id="p2-v">2%</b><button class="ghost" id="reseed">Chạy lại với năm khác</button></div>
+    <div class="legend"><span style="--c:#cfe8d5">Bình thường</span><span style="--c:#ffd98a">Local dừng (đám mây tiếp quản)</span><span style="--c:#bcd7ff">Đám mây dừng (local tiếp quản)</span><span style="--c:#e57373">Cả hai dừng (mất bài)</span></div>
+    <div class="cal" id="cal" aria-label="Lịch vận hành 274 ngày"></div>
+    <div id="cal-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Giải</b> Ngày vàng và ngày xanh là những ngày một bên dừng nhưng bên kia tiếp quản nên bài vẫn được gửi. Chỉ ngày đỏ là thật sự mất. Dù tăng xác suất, ngày đỏ vẫn hiếm nhưng còn xuất hiện.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Con số này trong công việc có nghĩa là: 'hai nơi' là một cách tốn tiền gấp đôi để đổi lấy bảo hiểm, gần như không có ngày nào người đăng ký không nhận được email buổi sáng.</div>
+  <div class="limit"><b>Giới hạn của bước này</b> Trong thực tế hai máy chủ không hoàn toàn độc lập. Cùng một lỗi chương trình có thể làm cả hai dừng. Ngoài ra, cloud tính tiền theo mức dùng nên trong thời gian thử nghiệm chúng tôi chạy trong hạn mức tín dụng được cấp.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 0.1 × 0.1 = 0.01, 곧 1%예요." data-no="독립이면 두 확률을 곱해요.">
+    <p class="q">Quiz kiểm tra — hai máy chủ, mỗi cái có xác suất dừng 10% (độc lập với nhau), xác suất cả hai cùng dừng là bao nhiêu?</p>
+    <div class="opts"><button data-k="a">20%</button><button data-k="b">10%</button><button data-k="c">1%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết với bước sau — đã không dừng, giờ là lúc hỏi người dùng xem dịch vụ có ích không.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Bước 3 · Gửi cho phóng viên, hỏi người dùng <span class="tagline">Cách: thử nghiệm alpha và khảo sát</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Tình huống. Nhận được 63 phiếu khảo sát và 70% nói 'hài lòng'. Có thể tin 70% này không?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> Với người làm ra, mọi bài đều có vẻ ổn. Cần ý kiến của người dùng.</p>
+      <p><b>Giới hạn của cách trước</b> Ý kiến của vài người rất dễ bị ảnh hưởng bởi may rủi.</p>
+      <p><b>Cách giải</b> Hỏi theo hai hướng. ① Mời phóng viên báo kinh tế làm người thử nghiệm, gửi hơn 5.000 bài tự động thật để chỉnh định dạng ② Khảo sát tại chỗ tại hội chợ tài chính và sự kiện thanh niên (63 phiếu) và khảo sát trực tuyến (400 người). Dựa trên kết quả để chốt bản nội dung.</p>
+      <p class="muted">Nói đơn giản, giống như nếm canh không phải bằng một muỗng mà bằng nhiều muỗng.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Sai số ±bao nhiêu %p thì ngày nào tôi cũng nghe trên tin tức, nhưng tính toán thì đây là lần đầu.</div>
+      <p><b>Nhìn theo toán học ở trường</b> là căn bậc hai và tỉ lệ. Càng đông người thì dao động càng nhỏ.</p>
+      <div class="formula">Sai số ≈ 1,96 × √( p × (1 − p) ÷ n )</div>
+      <table><tr><th>Ký hiệu</th><th>Cách đọc</th><th>Ý nghĩa</th></tr>
+        <tr><td>n</td><td>n</td><td>Số người đã trả lời</td></tr>
+        <tr><td>p</td><td>p</td><td>Tỉ lệ đáp 'có' (khi chưa biết, dùng 0,5 để rộng nhất)</td></tr>
+        <tr><td>1.96</td><td>Số một, chấm chín</td><td>Hằng số dùng ở mức tin cậy 95%</td></tr></table>
+      <p><b>Thử tính bằng số</b> khi p = 0,5</p>
+      <p>n = 400: √(0.25 ÷ 400) = 0.025 → 1.96 × 0.025 ≈ <b>±4.9%p</b><br>n = 63: √(0.25 ÷ 63) ≈ 0.063 → 1.96 × 0.063 ≈ <b>±12.3%p</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">70% trong 63 phiếu tại chỗ thực ra có thể nằm đâu đó trong khoảng 58%–82%. Vì vậy mới hỏi thêm 400 người trực tuyến.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Giống như đánh giá 4,5 sao từ 300 bài review đáng tin hơn 5,0 sao từ 3 bài review.</div><div><b>Khi thử sản phẩm</b> Tại chỗ lấy câu chuyện sâu, trực tuyến lấy số lượng lớn; hai bên bổ sung cho nhau.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Tăng số người trả lời lên gấp bốn thì sai số cũng giảm còn một phần tư chứ?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Hỏi gấp bốn thì chính xác gấp bốn. Bỏ bao nhiêu công thì ra bấy nhiêu chứ.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Trong công thức có căn bậc hai đấy. Đổi n từ 100 thành 400 rồi tự xem.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ③ Sai số khảo sát</h3>
+    <div class="row"><label for="sn" class="small">Số người trả lời n</label><input type="range" id="sn" min="20" max="1000" step="1" value="63"><b id="sn-v">63 người</b></div>
+    <div class="row"><label for="sp" class="small">Tỉ lệ 'hài lòng' p</label><input type="range" id="sp" min="5" max="95" step="5" value="70"><b id="sp-v">70%</b></div>
+    <div class="row"><button class="ghost" data-n="63">63 phiếu tại chỗ</button><button class="ghost" data-n="400">400 người trực tuyến</button><button class="ghost" data-n="100">100 người</button></div>
+    <div id="sv-out" aria-live="polite"></div>
+  </div>
+  <p><b>Giải</b> Tăng số người trả lời lên bốn lần thì sai số chỉ giảm còn một nửa. Vì có căn bậc hai. Vì vậy doanh nghiệp nhỏ thường trộn 'hỏi sâu ít người' và 'hỏi rộng nhiều người'.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Trong công việc, con số này có nghĩa là: '70% ±12%p' chỉ được nói 'phần lớn là thích', không được tuyên bố '70% thích'.</div>
+
+  <div class="aicheck" id="ai-check">
+    <b>Góc đánh giá của AI — có nên tin nguyên văn câu báo cáo này không?</b>
+    <p>Giả sử một công cụ tóm tắt AI đã tóm tắt kết quả khảo sát tại chỗ như sau.</p>
+    <div class="box soft"><p style="margin:0">«Trong 63 người được khảo sát, 70% hài lòng, nên trong 5 triệu nhà đầu tư cá nhân, 3.5 triệu người có nhu cầu dùng dịch vụ này.»</p></div>
+    <div class="say" data-who="robo" data-face="robo_happy">3.5 triệu người thì hay quá! Đưa ngay vào kế hoạch kinh doanh.</div>
+    <div class="quiz" data-answer="c" data-ok="맞아요. 박람회에 온 사람은 이미 투자에 관심이 많은 사람이라 전체 투자자를 대표하지 않아요. 게다가 오차범위도 ±12%p 가까이 됩니다." data-no="설문을 받은 장소가 어디였는지 떠올려 보세요.">
+      <p class="q">Vấn đề lớn nhất là gì?</p>
+      <div class="opts"><button data-k="a">Tính sai (70% của 5 triệu không phải 3.5 triệu)</button><button data-k="b">Thiếu đơn vị số liệu</button><button data-k="c">Đã mở rộng 63 người đến hội chợ thành toàn bộ nhà đầu tư</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Phép tính đúng nhưng câu hỏi sai. Hỏi ai quan trọng hơn con số.</div>
+  </div>
+
+  <div class="limit"><b>Giới hạn của bước này</b> Công thức sai số giả định 'người được chọn ngẫu nhiên'. Với người tự đến như khách hội chợ thì không đúng. Trang này không đưa con số hài lòng thật, 70% chỉ là số ví dụ để tập tính toán.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. √4 = 2라서 오차범위는 절반이 돼요." data-no="식에 제곱근이 있어요. √4는?">
+    <p class="q">Quiz kiểm tra — tăng số người trả lời lên 4 lần thì sai số thế nào?</p>
+    <div class="opts"><button data-k="a">Còn một phần tư</button><button data-k="b">Còn một nửa</button><button data-k="c">Giữ nguyên</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết với bước sau — đã biết có ích, giờ phải tìm ai sẽ trả tiền. Đây là câu chuyện mục tiêu ③.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Bước 4 · Kiếm bằng quảng cáo hay bán cho doanh nghiệp <span class="tagline">Cách: so sánh mô hình kinh doanh và pivot</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_roadshow.webp" width="1200" height="800" loading="lazy" alt="Tại bàn một sự kiện fintech Đông Nam Á, Tiến sĩ và trợ lý Haru đang trình diễn biểu đồ cổ phiếu trên laptop, ba khách địa phương ghé xem, phía sau có máy quay truyền hình" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Kế hoạch ban đầu là cho xem miễn phí thật nhiều rồi kiếm bằng quảng cáo. Mỗi ngày cần bao nhiêu người đến thì công ty mới chạy được?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> Mô hình quảng cáo (dựa trên lưu lượng) chỉ có lãi khi lượng truy cập rất lớn. Công ty nhỏ khó gom được con số đó.</p>
+      <p><b>Giới hạn của cách trước</b> Doanh thu dự kiến trong kế hoạch dao động mạnh chỉ vì một giả định về tỉ lệ truy cập hay số lần nhấp sai.</p>
+      <p><b>Cách giải</b> Tính ngược để biết cần bao nhiêu người truy cập để có cùng doanh thu, rồi chuyển sang B2B: thu phí hàng tháng từ khách hàng doanh nghiệp (như báo chí). Việc đổi hướng dịch vụ như vậy gọi là pivot.</p>
+      <p class="muted">Nói đơn giản, giống như thay vì bán nghìn chiếc bánh bao ngoài đường thì tìm đường giao đều đặn cho nhà ăn của một công ty mỗi tháng.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Có tới năm phép nhân nối tiếp nhau. Đọc từng cái một nhé.</div>
+      <p><b>Nhìn theo toán học ở trường</b> là hàm bậc nhất ghép nhân, và giải ngược công thức đó.</p>
+      <div class="formula">Doanh thu quảng cáo tháng = lượt truy cập mỗi ngày × số lần nhấp mỗi người × số quảng cáo × đơn giá mỗi lần × 30</div>
+      <p><b>Thử tính bằng số</b> (đều là số ví dụ) 3 lần nhấp, 2 quảng cáo, 1 won mỗi lần thì</p>
+      <p>Số tiền một người truy cập mang lại trong tháng = 3 × 2 × 1 × 30 = <b>180 won</b><br>Năm khách hàng B2B × 1 triệu won mỗi tháng = 5 triệu won, để bằng số đó<br>5 triệu ÷ 180 ≈ <b>27.778 người</b> / ngày</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Năm doanh nghiệp tương đương 28 nghìn người mỗi ngày. Lý do doanh nghiệp nhỏ chọn B2B hiện ra rõ bằng số.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Trong đời thường</b> Khác biệt giữa kiếm sinh hoạt bằng lượt xem YouTube và ký hợp đồng sản xuất video với vài công ty.</div><div><b>Trong startup</b> Doanh thu đầu tiên thường đến từ B2B, còn B2C lớn lên sau khi đã có tên tuổi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Đơn giá quảng cáo từ 1 won lên 2 won thì số người truy cập cần thiết thay đổi thế nào?</div>
+    <div class="say" data-who="robo" data-face="robo_wow">Đơn giá gấp đôi thì quảng cáo chắc chắn thắng! Người truy cập sẽ kéo đến nhanh thôi.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Giảm một nửa thì vẫn hơn mười nghìn người. Kéo thanh trượt rồi xem 'số người truy cập cần thiết'.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ④ Máy tính mô hình kinh doanh (đều là số ví dụ)</h3>
+    <div class="row"><label for="bv" class="small">Lượt truy cập mỗi ngày</label><input type="range" id="bv" min="500" max="50000" step="500" value="5000"><b id="bv-v">5.000 người</b></div>
+    <div class="row"><label for="bc" class="small">Số lần nhấp mỗi người</label><input type="range" id="bc" min="1" max="6" step="0.5" value="3"><b id="bc-v">3 lần</b>
+      <label for="bp" class="small">Đơn giá quảng cáo mỗi lần</label><input type="range" id="bp" min="0.5" max="3" step="0.5" value="1"><b id="bp-v">1 won</b></div>
+    <div class="row"><label for="bn" class="small">Khách hàng B2B</label><input type="range" id="bn" min="1" max="20" step="1" value="5"><b id="bn-v">5 khách</b>
+      <label for="bf" class="small">Phí hàng tháng</label><input type="range" id="bf" min="10" max="300" step="10" value="100"><b id="bf-v">1 triệu won</b></div>
+    <div id="bm-out" aria-live="polite"></div>
+  </div>
+  <p><b>Giải</b> Mô hình quảng cáo tỉ lệ thuận với số lượt truy cập, còn B2B tỉ lệ thuận với số khách hàng doanh nghiệp. Với công ty nhỏ, tìm năm khách hàng doanh nghiệp nhanh hơn gom hàng chục nghìn lượt truy cập.</p>
+  <div class="box soft">
+    <h3>Các thị trường đã thử tiếp cận</h3>
+    <ol>
+      <li><b>B2B trong nước</b> — bàn bạc hợp đồng cung cấp bài cho báo chí (phí hàng tháng), và ký thỏa thuận nội dung để chỉnh dịch vụ thông tin đầu tư theo hướng của đơn vị đánh giá tín dụng.</li>
+      <li><b>Dịch vụ API</b> — làm API báo cáo thông tin đầu tư để dịch vụ khác lấy về dùng. Cùng năm, đề tài phát triển API fintech cũng đạt đánh giá cuối kỳ.</li>
+      <li><b>Đông Nam Á</b> — tham gia demo day (KOTRA, trung tâm hỗ trợ fintech), phỏng vấn trên truyền hình địa phương ở Malaysia, gặp gỡ người mua, và ký MOU hợp tác với một quỹ đầu tư mạo hiểm ở Indonesia. Bài tự động tiếng Anh và tiếng Trung được dùng vào lúc này.</li>
+    </ol>
+  </div>
+  <div class="limit"><b>Giới hạn của bước này</b> Máy tính chỉ cho thấy 'điều kiện tối thiểu' của mô hình quảng cáo. Chi phí thu hút người truy cập và thời gian bán cho doanh nghiệp không được tính. Mục tiêu ③ dừng ở 70% vì hợp đồng bị đẩy sang sau thời gian dự án.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 한 명이 벌어 주는 돈이 두 배가 되니 필요한 방문자는 절반이에요." data-no="필요한 방문자 = 목표 매출 ÷ (한 명이 벌어 주는 돈)이에요.">
+    <p class="q">Quiz kiểm tra — đơn giá quảng cáo tăng gấp đôi thì để có cùng doanh thu cần bao nhiêu người truy cập mỗi ngày?</p>
+    <div class="opts"><button data-k="a">Còn một nửa</button><button data-k="b">Gấp đôi</button><button data-k="c">Giữ nguyên</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Đối đầu — một máy chủ để tiết kiệm, hay chia hai nơi?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Nhà nghiên cứu Ruồi giấm" width="120" height="120"><div><b>Nhà nghiên cứu Ruồi giấm</b><br><span class="small">Local + cloud ở hai nơi</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">Một máy chủ local để tiết kiệm chi phí</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="robo" data-face="robo_coin">Tiền đám mây là tiền bị rò rỉ. Một máy chủ trong văn phòng là đủ.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Một buổi sáng email không tới, người đăng ký bỏ đi thì thiệt hại mới lớn hơn.</div>
+    <p class="small muted">Tiêu chí chấm: mô phỏng 274 ngày mười lần (local 4%, cloud 2%), đếm trung bình bao nhiêu ngày email buổi sáng bị hụt. Ít hơn thì thắng. Con số là kết quả mô phỏng cho mục đích giáo dục.</p>
+    <button id="d-run">Xem kết quả</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="after">
+  <h2>Sau đó — kinh doanh đã đi tiếp đến đâu</h2>
+  <div class="tl">
+    <div><b>Tháng 12/2017 · Sở hữu trí tuệ</b>Nộp đơn hai bằng sáng chế liên quan đến robot báo chí và một nhãn hiệu. Câu chuyện bằng sáng chế nằm ở <a href="https://adminmrobo.github.io/patent_lab/">Phòng thí nghiệm bằng sáng chế</a>.</div>
+    <div><b>Tháng 12/2017 · Nâng cấp dữ liệu</b>Với hỗ trợ hiện vật nâng cấp dịch vụ dữ liệu lớn và thỏa thuận hỗ trợ nội dung, bắt đầu pivot sang hướng đơn vị đánh giá tín dụng.</div>
+    <div><b>Tháng 1–3/2018 · Nước ngoài và quảng bá</b>MOU với VC Indonesia, quảng bá ICT Thế vận hội Pyeongchang, tham gia sự kiện fintech Hàn Quốc–Malaysia, được chọn vào dự án voucher bằng sáng chế.</div>
+    <div><b>2018 · Hỗ trợ marketing doanh nghiệp một người</b>Khảo sát hơn 100 khách hàng địa phương ở Thái Lan, Indonesia, Việt Nam chia thành năm nhóm, và lập kế hoạch chỉnh bản mẫu cho phù hợp với địa phương.</div>
+    <div><b>Nhiệm vụ tiếp theo · Blockchain</b>Ý kiến 'cần hỗ trợ tiếp' trong báo cáo cuối là dịch vụ kết hợp tiền mã hóa và blockchain, và ý tưởng này dẫn tới API dữ liệu Token tiền mã hóa 2019 thuộc <a href="https://adminmrobo.github.io/mrobo_legacy_01_kisa/">dự án hỗ trợ phát triển API fintech</a>.</div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_judge">Ý kiến tổng hợp trong báo cáo cuối cùng là 'rất hài lòng'. Vì đã hoàn thành mục tiêu phát triển dịch vụ ban đầu, và vì đã học được chỗ cần sửa khi gõ cửa thị trường nước ngoài.</div>
+</section>
+
+<section id="summary">
+  <h2>Tóm tắt</h2>
+  <div class="box">
+    <ol>
+      <li>Trong 9 tháng, 274 ngày, trung bình khoảng 18 bài mỗi ngày, tự động tạo hơn 5.000 bài (bước 1).</li>
+      <li>Chạy ở hai nơi, local và cloud, chỉ khi cả hai cùng dừng bài mới bị mất (bước 2).</li>
+      <li>Chỉnh định dạng qua phóng viên thử nghiệm và khảo sát tại chỗ, trực tuyến, có tính đến việc mẫu nhỏ thì sai số lớn (bước 3).</li>
+      <li>Xác nhận yêu cầu lượng truy cập lớn của mô hình quảng cáo và mở rộng thị trường sang B2B, API, Đông Nam Á (bước 4).</li>
+    </ol>
+    <p><b>Con số này trong công việc có nghĩa là</b> — mức đạt 100%·100%·70% là báo cáo trạng thái: 'làm và chạy đã xong, bán còn đang tiếp diễn'.</p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Kết</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Dịch vụ đầu tiên của công ty nhỏ phải thi ba lần. Có dừng không, có hữu ích không, ai trả tiền. Hai câu đầu có thể thiết kế bằng số.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Hai nơi vận hành, lần này tôi thắng. Bảo hiểm là thứ mua trước khi xảy ra tai nạn.</div>
+  <div class="say" data-who="robo" data-face="robo_sigh">Tiết kiệm tiền máy chủ mà làm rụng mất mười ngày email buổi sáng… mất cả vốn lẫn lời.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Câu chuyện tiếp theo nằm ở phần BigKinds 2017 và API fintech. Có thể đi thẳng từ mục lục.</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">Ai đã đọc cả hai phần, cảm ơn nhiều! Uống tách trà rồi hãy đi nhé.</div>
+</section>
+
+<section id="kg-table">
+  <h2>Khái niệm trong trang này</h2>
+  <table class="t">
+    <tr><th>Khái niệm</th><th>Trong trang này</th><th>Khái niệm tiếp theo</th></tr>
+    <tr><td>Trung bình (sản lượng mỗi ngày)</td><td>Máy tính sản lượng bước 1</td><td>Thông lượng, lập kế hoạch công suất</td></tr>
+    <tr><td>Quy tắc nhân cho sự kiện độc lập</td><td>Vận hành hai nơi bước 2</td><td>Dự phòng, tính sẵn sàng</td></tr>
+    <tr><td>Sai số mẫu, sai số</td><td>Khảo sát bước 3</td><td>Khoảng tin cậy, thiết kế mẫu</td></tr>
+    <tr><td>Thiên lệch mẫu</td><td>Góc đánh giá của AI</td><td>Chọn mẫu ngẫu nhiên, tính đại diện</td></tr>
+    <tr><td>Kinh tế đơn vị (số tiền một người mang lại)</td><td>Máy tính mô hình kinh doanh bước 4</td><td>Điểm hòa vốn, pivot</td></tr>
+  </table>
+  <div class="hashtags"><span>#ĐạiHọcTiênPhongKhởiNghiệp</span><span>#ThửNghiệmAlpha</span><span>#DựPhòng</span><span>#SaiSố</span><span>#B2B</span><span>#Pivot</span><span>#ThịTrườngĐôngNamÁ</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Các khái niệm và phương pháp xuất hiện trong trang này được gom lại một chỗ. Tìm kiếm, bấm từng mục để xem quan hệ với các mục lân cận, và quay lại phần chính bằng "Xem giải thích".</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn về dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__02_service_record__index", "nodes": [{"id": "lab:concept/mean-throughput", "type": "Concept", "label": {"ko": "하루 평균 생산량", "en": "daily throughput", "vi": "Sản lượng trung bình mỗi ngày"}, "page": "startup2017__02_service_record__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "vi": "Tổng số bài ÷ số ngày. 5.000 ÷ 274 ≈ 18,2 bài."}}, {"id": "lab:concept/independent-events", "type": "Concept", "label": {"ko": "독립 사건의 곱셈 법칙", "en": "multiplication rule for independent events", "vi": "Quy tắc nhân cho sự kiện độc lập"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math"], "match": [], "definition": {"ko": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "vi": "Xác suất hai sự kiện không ảnh hưởng nhau cùng xảy ra bằng tích hai xác suất."}}, {"id": "lab:concept/redundancy", "type": "Concept", "label": {"ko": "이중화", "en": "redundancy", "vi": "Dự phòng"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data"], "match": [], "definition": {"ko": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "vi": "Thiết kế chạy cùng dịch vụ ở hai nơi trở lên để một nơi dừng vẫn tiếp tục."}}, {"id": "lab:concept/margin-of-error", "type": "Concept", "label": {"ko": "오차범위", "en": "margin of error", "vi": "Sai số"}, "page": "startup2017__02_service_record__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "vi": "1,96 × √(p(1−p)/n). Mẫu gấp bốn thì sai số còn một nửa."}}, {"id": "lab:concept/sampling-bias", "type": "Concept", "label": {"ko": "표본 편향", "en": "sampling bias", "vi": "Thiên lệch mẫu"}, "page": "startup2017__02_service_record__index", "anchor": "#ai-check", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "vi": "Lệch do mẫu không đại diện cho toàn thể. Ví dụ khảo sát khách hội chợ."}}, {"id": "lab:concept/unit-economics", "type": "Concept", "label": {"ko": "단위 경제성", "en": "unit economics", "vi": "Kinh tế đơn vị"}, "page": "startup2017__02_service_record__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "vi": "Cách tính mô hình kinh doanh dựa trên số tiền một khách (người truy cập) mang lại."}}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "vi": "Thống kê mô tả"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/probability", "type": "Topic", "label": {"ko": "확률", "en": "Probability", "vi": "Xác suất"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/availability", "type": "Topic", "label": {"ko": "가용성", "en": "Availability", "vi": "Tính sẵn sàng"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/confidence-interval", "type": "Topic", "label": {"ko": "신뢰구간", "en": "Confidence intervals", "vi": "Khoảng tin cậy"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/survey-design", "type": "Topic", "label": {"ko": "표본 설계", "en": "Survey design", "vi": "Thiết kế mẫu"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/business-model", "type": "Topic", "label": {"ko": "사업 모델", "en": "Business models", "vi": "Mô hình kinh doanh"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/mean-throughput", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/independent-events", "p": "lab:broader", "o": "lab:topic/probability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/redundancy", "p": "lab:broader", "o": "lab:topic/availability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/margin-of-error", "p": "lab:broader", "o": "lab:topic/confidence-interval", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/sampling-bias", "p": "lab:broader", "o": "lab:topic/survey-design", "anchor": "#ai-check", "confidence": "medium"}, {"s": "lab:concept/unit-economics", "p": "lab:broader", "o": "lab:topic/business-model", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/02", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/mean-throughput"}, {"@id": "lab:concept/independent-events"}, {"@id": "lab:concept/redundancy"}, {"@id": "lab:concept/margin-of-error"}, {"@id": "lab:concept/sampling-bias"}, {"@id": "lab:concept/unit-economics"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/mean-throughput", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "하루 평균 생산량", "@language": "ko"}, {"@value": "daily throughput", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/independent-events", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "독립 사건의 곱셈 법칙", "@language": "ko"}, {"@value": "multiplication rule for independent events", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/probability"}]}, {"@id": "lab:concept/redundancy", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "이중화", "@language": "ko"}, {"@value": "redundancy", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/availability"}]}, {"@id": "lab:concept/margin-of-error", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "오차범위", "@language": "ko"}, {"@value": "margin of error", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/confidence-interval"}]}, {"@id": "lab:concept/sampling-bias", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 편향", "@language": "ko"}, {"@value": "sampling bias", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#ai-check", "skos:definition": [{"@value": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/survey-design"}]}, {"@id": "lab:concept/unit-economics", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "단위 경제성", "@language": "ko"}, {"@value": "unit economics", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/business-model"}]}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/probability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "확률", "@language": "ko"}, {"@value": "Probability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/availability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "가용성", "@language": "ko"}, {"@value": "Availability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/confidence-interval", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "신뢰구간", "@language": "ko"}, {"@value": "Confidence intervals", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/survey-design", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 설계", "@language": "ko"}, {"@value": "Survey design", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/business-model", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "사업 모델", "@language": "ko"}, {"@value": "Business models", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chín tháng làm, vận hành và bán ra nước ngoài — Hồ sơ dự án Money-Robo · 2017 Đại học tiên phong khởi nghiệp | Phòng thí nghiệm AHNBOAT", "number": "02", "series": "startup2017 — Hai bài về Đại học Khởi nghiệp 2017", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean-throughput", "lab:concept/independent-events", "lab:concept/redundancy", "lab:concept/margin-of-error", "lab:concept/sampling-bias", "lab:concept/unit-economics"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Chín tháng làm, vận hành và bán ra nước ngoài — Hồ sơ dự án Money-Robo · 2017 Đại học tiên phong khởi nghiệp | Phòng thí nghiệm AHNBOAT. startup2017 — hai phần của Đại học tiên phong khởi nghiệp 2017, v1.0.", "title_ko": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Viết bởi Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · Giám đốc điều hành M-Robo</p>
+  <p class="privacy">Thông tin liên hệ, địa chỉ cơ sở kinh doanh, tên và ngày sinh thành viên, chi phí và hỗ trợ dự án, doanh thu và số tiền đầu tư, số nhân sự, mã đơn sở hữu trí tuệ, tên khách hàng và đối tác hợp tác có trong hồ sơ gốc đều không được đưa vào trang này. Số tiền trong máy tính và tỉ lệ hài lòng chỉ là số ví dụ cho mục đích giáo dục.</p>
+  <p class="small"><a href="../">Mục lục startup2017</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">Kho GitHub</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="record.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

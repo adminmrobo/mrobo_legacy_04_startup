@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lọc bằng nguyên tắc đầu tư, để robot viết hộ — Trợ lý đầu tư Money-Robo · Đại học Khởi nghiệp 2017 | Phòng nghiên cứu AHNBOAT</title>
+<meta name="description" content="Trang giới thiệu Money-Robo, trợ lý đầu tư dành cho nhà đầu tư cá nhân do (주)M-Robo phát triển trong chương trình nuôi dưỡng đại học tiên phong khởi nghiệp năm 2017 (thương mại hóa ý tưởng khởi nghiệp). Trang này tái hiện trực tiếp trên trình duyệt quy trình: lọc nguyên tắc đầu tư → tìm sự kiện → chọn lọc → viết bài báo tiếng Hàn, Anh, Trung.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lọc bằng nguyên tắc đầu tư, để robot viết hộ — Trợ lý đầu tư Money-Robo">
+<meta property="og:description" content="Đại học Khởi nghiệp 2017 · Thương mại hóa ý tưởng khởi nghiệp. Hãy tự chạy thử quy trình lọc công ty theo ba điều kiện và tìm sự kiện trong công bố để viết thành bài báo.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.ez{display:inline-block;margin-top:6px;font-size:14px;color:#7a3fd6}
+.art{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff;margin:10px 0}
+.art h4{margin:0 0 6px;font-size:17px}
+.mail{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.mail .mh{background:var(--panel2);padding:8px 14px;font-size:13.5px;color:var(--muted)}
+.mail .mb{padding:4px 14px 12px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+table.t td.y{color:var(--good);font-weight:700}table.t td.n{color:var(--bad);font-weight:700}
+table.t tr.pass td:first-child{box-shadow:inset 4px 0 0 var(--good)}
+.tw{overflow:auto}
+.seg{display:inline-flex;border:1px solid #b9c1cc;border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;background:#fff;color:var(--ink);font-weight:600;padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=range]{width:220px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["로봇저널리즘","투자 원칙","이벤트 추출","자동 기사 작성","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="Lọc bằng nguyên tắc đầu tư, để robot viết hộ — Trợ lý đầu tư Money-Robo · Đại học Khởi nghiệp 2017 | Phòng nghiên cứu AHNBOAT">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — Hai bài về Đại học Khởi nghiệp 2017">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 01</b>
+<nav aria-label="Điều hướng trong trang"><a href="#three">Tóm tắt 3 dòng</a><a href="#project">Tổng quan dự án</a><a href="#try">Trải nghiệm dịch vụ</a><a href="#s1">1 Nguyên tắc</a><a href="#s2">2 Sự kiện</a><a href="#s3">3 Chọn lọc</a><a href="#s4">4 Bài báo</a><a href="#duel">Đối đầu</a><a href="#kg">Chỉ mục</a><a href="../">Mục lục</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="Bức ảnh bìa: bên đống hồ sơ công bố, chỉ những công ty đi qua ba lớp lọc xanh lá, xanh dương và vàng kim mới rơi xuống, còn các thành viên phòng nghiên cứu tụ lại trước thẻ bài báo và màn hình thư"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">Di sản M-Robo 04 · Đại học Khởi nghiệp 2017</span>
+  <h1>Lọc bằng nguyên tắc đầu tư, để robot viết hộ — Trợ lý đầu tư Money-Robo</h1>
+  <p class="sub">Trợ lý đầu tư cho nhà đầu tư cá nhân. Chỉ dùng dữ liệu công bố đáng tin, rà soát hơn 2.000 mã cổ phiếu, và truyền đạt nhanh, dễ hiểu bằng báo chí do robot viết.</p>
+  <div class="say" data-who="doc" data-face="doc_front">Năm 2017, khi công ty bước sang năm thứ hai, chúng tôi đưa dịch vụ này vào hồ sơ dự án thương mại hóa. Mục tiêu chỉ có một: giúp nhà đầu tư cá nhân bớt thất bại.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Màn hình trải nghiệm bên dưới chạy thật. Nhập công bố của một công ty giả định, bạn sẽ thấy ngay kết quả từ kiểm tra nguyên tắc đến bài báo tiếng Hàn, Anh, Trung.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Bài đầu tư do robot viết… lỡ sai một con số là mất tiền thật chứ?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Đọc hết 2.000 mã trong một ngày thì người không làm nổi đâu. Ai nhanh hơn thì được lợi.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Dành cho người mới đến — trang này trong 3 dòng</h2>
+    <ol>
+      <li><span class="tag">Làm gì:</span> Lọc công ty tốt bằng số liệu trong công bố của doanh nghiệp, tìm thay đổi đáng chú ý (sự kiện), viết thành bài báo rồi gửi qua email.</li>
+      <li><span class="tag">Vì sao quan trọng:</span> Nhà đầu tư cá nhân thiếu kiến thức, thời gian và tiền bạc; thông tin dễ hiểu thì khó tin, thông tin đáng tin thì khó đọc.</li>
+      <li><span class="tag">Trong công việc:</span> Nhà báo nhận được bản thảo bài viết; nhà đầu tư nhận báo cáo cá nhân hóa mỗi sáng.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Bạn không cần biết mã lập trình hay công thức. Chỉ cần bấm nút và đọc kết quả là theo kịp đến cuối.</p>
+    <details class="abbr"><summary>Chú giải các chữ viết tắt tiếng Anh trong trang này</summary>
+      <p>DART — Hệ thống công bố điện tử của Cơ quan Giám sát Tài chính Hàn Quốc · KIND — Kênh công bố doanh nghiệp của Sở Giao dịch Chứng khoán Hàn Quốc · API — cửa giao tiếp để các chương trình trao đổi dữ liệu với nhau (Application Programming Interface) · %p — phần trăm điểm, hiệu của hai phần trăm</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Tổng quan dự án — được hỗ trợ gì và đã làm được đến đâu</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Dự án hỗ trợ</h3>
+      <p><b>Đại học Khởi nghiệp 2017 · Thương mại hóa ý tưởng khởi nghiệp</b><br><span class="muted">Lĩnh vực đăng ký: Kỹ thuật (nhân lực kỹ thuật chuyên môn)</span></p>
+      <p><b>Đề tài</b> Dịch vụ tuyển chọn cho nhà đầu tư cá nhân dựa trên báo chí robot <b>Money-Robo</b></p>
+      <p><b>Thời gian dự án</b> Tháng 7/2017 ~ Tháng 3/2018</p>
+      <p><b>Giai đoạn đạt được</b> Hoàn thành phát triển sản phẩm mẫu (dịch vụ) → kiểm thử alpha → chuẩn bị đăng ký dịch vụ thương mại</p>
+    </div>
+    <div class="box">
+      <h3>Những gì đã làm lúc đó</h3>
+      <ol>
+        <li>Động cơ tìm kiếm — thu thập công bố → trích xuất sự kiện → chọn lọc. Sự kiện được chia thành 126 loại</li>
+        <li>Báo cáo — đặt góc nhìn bài viết → viết bài → gửi email. Đã hoàn thành bài về kết quả kinh doanh và tỷ lệ sở hữu, kể cả bài tiếng Anh và tiếng Trung</li>
+        <li>Tìm kiếm theo nguyên tắc đầu tư — tìm công ty thỏa mãn đồng thời tăng trưởng, sinh lời và thanh khoản (trình diễn chatbot)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">Trang này là bài <b>giới thiệu</b> dịch vụ đó. Màn hình trải nghiệm bên dưới tái hiện trên trình duyệt <b>trình tự xử lý đã được xây dựng lúc bấy giờ</b> (lọc theo nguyên tắc → tìm sự kiện → chọn lọc → viết bài). Tên công ty và số liệu đều là dữ liệu giả định dùng cho giáo dục.</div>
+  <div class="say" data-who="doc" data-face="doc_board">Dự án này đi cùng dự án BigKinds cùng năm (dạy robot phóng viên). Nếu ở đó chúng tôi học cách 'viết bài báo', thì ở đây chúng tôi làm thành dịch vụ 'viết gì cho ai'.</div>
+</section>
+
+<section id="cast">
+  <h2>Nhân vật</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Tiến sĩ" width="96" height="96"><figcaption>Tiến sĩ · giải thích và phán quyết</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Trợ lý Haru" width="96" height="96"><figcaption>Trợ lý Haru · thí nghiệm và công bố con số</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Nhà nghiên cứu Ruồi giấm" width="96" height="96"><figcaption>Nhà nghiên cứu Ruồi giấm · phe hoài nghi</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="AbaBot" width="96" height="96"><figcaption>AbaBot · phe tự tin</figcaption></figure>
+    <figure><img data-sprite="sia_smile" data-size="192" alt="Thực tập sinh Sia" width="96" height="96"><figcaption>Thực tập sinh Sia · tổng hợp</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Vì sao cần dịch vụ này</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_investor.webp" width="1200" height="800" loading="lazy" alt="Cảnh nhà đầu tư đi làm vò đầu trước chồng báo và hồ sơ công bố lúc đêm khuya, trợ lý Haru đưa cho một bản báo cáo một trang" onerror="this.parentNode.hidden=true"></figure>
+  <div class="grid3">
+    <div class="box soft"><h3>① Thiếu kiến thức</h3><p>Nếu không có kiến thức cơ bản đọc báo cáo tài chính, dù xem công bố cũng khó biết đâu là tin tốt.</p></div>
+    <div class="box soft"><h3>② Thiếu thời gian</h3><p>Nhà đầu tư đi làm không có thời gian rảnh để thu thập và phân tích thông tin. Số mã cổ phiếu vượt quá 2.000.</p></div>
+    <div class="box soft"><h3>③ Thiếu tiền</h3><p>Thông tin trả phí đáng tin và dịch vụ chuyên gia có phí đăng ký đắt, gây gánh nặng cho nhà đầu tư nhỏ lẻ.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Dịch vụ khuyến nghị mã</h3><p>Dễ hiểu nhưng <b>không đáng tin</b>.</p></div>
+    <div class="box"><h3>Sách chuyên môn · bản gốc công bố</h3><p>Đáng tin nhưng <b>khó và tốn nhiều thời gian.</b> Thông tin về cổ phiếu vừa và nhỏ thường chỉ có trong công bố.</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">Vì vậy mục tiêu là 'thông tin đáng tin, viết bằng lời dễ hiểu, và nhanh'. Nghịch lý này đã được trình bày bằng số liệu cụ thể hơn trong <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/01_dilemma/">Tập 01 của BigKinds</a>.</div>
+</section>
+
+<section id="map">
+  <h2>Bức tranh lớn — từ một công bố đến một bài báo trong hộp thư của bạn</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>Công bố</b>doanh thu, lợi nhuận, dòng tiền, sở hữu</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 Lọc theo nguyên tắc</b>có thỏa mãn cả ba điều kiện không</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Tìm sự kiện</b>thay đổi như chuyển lỗ thành lãi, tăng vọt</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Chọn lọc</b>chấm điểm xem viết gì trước</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Viết bài</b>theo độc giả, bằng tiếng Hàn·Anh·Trung</div>
+  </div>
+  <p class="small muted">Thiết kế lúc đó: phần động cơ tìm kiếm đảm nhận 'thu thập dữ liệu → trích xuất sự kiện → chọn lọc sự kiện', còn phần báo cáo đảm nhận 'đặt góc nhìn (thời điểm) viết bài → viết bài'. Bước 1, lọc theo nguyên tắc, là chức năng dùng chatbot để tìm các công ty tốt.</p>
+</section>
+
+<section id="try">
+  <h2>Trải nghiệm dịch vụ — công bố thường niên của 12 công ty giả định <span class="stamp real">chạy thật</span></h2>
+  <div class="panel">
+    <p class="small">Tên công ty và số liệu đều là dữ liệu giả định dùng cho giáo dục (đơn vị: triệu won). Bảng thí nghiệm 1~4 bên dưới chạy cùng nhau trên bộ dữ liệu này.</p>
+    <div class="tw"><table class="t" id="mr-data"></table></div>
+  </div>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Bước 1 · Lọc công ty tốt bằng ba điều kiện <span class="tagline">Cách làm: kiểm tra nguyên tắc đầu tư</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Tình huống. Bạn bè nói "doanh thu tăng vọt đấy!" rồi giới thiệu một công ty. Chỉ nhìn doanh thu rồi mua có ổn không?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Có công ty doanh thu tăng nhưng vẫn lỗ, hoặc có lợi nhuận trên sổ sách mà tiền mặt không về.</p>
+      <p><b>Hạn chế của cách trước</b> Khuyến nghị mã chỉ nhìn một con số (doanh thu) thì dễ hiểu nhưng rất dễ rơi vào bẫy.</p>
+      <p><b>Giải pháp</b> Phải thỏa mãn <b>cả</b> ba điều kiện mới qua. ① Tăng trưởng: doanh thu có tăng không ② Sinh lời: có lãi từ hoạt động kinh doanh chính (lợi nhuận hoạt động) không ③ Thanh khoản: có tiền mặt thật (dòng tiền từ hoạt động kinh doanh) không.</p>
+      <p class="muted">Nói đơn giản, giống như khi chọn một cửa hàng, bạn xem khách có tăng không, có lãi không, và tiền có thực sự chảy vào két không.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Nghe đến "tỷ lệ tăng trưởng doanh thu" là đầu óc tôi trống rỗng. Tính thế nào?</div>
+      <p><b>Nhìn theo toán học ở trường</b> đây là bài về tỷ lệ và phần trăm.</p>
+      <div class="formula">Tỷ lệ tăng trưởng (%) = (năm nay − năm ngoái) ÷ năm ngoái × 100</div>
+      <table><tr><th>Thành phần</th><th>Cách đọc</th><th>Ý nghĩa</th></tr>
+        <tr><td>Năm nay − năm ngoái</td><td>Phần tăng thêm</td><td>bán thêm được bao nhiêu</td></tr>
+        <tr><td>÷ năm ngoái</td><td>chia cho năm ngoái</td><td>so với năm ngoái tăng bao nhiêu lần</td></tr>
+        <tr><td>× 100</td><td>nhân với một trăm</td><td>đổi sang phần trăm</td></tr></table>
+      <p><b>Thử tính bằng số</b> Doanh thu Garam Materials: năm ngoái 41 tỷ → năm nay 56 tỷ</p>
+      <p>(560 − 410) ÷ 410 × 100 = 150 ÷ 410 × 100 ≈ <b>36.6%</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Tăng 15 tỷ, mà năm ngoái khoảng 1/3 nên là 36.6% nhỉ. Xem bảng có ra cùng giá trị không nhé.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Nói theo đời thường</b> giống như khi mua xe cũ, bạn kiểm tra cả vẻ ngoài (doanh thu), mức tiêu hao nhiên liệu (lợi nhuận) và lịch sử vận hành thực tế (tiền mặt).</div><div><b>Trong báo cáo đầu tư</b> chỉ các công ty qua cả ba điều kiện mới được đánh dấu là 'ứng viên tốt', kèm theo thông báo điều kiện nào không đạt.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Saebom Cosmetics tăng doanh thu 57% và có lãi hoạt động, vậy vì sao lại bị loại?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Doanh thu tăng 57% thì khỏi nghĩ gì nữa. Bỏ một điều kiện đi cho rồi.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Nhìn mục tiền mặt đi. Nói có lãi mà tiền chưa về. Bật tắt hộp điều kiện bên dưới mà xem.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Đây là kết quả khi bật cả ba điều kiện. Đường chuẩn tăng trưởng cũng có thể di chuyển.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ① Kiểm tra nguyên tắc đầu tư</h3>
+    <div class="row"><label><input type="checkbox" id="c1" checked> ① Tăng trưởng</label><label><input type="checkbox" id="c2" checked> ② Sinh lời</label><label><input type="checkbox" id="c3" checked> ③ Thanh khoản</label></div>
+    <div class="row"><label for="gth" class="small">Đường chuẩn tăng trưởng doanh thu</label><input type="range" id="gth" min="0" max="30" step="5" value="0"><b id="gth-v">0%</b> trở lên</div>
+    <div id="mr-filter" aria-live="polite"></div>
+  </div>
+  <p><b>Giải thích</b> Khi bật cả ba điều kiện, trong 12 công ty còn lại <b id="pass-n">–</b> công ty. Hãy xem mỗi lần tắt một điều kiện, số công ty qua lại tăng lên. Phần tăng thêm chính là những công ty mà điều kiện đó đang chặn lại như một cái bẫy.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Con số này trong công việc có nghĩa là: "đạt" không phải là 'nên mua' mà là 'đáng xem xét kỹ hơn'. Kiểm tra này không xem giá cổ phiếu đã đắt chưa.</div>
+  <div class="limit"><b>Hạn chế của bước này</b> Chỉ nhìn số liệu một năm. Công ty vừa tăng mạnh một năm rồi thôi vẫn qua. Dịch vụ lúc đó cũng được cải tiến để hiển thị xu hướng nhiều năm. Ở đây chúng tôi xem đơn giản.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 이익은 났지만 영업활동 현금흐름이 마이너스라 ③ 유동성에서 떨어져요." data-no="표의 마지막 숫자, 현금흐름을 다시 보세요.">
+    <p class="q">Câu hỏi kiểm tra — Saebom Cosmetics không đạt điều kiện nào?</p>
+    <div class="opts"><button data-k="a">① Tăng trưởng</button><button data-k="b">② Sinh lời</button><button data-k="c">③ Thanh khoản</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết với bước tiếp theo — Đã chọn được công ty tốt, giờ là lúc tìm công ty có 'việc đáng báo hôm nay'.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Bước 2 · Tìm 'sự kiện' trong công bố <span class="tagline">Cách làm: quy tắc trích xuất sự kiện</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Mỗi ngày có hàng trăm công bố được đăng. Nhà báo gọi những gì là 'tin tức'?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Công bố có con số thay đổi nhẹ thì không phải là tin tức. Độc giả cần biết là 'thay đổi lớn'.</p>
+      <p><b>Hạn chế của cách trước</b> Bước 1 chỉ chọn công ty tốt, chứ không cho biết hôm nay có chuyện gì xảy ra.</p>
+      <p><b>Giải pháp</b> Đặt quy tắc theo từng loại thay đổi và gắn nhãn 'sự kiện (event)'. Lúc đó chúng tôi có 126 loại; ở đây dùng 6 loại tiêu biểu.</p>
+      <p class="muted">Nói đơn giản, giống như nhiệt kế chỉ ghi 'sốt' khi vượt quá 37,5 độ.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Tỷ lệ sở hữu từ 25% lên 27,6% là tăng bao nhiêu %? 2,6% à?</div>
+      <p><b>Nhìn theo toán học ở trường</b> đây là bài phân biệt hiệu của phần trăm với tỷ lệ tăng.</p>
+      <div class="formula">Phần trăm điểm (%p) = % năm nay − % năm ngoái</div>
+      <table><tr><th>Quy tắc</th><th>Tên sự kiện</th></tr>
+        <tr><td>Lợi nhuận hoạt động từ ≤ 0 → > 0</td><td>Chuyển lỗ thành lãi</td></tr>
+        <tr><td>Lợi nhuận hoạt động từ > 0 → ≤ 0</td><td>Chuyển lãi thành lỗ</td></tr>
+        <tr><td>Tỷ lệ tăng doanh thu từ 30% trở lên / −30% trở xuống</td><td>Doanh thu tăng vọt / giảm mạnh</td></tr>
+        <tr><td>Tỷ lệ tăng lợi nhuận hoạt động từ 50% trở lên (cả hai năm đều có lãi)</td><td>Lợi nhuận hoạt động tăng vọt</td></tr>
+        <tr><td>Cổ đông lớn nhất thay đổi tỷ lệ sở hữu từ 1%p trở lên</td><td>Thay đổi sở hữu</td></tr></table>
+      <p><b>Thử tính bằng số</b> Tỷ lệ sở hữu của cổ đông lớn nhất Natural Energy: 25,0% → 27,6%</p>
+      <p>Hiệu: 27,6 − 25,0 = <b>2,6%p</b><br>Theo tỷ lệ: 2,6 ÷ 25,0 × 100 = <b>10,4%</b> tăng</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Cả hai đều là con số đúng nhưng ý nghĩa khác nhau. Trong bài báo nên viết 2,6%p để khỏi nhầm.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Nói theo đời thường</b> điểm thi từ 60 lên 66 thì nói 'tăng 6 điểm' và 'tăng 10%' đều đúng, nhưng cảm giác của người nghe khác nhau.</div><div><b>Trong bài báo chứng khoán</b> các giá trị vốn là % như tỷ lệ sở hữu, lãi suất, thị phần viết bằng %p; còn các giá trị là số tiền như doanh thu, lợi nhuận viết bằng %.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Nếu hạ ngưỡng tăng vọt doanh thu từ 30% xuống 10% thì sao?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Sự kiện nhiều thì bài báo cũng nhiều. Ngưỡng càng thấp càng tốt.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Nếu gọi mọi thay đổi nhỏ là 'tăng vọt' thì độc giả có tin không? Hãy di chuyển đường ngưỡng để xem số sự kiện.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ② Danh sách sự kiện</h3>
+    <div class="row"><label for="evth" class="small">Ngưỡng tăng/giảm mạnh doanh thu</label><input type="range" id="evth" min="10" max="50" step="5" value="30"><b id="evth-v">30%</b></div>
+    <div id="mr-events" aria-live="polite"></div>
+  </div>
+  <p><b>Giải thích</b> Hạ ngưỡng thì số sự kiện tăng, nhưng phần mới bắt được thường là thay đổi nhỏ. Khi sự kiện quá nhiều thì bước 3 chọn lọc càng quan trọng.</p>
+  <div class="limit"><b>Hạn chế của bước này</b> Thay đổi không có trong quy tắc sẽ bị bỏ sót. Các công bố không phải số liệu như kiện tụng hay hợp đồng cung ứng phải làm quy tắc riêng. Đó là lý do cần đến 126 loại.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 금리·지분처럼 원래 %인 값의 차이는 %p로 써요." data-no="'퍼센트끼리의 차이'는 무엇이라고 불렀죠?">
+    <p class="q">Câu hỏi kiểm tra — Lãi suất cơ bản từ 3% lên 3,5%. Cách diễn đạt đúng trong bài báo là?</p>
+    <div class="opts"><button data-k="a">Tăng 0,5%</button><button data-k="b">Tăng 0,5%p</button><button data-k="c">Tăng 50%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết với bước tiếp theo — Đã có sự kiện, bước tiếp theo là quyết định thứ tự đưa gì lên trang (một email) trước.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Bước 3 · Chấm điểm để biết báo gì trước <span class="tagline">Cách làm: điểm chọn lọc (chấm điểm)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Một email chỉ chứa được bốn bài. Nếu có mười hai sự kiện thì bỏ bớt cái nào?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Mỗi sự kiện có trọng số khác nhau. Không thể xếp chuyển lỗ thành lãi và thay đổi sở hữu nhỏ ngang hàng nhau.</p>
+      <p><b>Hạn chế của cách trước</b> Bước 2 chỉ gắn tên sự kiện, không định ra thứ tự.</p>
+      <p><b>Giải pháp</b> Gán trọng số cho từng loại sự kiện rồi nhân với độ lớn thay đổi để ra điểm. Lúc đó trọng số và thứ tự ưu tiên được chỉnh dần qua phỏng vấn người dùng và thử nghiệm thị trường.</p>
+      <p class="muted">Nói đơn giản, giống như phòng cấp cứu xếp bệnh nhân theo 'mức độ nguy cấp × mức độ nặng'.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Nhân trọng số với độ lớn… chỉ là một phép nhân mà sao căng thẳng thế?</div>
+      <p><b>Nhìn theo toán học ở trường</b> đây là dạng hàm bậc nhất y = a·x. a là trọng số, x là độ lớn thay đổi.</p>
+      <div class="formula">Điểm chọn lọc = trọng số × độ lớn thay đổi (%) ÷ 10</div>
+      <table><tr><th>Sự kiện</th><th>Trọng số</th></tr>
+        <tr><td>Chuyển lỗ thành lãi·lãi thành lỗ</td><td>3 (độ lớn thay đổi lấy là 100)</td></tr>
+        <tr><td>Doanh thu tăng/giảm mạnh, lợi nhuận hoạt động tăng vọt</td><td>2</td></tr>
+        <tr><td>Thay đổi sở hữu</td><td>1,5 (quy đổi 1%p thành 20)</td></tr></table>
+      <p><b>Thử tính bằng số</b></p>
+      <p>Garam Materials chuyển lỗ thành lãi: 3 × 100 ÷ 10 = <b>30</b><br>Saebom Cosmetics doanh thu tăng vọt (57,1%): 2 × 57,1 ÷ 10 ≈ <b>11,4</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Chuyển lỗ thành lãi được gần gấp ba điểm. Độ lớn thay đổi được giới hạn ở mức 100 để một sự kiện không tự phình to quá mức.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Nói theo đời thường</b> giống như sắp xếp danh sách việc cần làm theo 'mức quan trọng × mức độ gấp'.</div><div><b>Trong tòa soạn</b> đây là việc biên tập viên quyết định thứ tự bài đăng hôm nay, được chuyển thành con số.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Nếu hạ trọng số chuyển lỗ thành lãi từ 3 xuống 1 thì thứ tự thay đổi thế nào?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Trọng số thì tôi tự quyết được. Thứ tự thì tính lại ngay thôi.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Đổi trọng số là công ty được đưa vào email cũng thay đổi hẳn. Kéo thanh trượt rồi xem bốn dòng trên.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ③ Thứ tự chọn lọc (bốn mục trên sẽ được đưa vào email hôm nay)</h3>
+    <div class="row"><label for="w-turn" class="small">Trọng số chuyển lỗ·lãi</label><input type="range" id="w-turn" min="1" max="4" step="0.5" value="3"><b id="w-turn-v">3</b></div>
+    <div id="mr-rank" aria-live="polite"></div>
+  </div>
+  <p><b>Giải thích</b> Trọng số là giả định về 'độc giả của chúng ta coi trọng điều gì hơn'. Trông như con số nhưng có phán đoán của con người bên trong.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Con số này trong công việc có nghĩa là: điểm 30 không phải là '30% xác suất' mà chỉ là thông tin thứ tự, nghĩa là 'vị trí đầu trong email hôm nay'.</div>
+  <div class="limit"><b>Hạn chế của bước này</b> Độc giả không biết ai, bằng cách nào đã định trọng số. Vì vậy lúc đó chúng tôi cũng hiệu chỉnh lại trọng số bằng khảo sát và thử nghiệm thị trường (Tập 02).</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 2 × 40 ÷ 10 = 8이에요." data-no="무게 2 × 변화 크기 40 ÷ 10을 계산해 보세요.">
+    <p class="q">Câu hỏi kiểm tra — Điểm chọn lọc của sự kiện doanh thu tăng vọt 40% là bao nhiêu?</p>
+    <div class="opts"><button data-k="a">8</button><button data-k="b">80</button><button data-k="c">40</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Liên kết với bước tiếp theo — Đã định được sự kiện sẽ đăng, bước tiếp theo là quyết định viết cho ai và bằng lời lẽ nào.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Bước 4 · Viết bài theo độc giả <span class="tagline">Cách làm: đặt góc nhìn + điền vào khuôn</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Tình huống. Có thể gửi cùng một tin lợi nhuận chuyển từ lỗ sang lãi cho nhà báo chứng khoán và cho nhà đầu tư mới như nhau không?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Vấn đề</b> Nhà báo chỉ cần con số nhanh, còn nhà đầu tư mới muốn biết con số đó nghĩa là gì.</p>
+      <p><b>Hạn chế của cách trước</b> Nếu người viết riêng cho từng độc giả thì không thể theo kịp 2.000 mã cổ phiếu.</p>
+      <p><b>Giải pháp</b> Với mỗi loại sự kiện có sẵn một khuôn câu rồi điền số liệu vào. Trước tiên đặt góc nhìn (viết cho ai, so với giai đoạn nào), nếu là góc nhìn cho người mới thì thêm câu giải thích. Cùng khuôn đó cũng được làm bằng tiếng Anh và tiếng Trung.</p>
+      <p class="muted">Nói đơn giản, giống như cùng một bản dự báo thời tiết nhưng chương trình thiếu nhi và bản tin thời sự kể bằng lời khác nhau.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Trợ lý, người không giỏi toán, hỏi giúp</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Chỉ là điền số vào khuôn thôi thì không cần tính toán gì đúng không?</div>
+      <p><b>Nhìn theo toán học ở trường</b> đây là phép thế vào hàm. Khi đưa giá trị vào khuôn f(công ty, sự kiện) thì ra câu văn.</p>
+      <div class="formula">Bài báo = khuôn(loại sự kiện, góc nhìn, ngôn ngữ) ← thế số liệu công ty vào</div>
+      <p><b>숫자로 한 번 해 보기</b> 틀 「{회사}의 영업이익이 지난해 {작년} 원에서 올해 {올해} 원으로 흑자로 돌아섰다.」에 가람소재(−12억, 8억)를 넣으면</p>
+      <p>「Lợi nhuận hoạt động của Garam Materials năm ngoái là <b>-1.2 tỷ</b> won, năm nay là <b>0.8 tỷ</b> won, chuyển sang có lãi.」</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Không có phép tính nào, nhưng chọn khuôn nào mới là mấu chốt. Chọn sai khuôn thì câu văn sẽ kỳ lạ.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Nói theo đời thường</b> giống như tin nhắn "Quý khách OO, kiện hàng sẽ đến OO lúc…" chỉ thay tên và giờ vào chỗ trống.</div><div><b>Trong báo cáo đầu tư</b> mỗi sáng gửi vào hộp thư người đăng ký những bài báo chỉ về 'mã cổ phiếu quan tâm' của họ.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Khi chuyển khuôn tiếng Hàn sang tiếng Anh, điều gì cần cẩn thận nhất?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Chạy máy dịch là xong. Chỉ cần đổi từ là được.</div>
+    <div class="say" data-who="fly" data-face="fly_point">'Eok' là đơn vị không có trong tiếng Anh. Hãy kiểm tra số tiền được đổi thế nào trong bản tiếng Anh.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Bản tiếng Anh được yêu cầu viết lại theo đơn vị tỷ won (billion). 800 triệu won là 0.8 billion.</div>
+  </div>
+  <div class="panel"><h3>Bảng thí nghiệm ④ Email sáng nay</h3>
+    <div class="row"><span class="small"><b>Góc nhìn</b></span><div class="seg" id="v-seg"><button aria-pressed="true" data-v="easy">Nhà đầu tư mới</button><button aria-pressed="false" data-v="pro">Nhà báo chứng khoán</button></div>
+      <span class="small"><b>Ngôn ngữ</b></span><div class="seg" id="l-seg"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="zh">中文</button></div></div>
+    <div id="mr-mail" aria-live="polite"></div>
+  </div>
+  <p><b>Giải thích</b> Bốn công ty chọn ở bước 3 trở thành bài báo nguyên dạng. Đổi góc nhìn thì câu giải thích được thêm hoặc bớt, đổi ngôn ngữ thì cả cách ghi đơn vị cũng thay đổi.</p>
+
+  <div class="aicheck" id="ai-check">
+    <b>Góc phán đoán AI — hãy kiểm tra câu văn của phiên bản 1 của bot viết báo</b>
+    <figure class="scene"><img src="../assets/img/scene_01_wrongword.webp" width="1200" height="800" loading="lazy" alt="Cảnh nhà nghiên cứu ruồi giấm dùng kính lúp soi một gạch đỏ trên bài báo in ra, còn AbaBot đứng trên đầu hiện dấu trừ và đổ mồ hôi" onerror="this.parentNode.hidden=true"></figure>
+    <p>Phiên bản đầu tiên dùng cùng một khuôn tỷ lệ tăng cho mọi biến động lợi nhuận. Dưới đây là câu văn khuôn đó viết về Garam Materials.</p>
+    <div class="art" id="bug-art"></div>
+    <div class="say" data-who="robo" data-face="robo_coin">Tôi đã tính đúng công thức rồi. Không sai chỗ nào đúng không?</div>
+    <p class="q"><b>Câu hỏi</b> Trong câu này có chỗ nào kỳ lạ?</p>
+    <div class="quiz" data-answer="b" data-ok="맞아요. 작년 값이 음수(손실)이면 증가율 공식이 뜻을 잃어요. −166.7%가 '증가'라니, 숫자도 말도 틀렸죠. 그래서 흑자전환이라는 별도 사건과 틀을 만든 거예요." data-no="작년 영업이익의 부호(+, −)를 보세요. 음수로 나누면 어떻게 될까요?">
+      <div class="opts"><button data-k="a">Sai tên công ty</button><button data-k="b">Tính tỷ lệ tăng cho trường hợp chuyển từ lỗ sang lãi</button><button data-k="c">Thiếu đơn vị tiền</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Tính đúng công thức không có nghĩa là đúng. Khi số gốc là số âm thì không được dùng phần trăm.</div>
+    <div class="say" data-who="doc" data-face="doc_judge">Câu văn do AI hay chương trình tạo ra cũng phải hỏi là 'giả định có đúng không, con số có hợp lý không'. Cạm bẫy này cũng xuất hiện trong bài so sánh bot phiên bản 1, 2, 3 của <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/03_newsbot/">Tập 03 của BigKinds</a>.</div>
+  </div>
+
+  <div class="limit"><b>Hạn chế của bước này</b> Không thể viết sự kiện không có trong khuôn, và câu văn lúc nào cũng na ná nhau. Đổi lại có ưu điểm là không bịa thêm từ nào không có trong số liệu gốc.</div>
+  <details class="code"><summary>Nếu nhìn theo ý tưởng của mã lúc đó (không cần hiểu cũng được)</summary>
+    <pre>if prev_op &lt;= 0 &lt; cur_op: template = "chuyển lỗ thành lãi"</pre><p>Nghĩa là khi năm ngoái ≤ 0 và năm nay > 0 thì dùng khuôn chuyển lỗ thành lãi thay vì tỷ lệ tăng.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 틀은 정해진 숫자만 채우니 없는 사실을 지어내지 않아요." data-no="틀 채우기는 문장 모양이 정해져 있어요. 그 덕분에 생기는 장점은?">
+    <p class="q">Câu hỏi kiểm tra — Ưu điểm lớn nhất của cách điền vào khuôn là gì?</p>
+    <div class="opts"><button data-k="a">Câu văn lần nào cũng mới</button><button data-k="b">Không bịa thêm từ nào không có trong số liệu gốc</button><button data-k="c">Công bố nào cũng viết được</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Đối đầu — trong bốn vị trí của email hôm nay, nên đăng cái của ai?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Nhà nghiên cứu Ruồi giấm" width="120" height="120"><div><b>Nhà nghiên cứu Ruồi giấm</b><br><span class="small">Từ công ty lớn có tên tuổi</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">Theo điểm chọn lọc cao nhất</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">Độc giả đọc tin về công ty họ biết. Bốn công ty vốn hóa lớn thì an toàn.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Công ty lớn hôm nay chẳng có gì. Phải đặt cược vào chỗ thay đổi lớn thì mới có lãi.</div>
+    <p class="small muted">Tiêu chí chấm: Trong 12 công ty giả định, có bao nhiêu công ty có 'thay đổi lớn' (chuyển lỗ/lãi, doanh thu ±30% trở lên, lợi nhuận hoạt động tăng từ 50% trở lên) trong bốn vị trí. Đồng thời đếm xem có bao nhiêu công ty vừa và nhỏ được đưa vào.</p>
+    <button id="d-run">Xem kết quả</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Tóm tắt</h2>
+  <div class="box">
+    <ol>
+      <li>Lọc các công ty thỏa mãn đồng thời ba điều kiện tăng trưởng, sinh lời và thanh khoản (bước 1).</li>
+      <li>Tìm các sự kiện như chuyển lỗ thành lãi, tăng vọt trong số liệu công bố bằng quy tắc (bước 2), rồi xác định thứ tự bằng trọng số × độ lớn thay đổi (bước 3).</li>
+      <li>Chọn góc nhìn và ngôn ngữ của độc giả, điền số liệu vào khuôn để viết bài, rồi gửi qua email (bước 4).</li>
+    </ol>
+    <p><b>Con số này trong công việc có nghĩa là</b> — Dịch vụ này cho bạn không phải 'mã nên mua' mà là 'lý do để xem xét kỹ'. Quyết định đầu tư và trách nhiệm thuộc về nhà đầu tư.</p>
+  </div>
+  <div class="box soft">
+    <h3>Sau dự án — sang tập tiếp theo</h3>
+    <p>Tập 02 ghi lại việc vận hành dịch vụ này thực tế trong 9 tháng để tự động tạo hơn 5.000 bài báo, gửi cho nhà báo để thử nghiệm, và thử đi tìm thị trường qua biển.</p>
+    <p><a class="btn" href="../02_service_record/">Tập 02 · Chín tháng làm, vận hành và bán thử ra nước ngoài</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Kết</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Cốt lõi của trợ lý đầu tư không phải là 'nhiều' mà là 'chọn lọc'. Lọc bằng nguyên tắc, chọn bằng sự kiện, và viết theo độc giả.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">Ván cược theo thay đổi lớn nhất, lần này thì còn lại… nhưng cái câu chia cho số âm kia… vẫn không lấy lại được vốn.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Chỉ nhìn công ty lớn thì sẽ bỏ lỡ tin hôm nay, tôi thừa nhận. Thay vào đó phần kiểm tra số liệu thì tôi vẫn giữ.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Ở tập sau chúng ta sẽ nói về câu chuyện chạy thử, kiểm tra và bán dịch vụ này trong thực tế.</div>
+  <div class="say" data-who="sia" data-face="sia_smile">Tóm lại có bốn bước: lọc, tìm, chọn, viết. Vất vả rồi.</div>
+</section>
+
+<section id="kg-table">
+  <h2>Khái niệm trong trang này</h2>
+  <table class="t">
+    <tr><th>Khái niệm</th><th>Trong trang này</th><th>Khái niệm tiếp theo</th></tr>
+    <tr><td>Tỷ lệ tăng·phần trăm</td><td>Tăng trưởng bước 1</td><td>Tốc độ tăng trưởng kép hằng năm</td></tr>
+    <tr><td>Dòng tiền từ hoạt động kinh doanh</td><td>Thanh khoản bước 1</td><td>Báo cáo lưu chuyển tiền tệ, chất lượng lợi nhuận</td></tr>
+    <tr><td>Phần trăm điểm</td><td>Thay đổi sở hữu bước 2</td><td>Đưa tin về lãi suất·thị phần</td></tr>
+    <tr><td>Trích xuất sự kiện theo quy tắc</td><td>Danh sách sự kiện bước 2</td><td>Phát hiện bất thường, nghiên cứu sự kiện</td></tr>
+    <tr><td>Chấm điểm có trọng số (scoring)</td><td>Thứ tự chọn lọc bước 3</td><td>Hệ thống khuyến nghị, cá nhân hóa</td></tr>
+    <tr><td>Sinh ngôn ngữ tự nhiên theo khuôn</td><td>Viết bài bước 4</td><td>Tóm tắt sinh tạo, kiểm tra ảo giác</td></tr>
+  </table>
+  <div class="hashtags"><span>#ĐạiHọcKhởiNghiệp</span><span>#ThươngMạiHóaÝTưởngKhởiNghiệp</span><span>#MoneyRobo</span><span>#TrợLýĐầuTư</span><span>#BáoChíRobot</span><span>#ChuyểnLỗThànhLãi</span><span>#PhầnTrămĐiểm</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Các khái niệm và phương pháp xuất hiện trong trang này được gom lại một chỗ. Tìm kiếm, bấm từng mục để xem quan hệ với các mục lân cận, và quay lại phần chính bằng "Xem giải thích".</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn về dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__01_money_robo__index", "nodes": [{"id": "lab:concept/growth-rate", "type": "Concept", "label": {"ko": "증가율", "en": "growth rate", "vi": "Tỷ lệ tăng"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "definition": {"ko": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "vi": "(năm nay − năm ngoái) ÷ năm ngoái × 100. Nếu giá trị năm ngoái âm thì mất ý nghĩa."}}, {"id": "lab:concept/operating-cash-flow", "type": "Concept", "label": {"ko": "영업활동 현금흐름", "en": "operating cash flow", "vi": "Dòng tiền từ hoạt động kinh doanh"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "vi": "Tiền thực sự vào và ra từ hoạt động kinh doanh chính. Có thể khác lợi nhuận trên sổ sách."}}, {"id": "lab:concept/percentage-point", "type": "Concept", "label": {"ko": "퍼센트포인트", "en": "percentage point", "vi": "Phần trăm điểm"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "vi": "Hiệu của hai giá trị biểu thị bằng phần trăm. 25%→27,6% là 2,6%p."}}, {"id": "lab:concept/event-extraction", "type": "Concept", "label": {"ko": "규칙 기반 이벤트 추출", "en": "rule-based event extraction", "vi": "Trích xuất sự kiện theo quy tắc"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "data"], "match": [], "definition": {"ko": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "vi": "Gắn tên sự kiện cho thay đổi số liệu theo quy tắc đã định (chuyển lỗ thành lãi, ±30%…)."}}, {"id": "lab:concept/weighted-scoring", "type": "Concept", "label": {"ko": "가중 점수", "en": "weighted scoring", "vi": "Điểm có trọng số"}, "page": "startup2017__01_money_robo__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "biz"], "match": [], "definition": {"ko": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "vi": "Phương pháp xác định thứ tự ưu tiên theo trọng số sự kiện × độ lớn thay đổi."}}, {"id": "lab:concept/template-nlg", "type": "Concept", "label": {"ko": "템플릿 기반 자연어 생성", "en": "template-based NLG", "vi": "Sinh ngôn ngữ tự nhiên theo khuôn"}, "page": "startup2017__01_money_robo__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "genai"], "match": [], "definition": {"ko": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "vi": "Phương pháp viết bài bằng cách có khuôn câu cho từng sự kiện và thế số liệu vào."}}, {"id": "lab:topic/financial-ratios", "type": "Topic", "label": {"ko": "재무비율 분석", "en": "Financial ratio analysis", "vi": "Phân tích tỷ số tài chính"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "vi": "Thống kê mô tả"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/information-extraction", "type": "Topic", "label": {"ko": "정보 추출", "en": "Information extraction", "vi": "Trích xuất thông tin"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/recommender-systems", "type": "Topic", "label": {"ko": "추천 시스템", "en": "Recommender systems", "vi": "Hệ thống khuyến nghị"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/robot-journalism", "type": "Topic", "label": {"ko": "로봇저널리즘", "en": "Robot journalism", "vi": "Báo chí robot"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/growth-rate", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/operating-cash-flow", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/percentage-point", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/event-extraction", "p": "lab:broader", "o": "lab:topic/information-extraction", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/weighted-scoring", "p": "lab:broader", "o": "lab:topic/recommender-systems", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/template-nlg", "p": "lab:broader", "o": "lab:topic/robot-journalism", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/01", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/growth-rate"}, {"@id": "lab:concept/operating-cash-flow"}, {"@id": "lab:concept/percentage-point"}, {"@id": "lab:concept/event-extraction"}, {"@id": "lab:concept/weighted-scoring"}, {"@id": "lab:concept/template-nlg"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/growth-rate", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "증가율", "@language": "ko"}, {"@value": "growth rate", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/operating-cash-flow", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "영업활동 현금흐름", "@language": "ko"}, {"@value": "operating cash flow", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/percentage-point", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "퍼센트포인트", "@language": "ko"}, {"@value": "percentage point", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/event-extraction", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "규칙 기반 이벤트 추출", "@language": "ko"}, {"@value": "rule-based event extraction", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/information-extraction"}]}, {"@id": "lab:concept/weighted-scoring", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "가중 점수", "@language": "ko"}, {"@value": "weighted scoring", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/recommender-systems"}]}, {"@id": "lab:concept/template-nlg", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "템플릿 기반 자연어 생성", "@language": "ko"}, {"@value": "template-based NLG", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/robot-journalism"}]}, {"@id": "lab:topic/financial-ratios", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "재무비율 분석", "@language": "ko"}, {"@value": "Financial ratio analysis", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/information-extraction", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "정보 추출", "@language": "ko"}, {"@value": "Information extraction", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/recommender-systems", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "추천 시스템", "@language": "ko"}, {"@value": "Recommender systems", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/robot-journalism", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "로봇저널리즘", "@language": "ko"}, {"@value": "Robot journalism", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Lọc bằng nguyên tắc đầu tư, để robot viết hộ — Trợ lý đầu tư Money-Robo · Đại học Khởi nghiệp 2017 | Phòng nghiên cứu AHNBOAT", "number": "01", "series": "startup2017 — Hai bài về Đại học Khởi nghiệp 2017", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/growth-rate", "lab:concept/operating-cash-flow", "lab:concept/percentage-point", "lab:concept/event-extraction", "lab:concept/weighted-scoring", "lab:concept/template-nlg"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Lọc bằng nguyên tắc đầu tư, để robot viết hộ — Trợ lý đầu tư Money-Robo · Đại học Khởi nghiệp 2017 | Phòng nghiên cứu AHNBOAT. startup2017 — Hai bài về Đại học Khởi nghiệp 2017, v1.0.", "title_ko": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["vi"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Viết bởi Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · Giám đốc điều hành M-Robo</p>
+  <p class="privacy">Trang này không đưa vào các thông tin có trong tài liệu dự án gốc như liên lạc, địa chỉ cơ sở, tên và ngày sinh thành viên, kinh phí và tiền hỗ trợ, doanh thu·đầu tư·tài chính, số nhân sự, số đơn sở hữu trí tuệ, tên đối tác. Tên công ty và số liệu là dữ liệu giả định dùng cho giáo dục, không liên quan đến doanh nghiệp thực, và không phải là khuyến nghị đầu tư.</p>
+  <p class="small"><a href="../">Mục lục startup2017</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">Kho GitHub</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="moneyrobo.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

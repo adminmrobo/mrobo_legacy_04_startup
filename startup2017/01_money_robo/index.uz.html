@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasdiqlangan qoidalar bilan saralang, robot yozib beradi — Money-Robo investitsiya yordamchisi · 2017 Startap oliy maktabi | AHNBOAT laboratoriyasi</title>
+<meta name="description" content="M-Robo kompaniyasi 2017-yilgi Startap oliy maktablari rivojlantirish dasturi (startap gʻoyasini tijoratlashtirish) doirasida ishlab chiqqan, yakka investorlar uchun investitsiya yordamchisi Money-Robo ni taqdim etuvchi sahifa. Investitsiya qoidasi boʻyicha saralash → hodisalarni topish → tanlash → oʻzbek, ingliz va xitoy tillarida maqola yozishni brauzerda haqiqiy ishlaydigan tarzda qayta amalga oshirilgan.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tasdiqlangan qoidalar bilan saralang, robot yozib beradi — Money-Robo investitsiya yordamchisi">
+<meta property="og:description" content="2017 Startap oliy maktablari · startap gʻoyasini tijoratlashtirish. Kompaniyalarni uch shart bilan saralang, hisobotdagi hodisalarni topib maqolaga aylantirish jarayonini oʻzingiz ishga tushirib koʻring.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.ez{display:inline-block;margin-top:6px;font-size:14px;color:#7a3fd6}
+.art{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff;margin:10px 0}
+.art h4{margin:0 0 6px;font-size:17px}
+.mail{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.mail .mh{background:var(--panel2);padding:8px 14px;font-size:13.5px;color:var(--muted)}
+.mail .mb{padding:4px 14px 12px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+table.t td.y{color:var(--good);font-weight:700}table.t td.n{color:var(--bad);font-weight:700}
+table.t tr.pass td:first-child{box-shadow:inset 4px 0 0 var(--good)}
+.tw{overflow:auto}
+.seg{display:inline-flex;border:1px solid #b9c1cc;border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;background:#fff;color:var(--ink);font-weight:600;padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=range]{width:220px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["로봇저널리즘","투자 원칙","이벤트 추출","자동 기사 작성","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="Tasdiqlangan qoidalar bilan saralang, robot yozib beradi — Money-Robo investitsiya yordamchisi · 2017 Startap oliy maktabi | AHNBOAT laboratoriyasi">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — 2017-yilgi Startap oliy maktablari, ikki qism">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 01</b>
+<nav aria-label="Sahifa ichidagi oʻtishlar"><a href="#three">3 qatorli xulosa</a><a href="#project">Loyiha tavsifi</a><a href="#try">Xizmatni sinash</a><a href="#s1">1 Qoida</a><a href="#s2">2 Hodisa</a><a href="#s3">3 Tanlash</a><a href="#s4">4 Maqola</a><a href="#duel">Bellashuv</a><a href="#kg">Indeks</a><a href="../">Mundarija</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="Hujjatlar uyumi yonida yashil, koʻk va oltin rangli uch qatlamli filtrdan oʻtgan kompaniyalargina pastga tushadi; laboratoriya xodimlari maqola kartochkalari va pochta ekrani oldiga yigʻilgan muqova rasmi"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo arxivi 04 · 2017 Startap oliy maktablari rivojlantirish dasturi</span>
+  <h1>Tasdiqlangan qoidalar bilan saralang, robot yozib beradi — Money-Robo investitsiya yordamchisi</h1>
+  <p class="sub">Yakka investorlar uchun investitsiya yordamchisi. Faqat ishonchli hisobot maʼlumotlarini ishlatadi, 2000 dan ortiq barcha aksiyalarni koʻzdan kechiradi va robotjurnalistika orqali oson va tez yetkazadi.</p>
+  <div class="say" data-who="doc" data-face="doc_front">2017-yilda, kompaniya tashkil etilganidan 2 yil oʻtgach, bu xizmatni tijoratlashtirish loyihasi sifatida taqdim etdik. Maqsad bitta edi: yakka investorlar kamroq zarar koʻrishiga yordam berish.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Quyidagi sinov ekrani haqiqatda ishlaydi. Xayoliy kompaniyaning hisobotini kiritsangiz, qoidalar tekshiruvidan tortib oʻzbek, ingliz va xitoy tilidagi maqolagacha darhol chiqadi.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Robot yozgan investitsiya maqolasi… bitta raqam xato boʻlsa, shunchaki zarar qilasizmi?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">2000 ta aksiyani bir kunda odam koʻzdan kechira olmaydi. Tezroq ishlagan odam foyda koʻradi.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Birinchi marta kelganlar uchun — bu sahifa 3 qatorda</h2>
+    <ol>
+      <li><span class="tag">Nima:</span> Kompaniya hisobotidagi raqamlar bilan yaxshi kompaniyalarni saralab, sezilarli oʻzgarishni (hodisani) topadi va maqola qilib pochta orqali yuboradi.</li>
+      <li><span class="tag">Nega muhim:</span> Yakka investorda bilim, vaqt va pul yetishmaydi: oson maʼlumotga ishonib boʻlmaydi, ishonchli maʼlumot esa murakkab.</li>
+      <li><span class="tag">Ish jarayonida:</span> Jurnalist maqola qoralamasini, investor esa har kuni ertalab shaxsiy hisobotni oladi.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Kod yoki formulani bilish shart emas. Tugmani bosib, natijani oʻqish kifoya — oxirigacha kuzatib borish mumkin.</p>
+    <details class="abbr"><summary>Ushbu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p>DART — Moliya nazorati xizmatining elektron hisobot tizimi · KIND — Koreya fond birjasining kompaniya hisobot kanali · API — dasturlar oʻrtasida maʼlumot almashish interfeysi (Application Programming Interface) · %p — foizli punkt, foizlar orasidagi farq</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Loyiha tavsifi — nima uchun grant olindi va qayergacha qilindi</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Grant dasturi</h3>
+      <p><b>2017 Startap oliy maktablari rivojlantirish dasturi · startap gʻoyasini tijoratlashtirish</b><br><span class="muted">Ariza yoʻnalishi: texnologiya (malakali mutaxassislar)</span></p>
+      <p><b>Vazifa</b> Robot jurnalistikasi asosida individual investorlar uchun kurator xizmati <b>Money-Robo</b></p>
+      <p><b>Loyiha muddati</b> 2017-yil iyul — 2018-yil mart</p>
+      <p><b>Erishilgan bosqich</b> Prototip (xizmat) ishlab chiqildi → alfa test → tijorat xizmatini roʻyxatga olish tayyorgarligi</p>
+    </div>
+    <div class="box">
+      <h3>O‘sha paytda yaratilgan</h3>
+      <ol>
+        <li>Qidiruv mexanizmi — hisobotlarni yigʻish → hodisalarni (voqealarni) ajratish → tanlash. Hodisalar 126 toifaga boʻlingan</li>
+        <li>Reportaj — maqola nuqtai nazarini belgilash → maqola yozish → pochta yuborish. Daromad va aktsiya ulushi boʻyicha maqolalar tayyor, ingliz va xitoy tilidagi versiyalar ham bor</li>
+        <li>Investitsiya qoidasi boʻyicha qidiruv — oʻsish, daromadlilik va likvidlikning uchalasini qanoatlantiradigan kompaniyalarni topish (chatbot namoyishi)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">Bu sahifa oʻsha xizmatni <b>tanishtiruvchi</b> matn. Quyidagi sinov ekrani <b>oʻsha paytda yaratilgan ishlov berish ketma-ketligini</b> (qoida boʻyicha saralash → hodisani topish → tanlash → maqola yozish) brauzerda qayta amalga oshirgan. Kompaniya nomlari va raqamlar — taʼlim uchun yangi yaratilgan xayoliy maʼlumotlar.</div>
+  <div class="say" data-who="doc" data-face="doc_board">Bu loyiha oʻsha yili BigKinds loyihasi (robotjurnalistni oʻqitish) bilan juft. U yerda maqola yozishni oʻrgandik, bu yerda esa "kimga nima yozish"ni xizmat sifatida yaratdik.</div>
+</section>
+
+<section id="cast">
+  <h2>Personajlar</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Doktor" width="96" height="96"><figcaption>Doktor · izoh va xulosa</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Yordamchi Haru" width="96" height="96"><figcaption>Yordamchi Haru · tajriba va raqamlarni eʼlon qiladi</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Meva pashshasi tadqiqotchisi" width="96" height="96"><figcaption>Meva pashshasi tadqiqotchisi · shubhalanuvchi</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="AbaBot" width="96" height="96"><figcaption>AbaBot · ishonchli</figcaption></figure>
+    <figure><img data-sprite="sia_smile" data-size="192" alt="Stajyor Sia" width="96" height="96"><figcaption>Stajyor Sia · yigʻuvchi</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Nega bu xizmat kerak boʻldi</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_investor.webp" width="1200" height="800" loading="lazy" alt="Kech tunda gazeta va hisobot uyumi oldida boshini ushlagan investorga yordamchi Haru bir varaqli hisobot tutqazayotgan sahna" onerror="this.parentNode.hidden=true"></figure>
+  <div class="grid3">
+    <div class="box soft"><h3>① Bilim yetishmaydi</h3><p>Moliyaviy hisobotni oʻqish asoslarini bilmasdan turib, hisobotga qarasangiz ham qaysi xabar yaxshi ekanini bilish qiyin.</p></div>
+    <div class="box soft"><h3>② Vaqt yetishmaydi</h3><p>Ishlaydigan investorda maʼlumot yigʻib tahlil qilish uchun boʻsh vaqt yoʻq. Aksiyalar esa 2000 dan ortiq.</p></div>
+    <div class="box soft"><h3>③ Pul yetishmaydi</h3><p>Ishonchli pullik maʼlumot va mutaxassis xizmatlari obunasi qimmat boʻlib, kichik investorga ogʻir tushadi.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Tavsiya xizmatlari</h3><p>Tushunish oson, lekin <b>ishonib boʻlmaydi</b>, degan cheklovi bor.</p></div>
+    <div class="box"><h3>Mutaxassis kitoblari · hisobotlarning asl matni</h3><p>Ishonchli, lekin <b>murakkab va koʻp vaqt talab qiladi.</b> Kichik va oʻrta aksiyalar haqidagi maʼlumot koʻpincha faqat hisobotlarda boʻladi.</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">Shuning uchun maqsad "ishonchli maʼlumotni oson tilda, tez" boʻldi. Bu ikkilanish <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/01_dilemma/">BigKinds 01-qism</a>da raqamlar bilan batafsil koʻrsatilgan.</div>
+</section>
+
+<section id="map">
+  <h2>Katta rasm — bitta hisobot pochta qutingizdagi maqolaga aylanguncha</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>Hisobot</b>daromad, foyda, pul oqimi, ulush</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 Qoida boʻyicha filtr</b>uchala shartni ham qanoatlantiradimi</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Hodisani topish</b>zararidan foydaga oʻtish, keskin oʻsish kabi oʻzgarish</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Tanlash</b>qaysisini birinchi yozishni ball bilan hisoblash</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Maqola yozish</b>oʻquvchiga moslab oʻzbek, ingliz va xitoy tilida</div>
+  </div>
+  <p class="small muted">Loyiha tuzilishi: qidiruv (mexanizm) qismi "maʼlumotni yigʻish → hodisani ajratish → hodisani tanlash"ni, reportaj qismi esa "maqola nuqtai nazarini belgilash → maqola yozish"ni bajargan. 1-bosqich — qoida boʻyicha filtr — chatbot orqali kuchli kompaniyalarni topadigan funksiya edi.</p>
+</section>
+
+<section id="try">
+  <h2>Xizmatni sinash — 12 ta xayoliy kompaniyaning yillik hisobotlari <span class="stamp real">haqiqiy ishlaydi</span></h2>
+  <div class="panel">
+    <p class="small">Kompaniya nomlari va raqamlar — faqat taʼlim uchun xayoliy maʼlumotlar (birlik: mln soʻm). Quyidagi 1–4 bosqich tajriba paneli shu bitta maʼlumot bilan birga harakat qiladi.</p>
+    <div class="tw"><table class="t" id="mr-data"></table></div>
+  </div>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>1-bosqich · uch shart bilan yaxshi kompaniyalarni saralash <span class="tagline">usul: investitsiya qoidasi tekshiruvi</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Vaziyat. Doʻstingiz "daromad juda oshibdi!" deb bir kompaniyani tavsiya qiladi. Faqat daromadga qarab sotib olsa boʻladimi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu usul qoʻllanadi</h3>
+      <p><b>Muammo</b> Daromad oshsa ham zarar koʻrish yoki hisobda foyda bor, lekin naqd pul kirmayotgan kompaniyalar bor.</p>
+      <p><b>Oldingi usulning cheklovi</b> Faqat bitta raqam (daromad) bilan tavsiya qilish oson, lekin tuzoqqa tushish xavfi katta.</p>
+      <p><b>Yechim</b> Uch shartning <b>hammasi</b>ni qanoatlantirish kerak. ① Oʻsish: daromad oshdimi ② Daromadlilik: asosiy faoliyatdan foyda (operatsion foyda) boʻldimi ③ Likvidlik: haqiqiy pul (operatsion pul oqimi) kirdimi.</p>
+      <p class="muted">Oddiy qilib aytganda, doʻkonni tanlaganda mijozlar koʻpaydimi, foyda bormi va kassada haqiqatan pul toʻplanyaptimi — hammasini koʻrish kabi.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">"Daromad oʻsish sur’ati" degan soʻzni eshitsam ham boshim aylanadi. Qanday hisoblanadi?</div>
+      <p><b>Maktab matematikasi nuqtai nazaridan</b> bu nisbat va foiz boʻlimi.</p>
+      <div class="formula">Oʻsish sur’ati(%) = (bu yil − oʻtgan yil) ÷ oʻtgan yil × 100</div>
+      <table><tr><th>boʻlak</th><th>Qanday oʻqiladi</th><th>Maʼnosi</th></tr>
+        <tr><td>bu yil − oʻtgan yil</td><td>oshgan miqdor</td><td>qancha koʻproq sotildi</td></tr>
+        <tr><td>÷ oʻtgan yil</td><td>oʻtgan yilga boʻlish</td><td>oʻtgan yilga nisbatan necha barobar oshdi</td></tr>
+        <tr><td>× 100</td><td>yuz ko'paytirish</td><td>foizga aylantirish</td></tr></table>
+      <p><b>Raqamlar bilan bir sinab ko'ring</b> Garam materiallari savdosi: o'tgan yil 41 mlrd → bu yil 56 mlrd</p>
+      <p>(560 − 410) ÷ 410 × 100 = 150 ÷ 410 × 100 ≈ <b>36.6%</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">15 mlrd oshdi, o'tgan yilning taxminan uchdan birini tashkil etadi, demak 36.6%. Jadvalda ham shu qiymat chiqadimi, ko'ramiz.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> Ikkinchi qoʻl avtomobil sotib olganda tashqi koʻrinishi (daromad), yonilgʻi sarfi (foyda) va haqiqiy yurish tarixini (naqd pul) tekshirgandek.</div><div><b>Investitsiya hisobotida</b> Uchala shartni oʻtgan kompaniyalar "kuchli nomzod" sifatida belgilanadi, yiqilgan shartlar ham birga koʻrsatiladi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Yangi Bahor kosmetikasi daromadi 57% oshgan va operatsion foyda ham musbat — nega yiqildi?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Daromad 57% boʻlsa, boshqa narsaga qarashning hojati yoʻq. Bitta shartni tashlab yuboraylik.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Pul qismiga qarang. Foyda bor deyishadi, lekin pul kirmagan. Quyidagi shartlar qutisini oʻchirib-yoqib koʻring.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Uchala shartni ham yoqqan natija. Oʻsish chegarasini ham siljitish mumkin.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ① Investitsiya qoidasi tekshiruvi</h3>
+    <div class="row"><label><input type="checkbox" id="c1" checked> ① Oʻsish</label><label><input type="checkbox" id="c2" checked> ② Daromadlilik</label><label><input type="checkbox" id="c3" checked> ③ Likvidlik</label></div>
+    <div class="row"><label for="gth" class="small">Daromad oʻsish sur’ati chegarasi</label><input type="range" id="gth" min="0" max="30" step="5" value="0"><b id="gth-v">0%</b> dan yuqori</div>
+    <div id="mr-filter" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> Uchala shart yoqilganda 12 kompaniyadan <b id="pass-n">–</b> tasi qoladi. Har bir shartni oʻchirganda oʻtadigan kompaniyalar koʻpayishini kuzating. Koʻpaygan kompaniyalar — aynan oʻsha shart ushlab qolayotgan tuzoqlar.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Bu raqam ishda shuni bildiradi: "oʻtdi" degani "sotib olsa boʻladi" emas, "batafsil koʻrish kerak" degani. Aksiya narxi allaqachon qimmatmi-yoʻqmi, bu tekshiruv koʻrmaydi.</div>
+  <div class="limit"><b>Bu bosqichning cheklovi</b> Faqat 1 yillik raqamlarga qaraydi. Bir yil yaxshi boʻlgan kompaniya ham oʻtadi. Keyinchalik xizmat bir necha yillik tendentsiyani birga koʻrsatadigan qilib tuzatildi. Bu yerda esa soddalashtirilgan.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 이익은 났지만 영업활동 현금흐름이 마이너스라 ③ 유동성에서 떨어져요." data-no="표의 마지막 숫자, 현금흐름을 다시 보세요.">
+    <p class="q">Tekshiruv savoli — Yangi Bahor kosmetikasi qaysi shartdan yiqildi?</p>
+    <div class="opts"><button data-k="a">① Oʻsish</button><button data-k="b">② Daromadlilik</button><button data-k="c">③ Likvidlik</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Keyingi bosqich bilan bogʻlanish — yaxshi kompaniyani tanlaganingizdan keyin, endi "bugun aytishga arziydigan" voqea yuz bergan kompaniyani topish navbati.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>2-bosqich · hisobotda "hodisa"ni topish <span class="tagline">usul: hodisani ajratish qoidasi</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Vaziyat. Bir kunda yuzlab hisobot joylanadi. Jurnalist ularning qaysini "yangilik" deb ataydi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu usul qoʻllanadi</h3>
+      <p><b>Muammo</b> Raqamlari bir oz oʻzgargan hisobot yangilik emas. Oʻquvchiga kerak boʻlgani — katta oʻzgarish.</p>
+      <p><b>Oldingi usulning cheklovi</b> 1-bosqich faqat yaxshi kompaniyalarni tanlaydi, bugun nima sodir boʻlganini aytmaydi.</p>
+      <p><b>Yechim</b> Har bir oʻzgarish turi uchun qoida belgilab, "hodisa"ga nom beriladi. Oʻsha paytda 126 toifa tuzilgan, bu yerda 6 ta asosiy toifa koʻrsatilgan.</p>
+      <p class="muted">Oddiy qilib aytganda, termometr 37.5 dan oshgandagina "isitma" deb yozgani kabi.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Ulush 25% dan 27.6% ga chiqsa, necha foiz oshdi? 2.6% mi?</div>
+      <p><b>Maktab matematikasi nuqtai nazaridan</b> foizlar farqi va nisbatlar farqini ajratish masalasi.</p>
+      <div class="formula">Foizli punkt (%p) = bu yil % − oʻtgan yil %</div>
+      <table><tr><th>Qoida</th><th>Hodisa nomi</th></tr>
+        <tr><td>Operatsion foyda 0 va undan kam → 0 dan katta</td><td>Zararidan foydaga oʻtish</td></tr>
+        <tr><td>Operatsion foyda 0 dan katta → 0 va undan kam</td><td>Foydadan zararga oʻtish</td></tr>
+        <tr><td>Daromad oʻsish sur’ati 30% va undan yuqori / −30% va undan past</td><td>Daromad keskin oshdi / keskin kamaydi</td></tr>
+        <tr><td>Operatsion foyda oʻsish sur’ati 50% va undan yuqori (ikkalasi ham foydali)</td><td>Operatsion foyda keskin oshdi</td></tr>
+        <tr><td>Asosiy aksiyador ulushi 1%p va undan yuqori oʻzgarsa</td><td>Ulush oʻzgarishi</td></tr></table>
+      <p><b>Raqam bilan bir marta sinab koʻring</b> Tabiiy Energiya asosiy aksiyador ulushi: 25.0% → 27.6%</p>
+      <p>Farq: 27.6 − 25.0 = <b>2.6%p</b><br>Nisbatda: 2.6 ÷ 25.0 × 100 = <b>10.4%</b> oshdi</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Ikkalasi ham toʻgʻri raqam, lekin maʼnosi boshqacha. Maqolada chalkashmaslik uchun 2.6%p deb yozish kerak.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> Imtihon bahosi 60 dan 66 ga chiqsa, "6 ball oshdi" ham, "10% oshdi" ham toʻgʻri, lekin tinglovchi taassurotlari boshqacha boʻladi.</div><div><b>Moliya maqolasida</b> Ulush, foiz stavkasi, bozor ulushi kabi asli % boʻlgan qiymatlar %p bilan, daromad, foyda kabi pul qiymatlari esa % bilan yoziladi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Keskin oʻsish mezonini 30% dan 10% ga tushirsak, nima boʻladi?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Hodisalar qancha koʻp boʻlsa, maqola ham koʻp boʻladi. Mezon qanchalik past boʻlsa, shunchalik yaxshi.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Har kichik oʻzgarishni "keskin" deb atasak, oʻquvchi ishonadimi? Mezon chegarasini siljitib, hodisalar sonini koʻring.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ② Hodisalar roʻyxati</h3>
+    <div class="row"><label for="evth" class="small">Daromadning keskin oshishi / kamayishi mezoni</label><input type="range" id="evth" min="10" max="50" step="5" value="30"><b id="evth-v">30%</b></div>
+    <div id="mr-events" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> Mezonni pasaytirsangiz hodisalar soni oshadi, lekin yangi qoʻshilganlar odatda kichik oʻzgarishlardir. Hodisalar juda koʻp boʻlsa, 3-bosqichdagi tanlash yanada muhim boʻladi.</p>
+  <div class="limit"><b>Bu bosqichning cheklovi</b> Qoidada boʻlmagan oʻzgarish oʻtib ketadi. Sud jarayonlari, yetkazib berish shartnomalari kabi raqamsiz hisobotlarga alohida qoida kerak edi. 126 toifa shu sababli kerak boʻldi.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 금리·지분처럼 원래 %인 값의 차이는 %p로 써요." data-no="'퍼센트끼리의 차이'는 무엇이라고 불렀죠?">
+    <p class="q">Tekshiruv savoli — bazaviy foiz stavkasi 3% dan 3.5% ga chiqdi. Maqolaga qaysi ibora mos?</p>
+    <div class="opts"><button data-k="a">0.5% oshdi</button><button data-k="b">0.5%p oshdi</button><button data-k="c">50% oshdi</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Keyingi bosqich bilan bogʻlanish — hodisa topildi, endi xabar (pochta xati) ga avval nimani qoʻyishni tartiblaymiz.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>3-bosqich · nimani birinchi xabar qilishni ball bilan hisoblash <span class="tagline">usul: tanlash bali (skoring)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Vaziyat: bitta xatda faqat to'rtta maqola joylashadi. Voqea o'n ikkita bo'lsa, nimani olib tashlaysiz?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu usul qoʻllanadi</h3>
+      <p><b>Muammo</b> Hodisalarning ogʻirligi turlicha. Zararidan foydaga oʻtish va kichik ulush oʻzgarishini bir qatorga qoʻyib boʻlmaydi.</p>
+      <p><b>Oldingi usulning cheklovi</b> 2-bosqich faqat hodisaga nom beradi, tartibni belgilamaydi.</p>
+      <p><b>Yechim</b> Har bir hodisa turiga ogʻirlik beriladi va oʻzgarish kattaligiga koʻpaytirilib ball chiqariladi. Oʻsha paytda ogʻirlik va ustuvorlik foydalanuvchi intervyulari va bozor testi orqali tuzatib borildi.</p>
+      <p class="muted">Oddiy qilib aytganda, shifoxona bemorlarni "qanchalik xavfli × qanchalik kuchli" boʻyicha navbatga qoʻyganidek.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Ogʻirlik koʻpaytirilgan oʻzgarish… bitta koʻpaytirish, nega shunchalik qoʻrquvli?</div>
+      <p><b>Maktab matematikasi nuqtai nazaridan</b> bu chiziqli funksiya y = a·x shaklida: a ogʻirlik, x oʻzgarish kattaligi.</p>
+      <div class="formula">Tanlash bali = ogʻirlik × oʻzgarish kattaligi(%) ÷ 10</div>
+      <table><tr><th>Hodisa</th><th>Ogʻirlik</th></tr>
+        <tr><td>Zararidan foydaga / foydadan zararga oʻtish</td><td>3 (oʻzgarish kattaligi 100 deb olinadi)</td></tr>
+        <tr><td>Daromadning keskin oshishi/kamayishi, operatsion foyda keskin oshishi</td><td>2</td></tr>
+        <tr><td>Ulush oʻzgarishi</td><td>1.5 (1%p 20 ga aylantiriladi)</td></tr></table>
+      <p><b>Raqam bilan bir marta sinab koʻring</b></p>
+      <p>Gʻalam Sohasi zararidan foydaga: 3 × 100 ÷ 10 = <b>30</b><br>Yangi Bahor daromadi keskin oshdi (57.1%): 2 × 57.1 ÷ 10 ≈ <b>11.4</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Zararidan foydaga oʻtish ball jihatidan deyarli uch barobar. Oʻzgarish kattaligi 100 da toʻxtatilgani uchun bitta hodisa haddan tashqari katta boʻlib ketmaydi.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> Ishlar roʻyxatini "muhimlik × shoshilinchlik" boʻyicha tartiblaganga oʻxshaydi.</div><div><b>Tahririyatda</b> Bosh muharrir bugungi sahifaga qaysi maqolani qoʻyishni hal qilishini raqamga aylantirilgani.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Zararidan foydaga oʻtish ogʻirligini 3 dan 1 ga tushirsak, tartib qanday oʻzgaradi?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Ogʻirlikni oʻzim belgilayman. Tartibni esa tezda qayta chiqarish mumkin.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Ogʻirlikni oʻzgartirsangiz, pochtada chiqadigan kompaniyalar butunlay almashadi. Siljitgichni suring va yuqoridagi toʻrt qatorga qarang.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ③ Tanlash tartibi (yuqoridagi toʻrt maqola bugungi pochtada chiqadi)</h3>
+    <div class="row"><label for="w-turn" class="small">Zararidan / foydadan oʻtish ogʻirligi</label><input type="range" id="w-turn" min="1" max="4" step="0.5" value="3"><b id="w-turn-v">3</b></div>
+    <div id="mr-rank" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> Ogʻirlik "oʻquvchi uchun nima muhimroq" degan taxminni bildiradi. Raqamga oʻxshasa ham, unda odamning mulohazasi bor.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Ishda bu raqam shuni bildiradi: 30 ball "30% ehtimollik" emas, "bugungi pochtaning eng yuqori oʻrni" degan tartib maʼlumotidir.</div>
+  <div class="limit"><b>Bu bosqichning cheklovi</b> Ogʻirlikni kim va qanday belgilagani oʻquvchiga noma’lum. Shu sababli oʻsha paytda ham soʻrovnoma va bozor testi bilan ogʻirlik qayta sozlangan (02-qism).</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 2 × 40 ÷ 10 = 8이에요." data-no="무게 2 × 변화 크기 40 ÷ 10을 계산해 보세요.">
+    <p class="q">Tekshiruv savoli — daromadi 40% keskin oshgan hodisaning tanlash bali qancha?</p>
+    <div class="opts"><button data-k="a">8</button><button data-k="b">80</button><button data-k="c">40</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Keyingi bosqich bilan bogʻlanish — yuboriladigan hodisalar tanlandi, endi kimga qanday tilda yozishni belgilaymiz.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>4-bosqich · oʻquvchiga moslab maqola yozish <span class="tagline">usul: nuqtai nazar + shablonni toʻldirish</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Vaziyat. Bir xil zararidan foydaga oʻtish xabarini jurnalist va boshlangʻich investorga bir xil yuborsa boʻladimi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu usul qoʻllanadi</h3>
+      <p><b>Muammo</b> Jurnalist faqat raqamni tez xohlaydi, boshlangʻich investor esa raqam nimani anglatishini bilmoqchi.</p>
+      <p><b>Oldingi usulning cheklovi</b> Odam har bir oʻquvchiga alohida yozsa, 2000 ta aksiyani kuzatib boʻlmaydi.</p>
+      <p><b>Yechim</b> Har bir hodisa uchun gap shablonlari tayyorlanib, raqamlar joylashtiriladi. Avval nuqtai nazar (kimga, qaysi davr bilan solishtirib) belgilanadi, boshlangʻich nuqtai nazarda izoh jumlasi qoʻshiladi. Bir xil shablonlar ingliz va xitoy tillarida ham tayyorlandi.</p>
+      <p class="muted">Oddiy qilib aytganda, bir xil ob-havo prognozini bolalar eshittirishi va yangiliklar eshittirishi boshqacha tilda aytgani kabi.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Shablonga raqam qoʻyish — hisoblash kerak emasmi?</div>
+      <p><b>Maktab matematikasi nuqtai nazaridan</b> bu funksiyaga qiymat qoʻyish: f(kompaniya, hodisa) shablonga qiymat qoʻyilganda gap chiqadi.</p>
+      <div class="formula">Maqola = shablon (hodisa turi, nuqtai nazar, til) ← kompaniya raqamlarini qoʻyish</div>
+      <p><b>Raqamlar bilan bir sinab koʻraylik</b> Andoza «{kompaniya}ning operatsion foydasi oʻtgan yili {oʻtgan_yil} won boʻlgan boʻlsa, bu yil {bu_yil} wonga koʻtarilib, foydaga oʻtdi.» ga Garam Materials (−1.2 mlrd, 0.8 mlrd) qoʻyilsa</p>
+      <p>«Garam Materialsning operatsion foydasi oʻtgan yili <b>-1.2 mlrd</b> won boʻlgan boʻlsa, bu yil <b>0.8 mlrd</b> wonga koʻtarilib, foydaga oʻtdi.»</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Hisob yoʻq, lekin qaysi shablonni tanlash muhim ekan. Notoʻgʻri shablon tanlansa, gap gʻalati chiqadi.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> "Hurmatli X, yukingiz Y shaharga yetib keldi" kabi SMS xabarida faqat ism va vaqtni almashtirish kabi.</div><div><b>Investitsiya hisobotida</b> Har kuni ertalab obunachining pochtasiga faqat "mening qiziqtirgan aksiyalarim" boʻyicha maqolalar yuboriladi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Oʻzbekcha shablonni inglizchaga oʻgirganda eng ehtiyotkor boʻlish kerak boʻlgan narsa nima?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Tarjimon ishlatsangiz boʻldi. Faqat soʻzlarni almashtirish kifoya.</div>
+    <div class="say" data-who="fly" data-face="fly_point">"mln" birligi inglizcha tilda yoʻq. Ingliz versiyasida pul miqdori qanday oʻzgarishini tekshiring.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Ingliz tilidagi nashrda summalar milliard (billion) birligida yozildi. 8 yuz million 0.8 billion boʻladi.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ④ Bugungi ertalabki pochta</h3>
+    <div class="row"><span class="small"><b>Nuqtai nazar</b></span><div class="seg" id="v-seg"><button aria-pressed="true" data-v="easy">Boshlangʻich investor</button><button aria-pressed="false" data-v="pro">Moliya jurnalisti</button></div>
+      <span class="small"><b>Til</b></span><div class="seg" id="l-seg"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="zh">中文</button></div></div>
+    <div id="mr-mail" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> 3-bosqichda tanlangan toʻrt hodisa aynan maqola boʻladi. Nuqtai nazarni oʻzgartirsangiz izoh jumlasi qoʻshiladi yoki chiqib ketadi, tilni oʻzgartirsangiz birlik yozuvi ham oʻzgaradi.</p>
+
+  <div class="aicheck" id="ai-check">
+    <b>AI xulosa boʻlimi — 1-versiya robot jurnalistning gapini tekshirib koʻring</b>
+    <figure class="scene"><img src="../assets/img/scene_01_wrongword.webp" width="1200" height="800" loading="lazy" alt="Meva pashshasi tadqiqotchisi lupa bilan printerdan chiqqan maqolaning qizil chizigʻini tekshirayotgan, boshi ustida minus belgisi chiqqan AbaBot terlab turgan sahna" onerror="this.parentNode.hidden=true"></figure>
+    <p>Dastlabki versiya barcha foyda oʻzgarishini bir xil oʻsish sur’ati shablonida yozgan. Quyida shu shablon Gʻalam Sohasi haqida yozgan gap.</p>
+    <div class="art" id="bug-art"></div>
+    <div class="say" data-who="robo" data-face="robo_coin">Hisobni formula boʻyicha qildim. Xato yoʻqmi?</div>
+    <p class="q"><b>Savol</b> Bu gapda nimadir gʻalati emasmi?</p>
+    <div class="quiz" data-answer="b" data-ok="맞아요. 작년 값이 음수(손실)이면 증가율 공식이 뜻을 잃어요. −166.7%가 '증가'라니, 숫자도 말도 틀렸죠. 그래서 흑자전환이라는 별도 사건과 틀을 만든 거예요." data-no="작년 영업이익의 부호(+, −)를 보세요. 음수로 나누면 어떻게 될까요?">
+      <div class="opts"><button data-k="a">Kompaniya nomi notoʻgʻri yozilgan</button><button data-k="b">Zarardan foydaga oʻtish oʻsish sur’ati bilan hisoblangan</button><button data-k="c">Pul birligi tushib qolgan</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Formula boʻyicha hisoblangan boʻlsangiz ham, toʻgʻri boʻlavermaydi. Asos boʻladigan raqam manfiy boʻlsa, foiz maʼnosini yoʻqotadi.</div>
+    <div class="say" data-who="doc" data-face="doc_judge">AI yoki dastur yaratgan gapni ham "taxmin toʻgʻrimi, raqam ishonarlimi" deb albatta soʻrash kerak. Bu tuzoq <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/03_newsbot/">BigKinds 03-qism</a>dagi 1, 2, 3-bosqichli bot taqqoslashida ham uchraydi.</div>
+  </div>
+
+  <div class="limit"><b>Bu bosqichning cheklovi</b> Shablonda yoʻq hodisani yozib boʻlmaydi va gaplar deyarli bir xil boʻladi. Lekin manfiy tomoni shundaki, hisobotdagi raqamda boʻlmagan gapni oʻylab topmaydi.</div>
+  <details class="code"><summary>Oʻsha paytdagi kod nuqtai nazaridan (bilmasangiz ham boʻladi)</summary>
+    <pre>if prev_op &lt;= 0 &lt; cur_op: template = "zararidan foydaga"</pre><p>Oʻtgan yil 0 va undan kam, bu yil 0 dan katta boʻlsa, oʻsish sur’ati oʻrniga "zararidan foydaga" shablonini ishlatadi degani.</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 틀은 정해진 숫자만 채우니 없는 사실을 지어내지 않아요." data-no="틀 채우기는 문장 모양이 정해져 있어요. 그 덕분에 생기는 장점은?">
+    <p class="q">Tekshiruv savoli — shablonni toʻldirish usulining eng katta afzalligi nima?</p>
+    <div class="opts"><button data-k="a">Gaplar har safar yangi chiqadi</button><button data-k="b">Hisobotdagi raqamda boʻlmagan gapni oʻylab topmaydi</button><button data-k="c">Har qanday hisobotni yozish mumkin</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Bellashuv — bugungi pochtaning toʻrt oʻrni, qaysi birini joylaymiz?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Meva pashshasi tadqiqotchisi" width="120" height="120"><div><b>Meva pashshasi tadqiqotchisi</b><br><span class="small">Nomi katta kompaniyalardan</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">Tanlash bali yuqoridan</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">Oʻquvchi tanish kompaniya yangiligini oʻqiydi. Bozor kapitallashuvi katta toʻrt kompaniya boʻlsa, xavfsiz.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Katta kompaniyada bugun hech narsa yoʻq. Oʻzgarish katta boʻlgan joyga tikish kerak, shunda foyda boʻladi.</div>
+    <p class="small muted">Baholash mezoni: 12 xayoliy kompaniya ichidan "katta oʻzgarish" (zararidan foydaga / foydadan zararga, daromad ±30% va undan ortiq, operatsion foyda 50% va undan ortiq oʻsish) boʻlgan kompaniyalardan nechtasi toʻrt oʻringa joylandi. Shuningdek, oʻrta va kichik aksiyalar nechta joylangani sanaladi.</p>
+    <button id="d-run">Natijani koʻrish</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Xulosa</h2>
+  <div class="box">
+    <ol>
+      <li>Oʻsish, daromadlilik va likvidlikning uchalasini qanoatlantiradigan kompaniyalar tanlab olinadi (1-bosqich).</li>
+      <li>Hisobotning raqamlaridan zararidan foydaga kabi hodisalar qoida boʻyicha topiladi (2-bosqich) va ogʻirlik × oʻzgarish kattaligi boʻyicha tartib belgilanadi (3-bosqich).</li>
+      <li>Oʻquvchi nuqtai nazari va tili belgilanib, shablonga raqamlar qoʻyilib maqola yoziladi va pochtaga yuboriladi (4-bosqich).</li>
+    </ol>
+    <p><b>Bu raqam ishda shuni bildiradi</b> — bu xizmat "sotib olish kerak aksiyani" emas, "batafsil koʻrish sababini" beradi. Investitsiya qarori va javobgarlik investorda.</p>
+  </div>
+  <div class="box soft">
+    <h3>Loyihadan keyin — keyingi qismga</h3>
+    <p>Bu xizmatni 9 oy davomida haqiqatda ishga tushirib, 5000 dan ortiq maqolani avtomatik yozish, jurnalistlarga sinov oʻtkazish va chet elga bozor qidirish tajribasi 02-qismda.</p>
+    <p><a class="btn" href="../02_service_record/">02-qism · 9 oy davomida yaratgan, ishga tushirgan va sotishga urinib koʻrgan tajriba</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Yakuniy soʻz</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Investitsiya yordamchisining asosiy mohiyati "koʻp" emas, "tanlab" olishdir. Qoida bilan saralang, hodisa bilan tanlang, oʻquvchiga moslab yozing.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">Katta oʻzgarishga qarab tikdim, bu safar qoldi. Baribir oʻsha bo‘linmagan gapga… mablagʻni ham qaytarib ololmadim.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Faqat katta kompaniyalarga qarasak, bugungi yangiliklarni oʻtkazib yuboramiz — buni tan olaman. Lekin raqam tekshiruvini doim men qilaman.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Keyingi qismda bu xizmatni haqiqatda ishga tushirib, sinab va sotib koʻrgan tajribalarimiz haqida gapiramiz.</div>
+  <div class="say" data-who="sia" data-face="sia_smile">Bu yerda toʻrt bosqich bor: saralash, topish, tanlash, yozish. Hammasini bajarganingiz uchun rahmat.</div>
+</section>
+
+<section id="kg-table">
+  <h2>Bu sahifadagi tushunchalar</h2>
+  <table class="t">
+    <tr><th>Tushuncha</th><th>Bu sahifada</th><th>Davom etadigan tushunchalar</th></tr>
+    <tr><td>Oʻsish sur’ati va foiz</td><td>1-bosqich oʻsish</td><td>Yillik oʻrtacha oʻsish sur’ati</td></tr>
+    <tr><td>Operatsion pul oqimi</td><td>1-bosqich likvidlik</td><td>Pul oqimi hisoboti, foyda sifati</td></tr>
+    <tr><td>Foizli punkt</td><td>2-bosqich ulush oʻzgarishi</td><td>Foiz stavkasi va bozor ulushi xabarlari</td></tr>
+    <tr><td>Qoida asosida hodisa ajratish</td><td>2-bosqich hodisalar roʻyxati</td><td>Anomaliyani aniqlash, hodisa tahlili</td></tr>
+    <tr><td>Tortilgan ball (skoring)</td><td>3-bosqich tanlash tartibi</td><td>Tavsiya tizimi, shaxsiylashtirish</td></tr>
+    <tr><td>Shablonga asoslangan tabiiy til generatsiyasi</td><td>4-bosqich maqola yozish</td><td>Generativ xulosa, xato tekshiruvi</td></tr>
+  </table>
+  <div class="hashtags"><span>#Startap oliy maktablari</span><span>#Startap gʻoyasini tijoratlashtirish</span><span>#MoneyRobo</span><span>#Investitsiya yordamchisi</span><span>#Robotjurnalistika</span><span>#Zarardan foydaga</span><span>#Foizli punkt</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada chiqqan tushuncha va usullar bir joyga jamlangan. Qidiring, bandni bosib qoʻshnilik aloqalarini koʻring, "Izohga oʻtish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir nechta sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__01_money_robo__index", "nodes": [{"id": "lab:concept/growth-rate", "type": "Concept", "label": {"ko": "증가율", "en": "growth rate", "uz": "Oʻsish sur’ati"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "definition": {"ko": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "uz": "(bu yil − oʻtgan yil) ÷ oʻtgan yil × 100. Oʻtgan yil qiymati manfiy boʻlsa, maʼnosini yoʻqotadi."}}, {"id": "lab:concept/operating-cash-flow", "type": "Concept", "label": {"ko": "영업활동 현금흐름", "en": "operating cash flow", "uz": "Operatsion pul oqimi"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "uz": "Asosiy faoliyat orqali haqiqatda kirgan va chiqqan pul. Hisobdagi foydadan farq qilishi mumkin."}}, {"id": "lab:concept/percentage-point", "type": "Concept", "label": {"ko": "퍼센트포인트", "en": "percentage point", "uz": "Foizli punkt"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "uz": "Foizda ifodalangan ikki qiymat orasidagi farq. 25%→27.6% ning farqi 2.6%p."}}, {"id": "lab:concept/event-extraction", "type": "Concept", "label": {"ko": "규칙 기반 이벤트 추출", "en": "rule-based event extraction", "uz": "Qoida asosida hodisa ajratish"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "data"], "match": [], "definition": {"ko": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "uz": "Belgilangan qoidalar (zararidan foydaga, ±30% va h.k.) bilan raqamli oʻzgarishga hodisa nomi berish."}}, {"id": "lab:concept/weighted-scoring", "type": "Concept", "label": {"ko": "가중 점수", "en": "weighted scoring", "uz": "Tortilgan ball"}, "page": "startup2017__01_money_robo__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "biz"], "match": [], "definition": {"ko": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "uz": "Hodisa ogʻirligi × oʻzgarish kattaligi bilan ustuvorlikni belgilash usuli."}}, {"id": "lab:concept/template-nlg", "type": "Concept", "label": {"ko": "템플릿 기반 자연어 생성", "en": "template-based NLG", "uz": "Shablonga asoslangan tabiiy til generatsiyasi"}, "page": "startup2017__01_money_robo__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "genai"], "match": [], "definition": {"ko": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "uz": "Har bir hodisa uchun gap shablonini tayyorlab, raqamlarni qoʻyib maqola yozish usuli."}}, {"id": "lab:topic/financial-ratios", "type": "Topic", "label": {"ko": "재무비율 분석", "en": "Financial ratio analysis", "uz": "Moliyaviy koʻrsatkichlar tahlili"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "uz": "Tavsifiy statistika"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/information-extraction", "type": "Topic", "label": {"ko": "정보 추출", "en": "Information extraction", "uz": "Maʼlumot ajratish"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/recommender-systems", "type": "Topic", "label": {"ko": "추천 시스템", "en": "Recommender systems", "uz": "Tavsiya tizimi"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/robot-journalism", "type": "Topic", "label": {"ko": "로봇저널리즘", "en": "Robot journalism", "uz": "Robotjurnalistika"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/growth-rate", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/operating-cash-flow", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/percentage-point", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/event-extraction", "p": "lab:broader", "o": "lab:topic/information-extraction", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/weighted-scoring", "p": "lab:broader", "o": "lab:topic/recommender-systems", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/template-nlg", "p": "lab:broader", "o": "lab:topic/robot-journalism", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/01", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/growth-rate"}, {"@id": "lab:concept/operating-cash-flow"}, {"@id": "lab:concept/percentage-point"}, {"@id": "lab:concept/event-extraction"}, {"@id": "lab:concept/weighted-scoring"}, {"@id": "lab:concept/template-nlg"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/growth-rate", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "증가율", "@language": "ko"}, {"@value": "growth rate", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/operating-cash-flow", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "영업활동 현금흐름", "@language": "ko"}, {"@value": "operating cash flow", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/percentage-point", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "퍼센트포인트", "@language": "ko"}, {"@value": "percentage point", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/event-extraction", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "규칙 기반 이벤트 추출", "@language": "ko"}, {"@value": "rule-based event extraction", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/information-extraction"}]}, {"@id": "lab:concept/weighted-scoring", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "가중 점수", "@language": "ko"}, {"@value": "weighted scoring", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/recommender-systems"}]}, {"@id": "lab:concept/template-nlg", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "템플릿 기반 자연어 생성", "@language": "ko"}, {"@value": "template-based NLG", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/robot-journalism"}]}, {"@id": "lab:topic/financial-ratios", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "재무비율 분석", "@language": "ko"}, {"@value": "Financial ratio analysis", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/information-extraction", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "정보 추출", "@language": "ko"}, {"@value": "Information extraction", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/recommender-systems", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "추천 시스템", "@language": "ko"}, {"@value": "Recommender systems", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/robot-journalism", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "로봇저널리즘", "@language": "ko"}, {"@value": "Robot journalism", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Tasdiqlangan qoidalar bilan saralang, robot yozib beradi — Money-Robo investitsiya yordamchisi · 2017 Startap oliy maktabi | AHNBOAT laboratoriyasi", "number": "01", "series": "startup2017 — 2017-yilgi Startap oliy maktablari, ikki qism", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/growth-rate", "lab:concept/operating-cash-flow", "lab:concept/percentage-point", "lab:concept/event-extraction", "lab:concept/weighted-scoring", "lab:concept/template-nlg"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Tasdiqlangan qoidalar bilan saralang, robot yozib beradi — Money-Robo investitsiya yordamchisi · 2017 Startap oliy maktabi | AHNBOAT laboratoriyasi. startup2017 — 2017-yilgi Startap oliy maktablari, ikki qism, v1.0.", "title_ko": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Muallif · Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · M-Robo kompaniyasi rahbari</p>
+  <p class="privacy">Asl loyiha hujjatlarida boʻlgan aloqa maʼlumotlari, ish joyi manzili, aʼzolarning ismi va tugʻilgan sanasi, loyiha xarajati va grant summasi, daromad, investitsiya va moliyaviy koʻrsatkichlar, xodimlar soni, intellektual mulk ariza raqamlari, hamkor kompaniyalar nomlari bu sahifaga kiritilmagan. Kompaniya nomlari va raqamlar taʼlim uchun xayoliy maʼlumotlar boʻlib, haqiqiy kompaniyalar bilan aloqasi yoʻq va investitsiya tavsiyasi emas.</p>
+  <p class="small"><a href="../">startup2017 mundarijasi</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">GitHub omborxonasi</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="moneyrobo.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

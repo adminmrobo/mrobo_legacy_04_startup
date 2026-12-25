@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ko‘p ishlab chiqish, ishga tushirish va chet elga sotish — 9 oy: Money-Robo biznes yozuvi · 2017 Startup Leading University | AHNBOAT laboratoriyasi</title>
+<meta name="description" content="2017-yilgi Startap oliy maktablari rivojlantirish dasturi doirasida Money-Robo ni 9 oy davomida haqiqatda ishlatish tajribasi. 5000 dan ortiq avtomatik maqola, mahalliy va bulutli ikki serverda ishlash, jurnalistlar bilan alfa test va soʻrovnoma, Janubi-Sharqiy Osiyoda bozor izlash va B2B ga oʻtish tajribalari.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ko‘p ishlab chiqish, ishga tushirish va chet elga sotish — 9 oy: Money-Robo biznes yozuvi">
+<meta property="og:description" content="Maqsadlar uchta va ularga erishish darajasi, ikki server ehtimolligi, soʻrovnoma xatolik chegarasi, reklama va B2B biznes modelini oʻzingiz hisoblab koʻring.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+.tw{overflow:auto}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) 220px 56px;gap:12px;align-items:center;border-bottom:1px dashed var(--rule);padding:10px 0}
+.goal .bar{height:14px}.goal .bar>i{background:var(--good)}.goal .bar.part>i{background:var(--warn)}
+@media (max-width:640px){.goal{grid-template-columns:1fr 70px}.goal .bar{grid-column:1/-1}}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:2px;margin:10px 0}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:#cfe8d5}
+.cal i.local{background:#ffd98a}.cal i.cloud{background:#bcd7ff}.cal i.both,.cal i.miss{background:#e57373}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+input[type=range]{width:200px}
+input[type=number]{font:inherit;font-size:15px;border:1px solid #b9c1cc;border-radius:10px;padding:6px 10px;width:130px}
+.big{font-size:26px;font-weight:900}
+.tl{border-left:3px solid var(--ink);margin:14px 0 0 8px;padding-left:18px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div::before{content:"";position:absolute;left:-26px;top:7px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.tl b{display:block}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["서비스 운영","이중화","표본 오차","사업 모델","피봇팅","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="Ko‘p ishlab chiqish, ishga tushirish va chet elga sotish — 9 oy: Money-Robo biznes yozuvi · 2017 Startup Leading University | AHNBOAT laboratoriyasi">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — 2017-yilgi Startap oliy maktablari, ikki qism">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 02</b>
+<nav aria-label="Sahifa ichidagi oʻtishlar"><a href="#three">3 qatorli xulosa</a><a href="#goals">Maqsad va natija</a><a href="#s1">1 ishlab chiqarish</a><a href="#s2">2 ikki joyda ishlash</a><a href="#s3">3 sinov</a><a href="#s4">4 bozor</a><a href="#duel">Bellashuv</a><a href="#after">Keyin</a><a href="../">Mundarija</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Bulut serveri ofis serveriga pochta konvertini yuboradi, bitta qizil kuni bor yashil taqvim va Koreyadan Janubiy-Sharqiy Osiyogacha cho‘zilgan xarita oldida tadbir stendida doktor va Haru qo‘l silkitayotgan muqova rasmi"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo arxivi 04 · 2017 Startap oliy maktablari rivojlantirish dasturi</span>
+  <h1>Ko‘p ishlab chiqish, ishga tushirish va chet elga sotish — 9 oy: Money-Robo biznes yozuvi</h1>
+  <p class="sub">2017 yil iyuldan 2018 yil martgacha. Xizmatni tugatib, real ishga tushirish, muxbirlardan sinov olish va Janubiy-Sharqiy Osiyo bozoriga kirishga urinish yozuvi.</p>
+  <div class="say" data-who="doc" data-face="doc_front">Prototip “yasaldi” bilan tugamaydi. Har kuni ishlayaptimi, foydalanuvchi qanoatlanyaptimi, pul to‘laydiganlar bormi — bularni tekshirish kerak.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Bu sahifada uchala narsani raqamlar bilan kuzatamiz. Server, so‘rov va biznes model hisob-kitoblari haqiqatda ishlaydi.</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Oxir-oqibat daromad-ku. 5000 ta maqola bo‘lsa, bu allaqachon foydali savdo emasmi?</div>
+  <div class="say" data-who="fly" data-face="fly_point">5000 tani kim o‘qidi, kim pul to‘ladi — buni alohida ko‘rish kerak.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Birinchi marta kelganlar uchun — bu sahifa 3 qatorda</h2>
+    <ol>
+      <li><span class="tag">Nima:</span> uchta biznes maqsadi (xizmatni ishlab chiqish, ishga tushirish va sinov, bozor topish) qanday bajarildi va qayerda yetishmadi.</li>
+      <li><span class="tag">Nega muhim:</span> kichik kompaniyaning birinchi xizmati “to‘xtamaslik”, “ishonch uyg‘otish” va “pul to‘laydigan topish” bilan hal bo‘ladi.</li>
+      <li><span class="tag">Ishda:</span> nega serverni ikki joyda saqlash kerak, qancha odam so‘ralsa ishonarli bo‘ladi, reklama modeli bilan B2B modelidan qaysi biri to‘g‘ri — shuni baholaysiz.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Kod yoki formula bilmasangiz ham bo‘ladi. Slayderlarni siljitib natijani o‘qish kifoya — oxirigacha kuzatib borasiz.</p>
+    <details class="abbr"><summary>Ushbu sahifadagi ingliz qisqartmalari izohi</summary>
+      <p>B2B — korxonaga sotiladigan biznes (Business to Business) · B2C — yakka iste’molchiga sotiladigan biznes (Business to Consumer) · API — dasturlar o‘rtasida ma’lumot almashadigan interfeys · MOU — hamkorlik to‘g‘risidagi kelishuv (memorandum) · VC — venchur kapitali, startaplarga investitsiya qiluvchi kompaniya</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Personajlar</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Doktor" width="96" height="96"><figcaption>Doktor · izoh va xulosa</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Yordamchi Haru" width="96" height="96"><figcaption>Yordamchi Haru · tajriba va raqamlarni eʼlon qiladi</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Meva pashshasi tadqiqotchisi" width="96" height="96"><figcaption>Meva pashshasi tadqiqotchisi · shubhalanuvchi</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="AbaBot" width="96" height="96"><figcaption>AbaBot · ishonchli</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="Stajyor Moa" width="96" height="96"><figcaption>Stajyor Moa · tabriklaymiz</figcaption></figure>
+  </div>
+</section>
+
+<section id="goals">
+  <h2>Maqsad va natija — uchta va’da, qayergacha bajardik</h2>
+  <p>Biznes maqsadi rivojlanish (Developing) bosqichini muvaffaqiyatli yakunlash edi va uch qismga bo‘lindi. Yakuniy hisobotda qayd etilgan bajarilish darajasi quyidagicha.</p>
+  <div class="box">
+    <div class="goal"><div><b>① Haqiqatda ishlaydigan xizmatni ishlab chiqish</b><span class="small muted">xizmatni tugatib ishga tushirish, fond axborot maqolalari va kontentning 5000 dan ortiq ta’sis avtomatik yaratildi</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>② Xizmatni ishga tushirish va alfa-sinov</b><span class="small muted">lokal va bulutda ikki joyda ishlash, iqtisodiy gazeta muxbirlariga 5000 dan ortiq maqola avtomatik yuborildi, joyida va onlayn so‘rov</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>③ Xaridorlarni topish va bozorni kengaytirish</b><span class="small muted">birinchi daromad va qo‘shimcha daromad (ehtimollik tahlil algoritmi), Janubiy-Sharqiy Osiyo demo-kuni, xaridorlar bilan muzokara, mahalliy VC bilan MOU</span></div><div class="bar part"><i style="width:70%"></i></div><b>70%</b></div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_board">Uchinchisi 70% bo‘ldi. Ishlab chiqish va ishga tushirishni uddaladik, lekin sotish keyingi yilga o‘tdi. Bu sahifa o‘sha 30% nega qolganini ham ko‘rsatadi.</div>
+  <div class="calm">Bu sahifa biznes yozuvini <b>tanishtiradi</b>. Savdo va xarajat summalari, xodimlar soni, mijozlar nomi berilmagan; hisoblagichlardagi summalar o‘quv maqsadidagi namunaviy qiymatlar.</div>
+</section>
+
+<section id="map">
+  <h2>Umumiy manzara — 9 oy oqimi</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>1 ishlab chiqarish</b>kuniga maqola avtomatik yaratiladi</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 ikki joyda ishlash</b>lokal + bulut</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 sinov</b>muxbirlarga yuborib so‘rov</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 bozor</b>Janubiy-Sharqiy Osiyo, B2B ga o‘tish</div>
+  </div>
+  <p class="small muted">01-qism “nima yasaldi” haqida bo‘lsa, 02-qism “yaratilgan narsa dunyoda qanday yashadi” haqida. Har bir bosqich oldingisining keyingi tashvishi. Yasaldi — to‘xtab qolish tashvishi, to‘xtamadi — foydasi tashvishi, foydali bo‘ldi — pul tashvishi.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>1-bosqich · 5000 ta kuniga necha ta bo‘ladi <span class="tagline">Sozlash: ishlab chiqarish hisobi</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Vaziyat. Rahbar “9 oy davomida 5000 ta maqola yozdik” deb e’lon qiladi. Ko‘pmi, kammi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bunday qaraymiz</h3>
+      <p><b>Muammo</b> Katta jami raqam taassurot qoldiradi, lekin har kuni qanchalik barqaror bo‘lganini aytmaydi.</p>
+      <p><b>Oldingi usulning chegarasi</b> Faqat “5000 ta” desak, qancha odam muxbir ishini qilgani va server qancha ishlagani sezilmaydi.</p>
+      <p><b>Yechim</b> Davrga bo‘lib kunlik o‘rtacha topamiz va odam muxbirlar bilan solishtiramiz.</p>
+      <p class="muted">Oddiy qilib aytsak, yiliga 50 ta kitob o‘qidim deyishni “haftada bir kitob” deb qayta hisoblash kabi.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">9 oy — taxminan 270 kun, to‘g‘rimi? Aniq necha kun?</div>
+      <p><b>Maktab matematikasi bilan</b> bo‘lish va o‘rtacha.</p>
+      <div class="formula">Kunlik o‘rtacha = umumiy soni ÷ kunlar soni</div>
+      <p><b>Raqamlar bilan bir marta sinab ko‘ring</b> 2017 yil 1 iyul — 2018 yil 31 mart</p>
+      <p>31+31+30+31+30+31+31+28+31 = <b>274 kun</b><br>5000 ÷ 274 ≈ <b>18,2 ta</b> / kuniga</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Dam olish kunlarisiz ham kuniga 18 ta chiqibdi. Odam muxbir kuniga 3–4 ta hisobot yozsa, besh kishi ishiga teng.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> oylikni soatbaholarga aylantirib, vaqtingiz qanchaga teng ekanini ko‘rganingizdek.</div><div><b>Xizmat ishida</b> kunlik o‘rtacha ko‘ringandagina server hajmini, jo‘natish hajmini va sinovchilar sonini belgilash mumkin.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Maqolalar sonini ikki baravar oshirsak, xizmat ham ikki baravar yaxshi bo‘ladimi?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Ko‘p bo‘lgani yaxshi-da. Kuniga 100 ta uchun.</div>
+    <div class="say" data-who="fly" data-face="fly_point">01-qismda ko‘rgansiz-ku. Bitta pochta xabariga to‘rtta maqola sig‘adi. Pastdagi hisoblagich bilan “o‘qilgan” maqolalar sonini ko‘ring.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ① ishlab chiqarish hisoblagichi</h3>
+    <div class="row"><label class="small">jami maqola <input type="number" id="n-arts" value="5000" min="0" step="100"></label><label class="small">kunlar soni <input type="number" id="n-days" value="274" min="1"></label><label class="small">bitta pochtaga sig‘adigan soni <input type="number" id="n-mail" value="4" min="1" max="20"></label></div>
+    <div id="prod-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> Kuniga 18 ta yozilsa ham, bitta obunachi bitta pochta, ya’ni to‘rtta maqola oladi. Qolganlari boshqa obunachining qiziqqan aksiyasi yoki muxbirlar uchun material. Ishlab chiqarish hajmidan ko‘ra “kimga nima” muhim bo‘lgani shu uchun.</p>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> O‘rtacha kunlardagi farqni yo‘qotadi. Hisobot e’lon qilinadigan oylarda kuniga yuzlab, tinch kunlarda bir necha ta bo‘ladi. Bu yerda soddalashtirildi.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 1,800 ÷ 90 = 20건이에요." data-no="전체 건수를 일수로 나눠 보세요.">
+    <p class="q">Tezkor test — 90 kunda 1800 ta bo‘lsa, kunlik o‘rtacha qancha?</p>
+    <div class="opts"><button data-k="a">20 ta</button><button data-k="b">18 ta</button><button data-k="c">200 ta</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Keyingi bosqich bilan bog‘lanish — kuniga 18 ta yozish uchun server bir kun ham to‘xtamasligi kerak. Shuning uchun ikki joyga qo‘ydik.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>2-bosqich · serverni ikki joyda saqlasak, qancha xavfsiz bo‘ladi <span class="tagline">Usul: 2 tomonlama ishlash (ikkilantirish)</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_servers.webp" width="1200" height="800" loading="lazy" alt="Ofis serverida chaqmoq belgisi chiqqan payt, derazadan tashqarida bulut serveri arqon bilan pochta konvertini pastga tushirmoqda, Haru bosh barmog‘ini ko‘tarib, Meva pashshasi tadqiqotchisi nazorat ro‘yxatiga belgi qo‘ymoqda" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Vaziyat. Ofis serveri elektr uzilishidan to‘xtagan tongda obunachilarga pochta bormadi. Buni qanday oldini olamiz?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu usul qoʻllanadi</h3>
+      <p><b>Muammo</b> Bitta server elektr uzilishi, nosozlik yoki yangilanishdan vaqti-vaqti bilan to‘xtaydi. To‘xtagan kunning maqolalari qayta yuborilmaydi.</p>
+      <p><b>Oldingi usulning chegarasi</b> Yaxshi bitta server sotib olsangiz ham, to‘xtash ehtimoli nolga teng bo‘lmaydi.</p>
+      <p><b>Yechim</b> Ofisdagi lokal server va bulutdagi server — ikki joyda bir xizmat ishlaydi. Faqat ikkalasi <b>bir vaqtda</b> to‘xtasa, maqola yo‘qoladi.</p>
+      <p class="muted">Oddiy qilib aytsak, telefon signali va stol soati signalini ikkalasiga ham o‘rnatgandek.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">4% va 2% bo‘lsa… qo‘shsak 6% bo‘ladimi? Ayirsak 2% bo‘ladimi?</div>
+      <p><b>Maktab matematikasi bilan</b> ehtimollarni ko‘paytirish, ya’ni mustaqil sinovlar.</p>
+      <div class="formula">Ikkalasi bir vaqtda to‘xtash ehtimoli = p₁ × p₂</div>
+      <table><tr><th>Belgi</th><th>Qanday oʻqiladi</th><th>Maʼnosi</th></tr>
+        <tr><td>p₁</td><td>p₁</td><td>lokal serverning kun davomida to‘xtash ehtimoli</td></tr>
+        <tr><td>p₂</td><td>p₂</td><td>bulut serverining kun davomida to‘xtash ehtimoli</td></tr></table>
+      <p><b>Raqamlar bilan bir marta sinab ko‘ring</b> p₁ = 0,04 (4%), p₂ = 0,02 (2%)</p>
+      <p>0,04 × 0,02 = <b>0,0008</b> (0,08%)<br>274 kun × 0,04 ≈ <b>11 kun</b> (faqat bitta joy bo‘lsa yo‘qoladigan kunlar)<br>274 kun × 0,0008 ≈ <b>0,2 kun</b> (ikki joyda bo‘lganda)</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Qo‘shmas ekan, ko‘paytirar ekan. 11 kun 0,2 kunga tushibdi!</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> uyning kalitidan yana bir nusxa yasab oilaga berib qo‘ysangiz, ikkalasini yo‘qotish deyarli bo‘lmaydi.</div><div><b>Xizmat ishida</b> bank va portallar serverlarni turli hududlarga qo‘yadi, biri to‘xtasa boshqasi o‘rnini bosadi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Ikki server bir binoda, bir elektr tarmog‘ida tursa nima bo‘ladi?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Ko‘paytirsak bo‘ladi. 0,08%. Tamom.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Elektr ketsa, ikkalasi ham o‘chadi-ku. Unda “mustaqil” emas. Shuning uchun birini bulutga qo‘ydik.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Pastdagi taqvim 274 kunni taqlid qiladi. Slayderlar bilan to‘xtash ehtimolini o‘zgartirib ko‘ring.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ② 274 kunlik ish taqvimi</h3>
+    <div class="row"><label for="p1" class="small">lokal serverning to‘xtash ehtimoli</label><input type="range" id="p1" min="0" max="10" step="1" value="4"><b id="p1-v">4%</b></div>
+    <div class="row"><label for="p2" class="small">bulut serverining to‘xtash ehtimoli</label><input type="range" id="p2" min="0" max="10" step="1" value="2"><b id="p2-v">2%</b><button class="ghost" id="reseed">Boshqa yil bilan qayta ishga tushirish</button></div>
+    <div class="legend"><span style="--c:#cfe8d5">Odatiy</span><span style="--c:#ffd98a">Lokal to‘xtadi (bulut o‘rnini bosdi)</span><span style="--c:#bcd7ff">Bulut to‘xtadi (lokal o‘rnini bosdi)</span><span style="--c:#e57373">Ikkalasi to‘xtadi (maqola yo‘qoldi)</span></div>
+    <div class="cal" id="cal" aria-label="274 kunlik ish taqvimi"></div>
+    <div id="cal-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> Sariq va ko‘k kunlarda bir tomon to‘xtagan, lekin ikkinchisi o‘rnini bosib maqola chiqqan. Faqat qizil kunlar haqiqatda yo‘qolgan kunlar. Ehtimolni oshirsak ham, qizil kunlar kam bo‘lsa-da qoladi.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Bu raqam ishda shunday ma’noni anglatadi: “ikki joyda ishlash” ikki marta to‘lov evaziga, obunachi ertalabki pochtani olmaydigan kunlarni deyarli yo‘qotadigan sug‘urtadir.</div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Haqiqatda ikki server to‘liq mustaqil emas. Bir xil dastur xatosi ikkalasini birga to‘xtatadi. Bulut esa ishlatgan qismiga qarab to‘lanadi, shuning uchun sinov davrida berilgan kredit doirasida ishladik.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 0.1 × 0.1 = 0.01, 곧 1%예요." data-no="독립이면 두 확률을 곱해요.">
+    <p class="q">Tezkor test — har biri 10% ehtimol bilan to‘xtaydigan ikki server (bir-biridan mustaqil) bir vaqtda to‘xtash ehtimoli qancha?</p>
+    <div class="opts"><button data-k="a">20%</button><button data-k="b">10%</button><button data-k="c">1%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Keyingi bosqich bilan bog‘lanish — to‘xtamaydigan qilib qo‘ydik, endi “foydali bo‘ldimi” degan savolni odamlarga berish navbati.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>3-bosqich · muxbirlarga yuborib, odamlardan so‘rash <span class="tagline">Usul: alfa-sinov va so‘rov</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Vaziyat. 63 ta so‘rovnoma olindi va “qanoatlanaman” 70% bo‘ldi. Bu 70% ga ishonsak bo‘ladimi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu usul qoʻllanadi</h3>
+      <p><b>Muammo</b> Yaratgan odamga har bir maqola yaxshi ko‘rinadi. Foydalanuvchining hukmi kerak.</p>
+      <p><b>Oldingi usulning chegarasi</b> Bir necha kishining fikri tasodifga juda bog‘liq.</p>
+      <p><b>Yechim</b> Ikki yo‘nalishda so‘radik. ① iqtisodiy gazeta muxbirini sinovchi qilib, 5000 dan ortiq avtomatik maqolani haqiqatda yuborib shaklini tuzatdik ② moliyaviy yarmarka va yoshlar tadbirida 63 ta joyida so‘rov, onlaynda 400 kishi. Natijada kontent loyihasi tasdiqlandi.</p>
+      <p class="muted">Oddiy qilib aytsak, sho‘rvaning tuzini bir qoshiq bilan emas, bir necha qoshiq bilan tatib ko‘rgandek.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">“±ning foizli xatosi” degan gapni yangiliklarda har kuni eshitaman, lekin hisobini birinchi marta ko‘ryapman.</div>
+      <p><b>Maktab matematikasi bilan</b> ildiz va nisbat. Odam ko‘p bo‘lsa, tebranish kamayadi.</p>
+      <div class="formula">Xato chegarasi ≈ 1,96 × √( p × (1 − p) ÷ n )</div>
+      <table><tr><th>Belgi</th><th>Qanday oʻqiladi</th><th>Maʼnosi</th></tr>
+        <tr><td>n</td><td>n</td><td>javob bergan odamlar soni</td></tr>
+        <tr><td>p</td><td>p</td><td>“ha” deb javob bergan nisbat (bilmasak, eng keng 0,5)</td></tr>
+        <tr><td>1.96</td><td>bir nuqta olti</td><td>95% ishonch darajasida ishlatiladigan doimiy raqam</td></tr></table>
+      <p><b>Raqamlar bilan bir marta sinab ko‘ring</b> p = 0,5 bo‘lganda</p>
+      <p>n = 400: √(0.25 ÷ 400) = 0.025 → 1.96 × 0.025 ≈ <b>±4.9%p</b><br>n = 63: √(0.25 ÷ 63) ≈ 0.063 → 1.96 × 0.063 ≈ <b>±12.3%p</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Joyda 63 ta so‘rovning 70% i aslida 58% dan 82% gacha bo‘lishi mumkin ekan. Shuning uchun onlaynda 400 kishidan ham so‘raganmiz.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> 3 ta sharhli 5,0 reytingi bilan 300 ta sharhli 4,5 reytingi — ikkinchisiga ko‘proq ishonish kabi.</div><div><b>Mahsulot sinovida</b> joyda chuqur gaplarni, onlaynda ko‘p raqamlarni olib, bir-birini to‘ldiramiz.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Javob beruvchilarni to‘rt baravar oshirsak, xato chegarasi ham to‘rtdan birga tushadimi?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">To‘rt baravar so‘raganingiz to‘rt baravar aniq. Sarflagan narsangizcha chiqadi-da.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Formulada ildiz bor-ku. n ni 100 dan 400 ga o‘zgartirib o‘zingiz ko‘ring.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ③ so‘rov xato chegarasi</h3>
+    <div class="row"><label for="sn" class="small">javob beruvchilar soni n</label><input type="range" id="sn" min="20" max="1000" step="1" value="63"><b id="sn-v">63 kishi</b></div>
+    <div class="row"><label for="sp" class="small">“qanoatlanish” nisbati p</label><input type="range" id="sp" min="5" max="95" step="5" value="70"><b id="sp-v">70%</b></div>
+    <div class="row"><button class="ghost" data-n="63">joyda 63 ta</button><button class="ghost" data-n="400">onlayn 400 kishi</button><button class="ghost" data-n="100">100 kishi</button></div>
+    <div id="sv-out" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> Javob beruvchilarni to‘rt baravar oshirsak ham xato chegarasi faqat ikki baravar kamayadi. Sababi ildiz. Shuning uchun kichik kompaniya “chuqur — kam odam” va “keng — ko‘p odam”ni aralashtirib ishlatadi.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Bu raqam ishda shunday ma’noni anglatadi: ±12%p bilan olingan 70% “ko‘pchilik yoqtiradi” deyishga yetadi, lekin “70% yoqtiradi” deb e’lon qilish mumkin emas.</div>
+
+  <div class="aicheck" id="ai-check">
+    <b>AI hukm burchagi — bu hisobot jumlasiga shunchaki ishonsak bo‘ladimi?</b>
+    <p>Bir AI yordamchi joyda o‘tkazilgan so‘rov natijasini shunday qisqartirdi, deylik.</p>
+    <div class="box soft"><p style="margin:0">«63 javob beruvchidan 70% qoniqqan; umumiy 5 000 000 individual investordan 3 500 000 kishi bu xizmatni xohlayotgani ko‘rinadi.»</p></div>
+    <div class="say" data-who="robo" data-face="robo_happy">3 500 000 kishi? Zo‘r-ku! Darhol biznes-rejaga qo‘yamiz.</div>
+    <div class="quiz" data-answer="c" data-ok="맞아요. 박람회에 온 사람은 이미 투자에 관심이 많은 사람이라 전체 투자자를 대표하지 않아요. 게다가 오차범위도 ±12%p 가까이 됩니다." data-no="설문을 받은 장소가 어디였는지 떠올려 보세요.">
+      <p class="q">Eng katta xato nima?</p>
+      <div class="opts"><button data-k="a">Hisob noto‘g‘ri (70% dan 5 000 000 3 500 000 emas)</button><button data-k="b">Son birligi tushib qolgan</button><button data-k="c">Yarmarka tashrifchisi 63 kishini butun investorlarga kengaytirib aytilgan</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Hisob to‘g‘ri, lekin savol noto‘g‘ri. Kimdan so‘ralgani raqamdan muhimroq.</div>
+  </div>
+
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Xato chegarasi formulasi “tasodifan tanlangan odam”ni nazarda tutadi. Yarmarkaga o‘zi kelgan odamlarga to‘g‘ri kelmaydi. Bu sahifa qanoatlanish ko‘rsatkichini bermagan, 70% hisoblash mashqi uchun namunaviy qiymat.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. √4 = 2라서 오차범위는 절반이 돼요." data-no="식에 제곱근이 있어요. √4는?">
+    <p class="q">Tezkor test — javob beruvchilarni 4 baravar oshirsak, xato chegarasi qancha bo‘ladi?</p>
+    <div class="opts"><button data-k="a">To‘rtdan bir</button><button data-k="b">Yarmi</button><button data-k="c">O‘sha-o‘zi</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Keyingi bosqich bilan bog‘lanish — foydali ekanini tekshirdik, endi kim pul to‘lashini topish kerak. 3-maqsad haqida gap.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>4-bosqich · reklama bilan topamizmi, korxonaga sotamizmi <span class="tagline">Usul: biznes modellarni solishtirish va pivotlash</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_roadshow.webp" width="1200" height="800" loading="lazy" alt="Janubiy-Sharqiy Osiyo fintex tadbir zalida doktor va yordamchi Haru noutbukda aksiyalar grafigini namoyish qilmoqda, mahalliy uchta mehmon yonida qarayapti, orqada teleoperator suratga olmoqda" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Vaziyat. Dastlabki reja bepul ko‘p odamga ko‘rsatib reklama orqali pul topish edi. Kuniga necha kishi kelsa kompaniya ishlaydi?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Nega bu usul qoʻllanadi</h3>
+      <p><b>Muammo</b> Reklama (trafik) modeli juda ko‘p tashrifchi bo‘lsa pul beradi. Kichik kompaniyaga bu sonni yig‘ish qiyin.</p>
+      <p><b>Oldingi usulning chegarasi</b> Biznes-rejadagi taxminiy savdo tashrif va bosish soni haqidagi bitta farazi noto‘g‘ri bo‘lsa ham keskin o‘zgaradi.</p>
+      <p><b>Yechim</b> Shuncha savdo uchun necha tashrifchi kerakligini teskari hisoblab, korxona mijozlaridan (yangiliklar agentliklari va h.k.) oylik to‘lov oladigan B2B tomonga burildik. Xizmat yo‘nalishini bunday o‘zgartirishni pivotlash deyiladi.</p>
+      <p class="muted">Oddiy qilib aytsak, ko‘chada ming dona somsa sotish o‘rniga, korxona oshxonasiga har oy yetkazib berish yo‘lini topgandek.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Matematik formulalardan qoʻrqqan yordamchi soʻraydi</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Ketma-ket beshta ko‘paytirish bor. Bittadan o‘qing.</div>
+      <p><b>Maktab matematikasi bilan</b> ko‘paytmali chiziqli ifoda va uni teskari yechadigan tenglama.</p>
+      <div class="formula">Reklama oylik daromadi = kunlik tashrifchi × har biridan bosish × reklama soni × bir marta narxi × 30</div>
+      <p><b>Raqamlar bilan bir marta sinab ko‘ring</b> (hammasi namunaviy) bir kishiga 3 bosish, 2 reklama, 1 so‘m bo‘lsa</p>
+      <p>Bir tashrifchi oyiga olib keladigan pul = 3 × 2 × 1 × 30 = <b>180 so‘m</b><br>B2B 5 mijoz × oyiga 1 million so‘m = 5 million so‘mga teng bo‘lishi uchun<br>5 000 000 ÷ 180 ≈ <b>27 778 kishi</b> / kuniga</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Besh korxona kuniga 28 ming kishi o‘rnini bosar ekan. Kichik kompaniya nega B2B ga ketganini raqamlar ko‘rsatyapti.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>Kundalik hayotda</b> YouTube ko‘rishlari bilan pul topish va bir necha kompaniya bilan video yaratish shartnomasi tuzish o‘rtasidagi farq kabi.</div><div><b>Startapda</b> birinchi daromad odatda B2B dan keladi, B2C esa nom chiqqach kengayadi.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Reklama narxi 1 so‘mdan 2 so‘mga chiqsa, kerakli tashrifchilar soni qanday o‘zgaradi?</div>
+    <div class="say" data-who="robo" data-face="robo_wow">Narx ikki baravar bo‘lsa, reklama modeli albatta yutadi! Tashrifchi tez yig‘iladi.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Yarmiga tushsa ham o‘n mingdan ortiq bo‘ladi. Slayderni surib “kerakli tashrifchi”ni ko‘ring.</div>
+  </div>
+  <div class="panel"><h3>Tajriba paneli ④ biznes model hisoblagichi (hammasi namunaviy)</h3>
+    <div class="row"><label for="bv" class="small">kunlik tashrifchi</label><input type="range" id="bv" min="500" max="50000" step="500" value="5000"><b id="bv-v">5 000 kishi</b></div>
+    <div class="row"><label for="bc" class="small">har biridan bosish</label><input type="range" id="bc" min="1" max="6" step="0.5" value="3"><b id="bc-v">3 marta</b>
+      <label for="bp" class="small">bir marta reklama narxi</label><input type="range" id="bp" min="0.5" max="3" step="0.5" value="1"><b id="bp-v">1 so‘m</b></div>
+    <div class="row"><label for="bn" class="small">B2B mijozlar</label><input type="range" id="bn" min="1" max="20" step="1" value="5"><b id="bn-v">5 ta</b>
+      <label for="bf" class="small">oylik to‘lov</label><input type="range" id="bf" min="10" max="300" step="10" value="100"><b id="bf-v">1 000 000 so‘m</b></div>
+    <div id="bm-out" aria-live="polite"></div>
+  </div>
+  <p><b>Izoh</b> Reklama modeli tashrifchi soniga to‘g‘ri proportsional, B2B esa mijozlar soniga. Kichik kompaniya uchun besh ta korxona topish ko‘p tashrifchi yig‘ishdan tezroq.</p>
+  <div class="box soft">
+    <h3>Haqiqatda sinab ko‘rilgan bozorlar</h3>
+    <ol>
+      <li><b>Ichki B2B</b> — yangiliklar agentligiga maqola yetkazib berish (oylik to‘lov) shartnomasi muhokama qilindi, kredit baholash tomoniga moslab moliyaviy axborot xizmatini tuzatish bo‘yicha kontent kelishuvi tuzildi.</li>
+      <li><b>API xizmati</b> — moliyaviy axborot hisobot API si yaratilib, boshqa xizmatlar foydalanishi mumkin bo‘ldi. Shu yili fintex API ishlab chiqish loyihasi ham yakuniy baholashdan o‘tdi.</li>
+      <li><b>Janubiy-Sharqiy Osiyo</b> — demo-kunda (KOTRA, fintex qo‘llab-quvvatlash markazi) qatnashildi, Malayziyada mahalliy televidenie intervyusi va xaridorlar bilan muzokara o‘tkazildi, Indoneziyaning venchur kapitali bilan hamkorlik MOU imzolandi. Ingliz va xitoy tilidagi avtomatik maqolalar shu paytda ishlatildi.</li>
+    </ol>
+  </div>
+  <div class="limit"><b>Bu bosqichning chegarasi</b> Hisoblagich reklama modelining “eng kam shart”ini ko‘rsatadi. Tashrifchi yig‘ish xarajati va korxonaga sotish vaqti hisobga olinmagan. 3-maqsad 70% da qolgani shartnomalar biznes davridan keyinga surilgani uchun.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 한 명이 벌어 주는 돈이 두 배가 되니 필요한 방문자는 절반이에요." data-no="필요한 방문자 = 목표 매출 ÷ (한 명이 벌어 주는 돈)이에요.">
+    <p class="q">Tezkor test — reklama narxi ikki baravar bo‘lsa, bir xil daromad uchun kunlik tashrifchi qancha kerak?</p>
+    <div class="opts"><button data-k="a">Yarmi</button><button data-k="b">Ikki baravar</button><button data-k="c">O‘sha-o‘zi</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Bellashuv — bitta server bilan tejaymizmi, ikki joyga bo‘lamizmi?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Meva pashshasi tadqiqotchisi" width="120" height="120"><div><b>Meva pashshasi tadqiqotchisi</b><br><span class="small">lokal + bulut ikki joy</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="AbaBot" width="120" height="120"><div><b>AbaBot</b><br><span class="small">bitta lokal server bilan tejash</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="robo" data-face="robo_coin">Bulut to‘lovi — oqib ketadigan pul. Ofisdagi bitta server yetarli.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Ertalabki pochta yo‘qolgan kuni obunachi ketsa, bu katta zarar.</div>
+    <p class="small muted">Baholash mezoni: 274 kunni o‘n marta taqlid qilib (lokal 4%, bulut 2%), ertalabki pochta necha kun yo‘qolishini hisoblanadi. Qanchalik kam bo‘lsa, shuncha g‘olib. Raqamlar o‘quv taqlidi natijasi.</p>
+    <button id="d-run">Natijani koʻrish</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="after">
+  <h2>Keyin — biznes qayerga ulandi</h2>
+  <div class="tl">
+    <div><b>2017 yil dekabr · intellektual mulk</b>robotjurnalistikaga oid 2 ta patent va belgi ariza berildi. Patent haqida <a href="https://adminmrobo.github.io/patent_lab/">patent laboratoriyasi</a>da yozilgan.</div>
+    <div><b>2017 yil dekabr · ma’lumotlarni chuqurlashtirish</b>katta ma’lumot xizmatini takomillashtirish uchun natura qo‘llab-quvvatlash va kontent kelishuvi bilan kredit baholash tomonga pivotlash boshlandi.</div>
+    <div><b>2018 yil yanvar–mart · chet el va reklama</b>Indoneziya VC bilan MOU, 2018 Pxenchxon Olimpiadasi uchun ICT reklama, Koreya-Malayziya fintex tadbiri ishtiroki, patent vaucher loyihasi tanlovi.</div>
+    <div><b>2018 yil · yakka ijodiy kompaniyalar uchun marketing qo‘llab-quvvatlash</b>Tailand, Indoneziya va Vyetnamda 100 dan ortiq mahalliy mijoz besh turga bo‘lib o‘rganildi, natijaga qarab prototipni mahalliylashtirish rejasi tuzildi.</div>
+    <div><b>Keyingi loyiha · blokcheyn</b>yakuniy hisobotdagi “keyingi qo‘llab-quvvatlash kerak” fikri kriptovalyuta va blokcheynni birlashtirgan xizmat edi, bu g‘oya <a href="https://adminmrobo.github.io/mrobo_legacy_01_kisa/">fintex API ishlab chiqish qo‘llab-quvvatlash loyihasi</a>ning 2019 yildagi kriptovalyuta Token ma’lumot API siga aylandi.</div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_judge">Yakuniy hisobotning umumiy xulosasi “juda qoniqarli” bo‘ldi. Asosiy maqsad — xizmat ishlab chiqish yakunlandi, chet el bozorlarini sinab, xizmatni qayerga o‘zgartirish kerakligini o‘rgandik.</div>
+</section>
+
+<section id="summary">
+  <h2>Xulosa</h2>
+  <div class="box">
+    <ol>
+      <li>9 oy, 274 kun davomida kuniga o‘rtacha 18 ta, 5000 dan ortiq maqola avtomatik yaratildi (1-bosqich).</li>
+      <li>Lokal va bulutda ikki joyda ishlab, ikkalasi bir vaqtda to‘xtasagina maqola yo‘qoladigan qilindi (2-bosqich).</li>
+      <li>Muxbir sinovchi va joyda/onlayn so‘rov bilan shakl tuzatildi, namuna kichik bo‘lsa xato katta bo‘lishi hisobga olindi (3-bosqich).</li>
+      <li>Reklama modelining yuqori tashrifchi sharti tekshirildi va B2B, API, Janubiy-Sharqiy Osiyoga bozor kengaytirildi (4-bosqich).</li>
+    </ol>
+    <p><b>Bu raqam ishda shunday ma’noni anglatadi</b> — 100% · 100% · 70% bajarilish — “yasash va ishga tushirish tugadi, sotish davom etyapti” degan holat hisoboti.</p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Yakuniy soʻz</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Kichik kompaniyaning birinchi xizmati uch marta imtihon topshiradi: to‘xtamaydimi, foydalimi, kim pul to‘laydi. Oldingi ikkitasini raqam bilan loyihalash mumkin.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Ikki joyda ishlash — bu safar men yutdim. Sug‘urta — baxtsiz hodisa bo‘lishidan oldin olinadi.</div>
+  <div class="say" data-who="robo" data-face="robo_sigh">Server pulini tejab, ertalabki pochtani o‘n kun yo‘qotdik… sarmoya ham qaytmadi.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Davomi 2017 BigKinds va fintex API haqidagi sahifalarda. Mundarijadan to‘g‘ri o‘tishingiz mumkin.</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">Ikkala qismni o‘qigan siz, juda zo‘r! Bir piyola choy ichib keting.</div>
+</section>
+
+<section id="kg-table">
+  <h2>Bu sahifadagi tushunchalar</h2>
+  <table class="t">
+    <tr><th>Tushuncha</th><th>Bu sahifada</th><th>Davom etadigan tushunchalar</th></tr>
+    <tr><td>O‘rtacha (kunlik ishlab chiqarish)</td><td>1-bosqich ishlab chiqarish hisoblagichi</td><td>qayta ishlash hajmi, sig‘im rejasi</td></tr>
+    <tr><td>Mustaqil hodisalarni ko‘paytirish qoidasi</td><td>2-bosqich ikki joyda ishlash</td><td>ikkilantirish, mavjudlik</td></tr>
+    <tr><td>tanlama xatosi, xato chegarasi</td><td>3-bosqich so‘rov</td><td>ishonch oralig‘i, tanlama loyihasi</td></tr>
+    <tr><td>Tanlama tarafkashligi</td><td>AI hukm burchagi</td><td>tasodifiy tanlash, vakillik</td></tr>
+    <tr><td>birlik iqtisodiyoti (bir kishi keltirgan pul)</td><td>4-bosqich biznes model hisoblagichi</td><td>zararsizlik nuqtasi, pivotlash</td></tr>
+  </table>
+  <div class="hashtags"><span>#startup_leading_university</span><span>#alfa_test</span><span>#ikkilantirish</span><span>#xato_chegarasi</span><span>#B2B</span><span>#pivotlash</span><span>#janubiy_sharqiy_osiyo_bozor</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada chiqqan tushuncha va usullar bir joyga jamlangan. Qidiring, bandni bosib qoʻshnilik aloqalarini koʻring, "Izohga oʻtish" orqali matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir nechta sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__02_service_record__index", "nodes": [{"id": "lab:concept/mean-throughput", "type": "Concept", "label": {"ko": "하루 평균 생산량", "en": "daily throughput", "uz": "Kunlik o‘rtacha ishlab chiqarish"}, "page": "startup2017__02_service_record__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "uz": "Umumiy soni ÷ kunlar soni. 5000 ÷ 274 ≈ 18,2 ta."}}, {"id": "lab:concept/independent-events", "type": "Concept", "label": {"ko": "독립 사건의 곱셈 법칙", "en": "multiplication rule for independent events", "uz": "Mustaqil hodisalarni ko‘paytirish qoidasi"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math"], "match": [], "definition": {"ko": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "uz": "Bir-biriga ta’sir qilmaydigan ikki hodisaning birga yuz berish ehtimoli — ikki ehtimolning ko‘paytmasi."}}, {"id": "lab:concept/redundancy", "type": "Concept", "label": {"ko": "이중화", "en": "redundancy", "uz": "Ikkilantirish"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data"], "match": [], "definition": {"ko": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "uz": "Bir xizmatni ikki yoki undan ortiq joyda ishlatib, biri to‘xtasa ham davom etadigan loyihalash."}}, {"id": "lab:concept/margin-of-error", "type": "Concept", "label": {"ko": "오차범위", "en": "margin of error", "uz": "Xato chegarasi"}, "page": "startup2017__02_service_record__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "uz": "1,96 × √(p(1−p)/n). Tanlama 4 baravar bo‘lsa, yarmiga tushadi."}}, {"id": "lab:concept/sampling-bias", "type": "Concept", "label": {"ko": "표본 편향", "en": "sampling bias", "uz": "Tanlama tarafkashligi"}, "page": "startup2017__02_service_record__index", "anchor": "#ai-check", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "uz": "Tanlama butunni ifodalamasligi natijasida paydo bo‘ladigan og‘ish. Yarmarka tashrifchilari so‘rovi kabi."}}, {"id": "lab:concept/unit-economics", "type": "Concept", "label": {"ko": "단위 경제성", "en": "unit economics", "uz": "Birlik iqtisodiyoti"}, "page": "startup2017__02_service_record__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "uz": "Bir mijoz (tashrifchi) keltiradigan pul bilan biznes modelini baholash usuli."}}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "uz": "Tavsifiy statistika"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/probability", "type": "Topic", "label": {"ko": "확률", "en": "Probability", "uz": "Ehtimollik"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/availability", "type": "Topic", "label": {"ko": "가용성", "en": "Availability", "uz": "Mavjudlik"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/confidence-interval", "type": "Topic", "label": {"ko": "신뢰구간", "en": "Confidence intervals", "uz": "Ishonch oralig‘i"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/survey-design", "type": "Topic", "label": {"ko": "표본 설계", "en": "Survey design", "uz": "Tanlama loyihasi"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/business-model", "type": "Topic", "label": {"ko": "사업 모델", "en": "Business models", "uz": "Biznes model"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/mean-throughput", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/independent-events", "p": "lab:broader", "o": "lab:topic/probability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/redundancy", "p": "lab:broader", "o": "lab:topic/availability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/margin-of-error", "p": "lab:broader", "o": "lab:topic/confidence-interval", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/sampling-bias", "p": "lab:broader", "o": "lab:topic/survey-design", "anchor": "#ai-check", "confidence": "medium"}, {"s": "lab:concept/unit-economics", "p": "lab:broader", "o": "lab:topic/business-model", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/02", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/mean-throughput"}, {"@id": "lab:concept/independent-events"}, {"@id": "lab:concept/redundancy"}, {"@id": "lab:concept/margin-of-error"}, {"@id": "lab:concept/sampling-bias"}, {"@id": "lab:concept/unit-economics"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/mean-throughput", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "하루 평균 생산량", "@language": "ko"}, {"@value": "daily throughput", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/independent-events", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "독립 사건의 곱셈 법칙", "@language": "ko"}, {"@value": "multiplication rule for independent events", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/probability"}]}, {"@id": "lab:concept/redundancy", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "이중화", "@language": "ko"}, {"@value": "redundancy", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/availability"}]}, {"@id": "lab:concept/margin-of-error", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "오차범위", "@language": "ko"}, {"@value": "margin of error", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/confidence-interval"}]}, {"@id": "lab:concept/sampling-bias", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 편향", "@language": "ko"}, {"@value": "sampling bias", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#ai-check", "skos:definition": [{"@value": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/survey-design"}]}, {"@id": "lab:concept/unit-economics", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "단위 경제성", "@language": "ko"}, {"@value": "unit economics", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/business-model"}]}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/probability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "확률", "@language": "ko"}, {"@value": "Probability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/availability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "가용성", "@language": "ko"}, {"@value": "Availability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/confidence-interval", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "신뢰구간", "@language": "ko"}, {"@value": "Confidence intervals", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/survey-design", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 설계", "@language": "ko"}, {"@value": "Survey design", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/business-model", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "사업 모델", "@language": "ko"}, {"@value": "Business models", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Ko‘p ishlab chiqish, ishga tushirish va chet elga sotish — 9 oy: Money-Robo biznes yozuvi · 2017 Startup Leading University | AHNBOAT laboratoriyasi", "number": "02", "series": "startup2017 — 2017-yilgi Startap oliy maktablari, ikki qism", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean-throughput", "lab:concept/independent-events", "lab:concept/redundancy", "lab:concept/margin-of-error", "lab:concept/sampling-bias", "lab:concept/unit-economics"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Ko‘p ishlab chiqish, ishga tushirish va chet elga sotish — 9 oy: Money-Robo biznes yozuvi · 2017 Startup Leading University | AHNBOAT laboratoriyasi. startup2017 — 2017 yil Startup Leading University ikki qismi, v1.0.", "title_ko": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Muallif · Ahn Sangsun (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · M-Robo kompaniyasi rahbari</p>
+  <p class="privacy">Asl biznes hujjatlaridagi aloqa ma’lumotlari, ish manzili, a’zolarning ismi va tug‘ilgan sanasi, xarajat va grant summalari, savdo va investitsiya summalari, xodimlar soni, intellektual mulk ariza raqamlari, mijoz va hamkor nomlari bu sahifaga kiritilmagan. Hisoblagich summalari va qanoatlanish foizlari o‘quv maqsadidagi namunaviy qiymatlar.</p>
+  <p class="small"><a href="../">startup2017 mundarijasi</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">GitHub omborxonasi</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="record.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

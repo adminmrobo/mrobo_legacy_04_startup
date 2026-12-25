@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用投资原则筛选，机器人来撰稿——Money-Robo 投资助手 · 2017 创业先导大学 | AHNBOAT 实验室</title>
+<meta name="description" content="介绍 (株)M-Robo 在 2017 年创业先导大学培育项目（创业项目商业化）中开发的个人投资者投资助手 Money-Robo，并在浏览器中重新实现了投资原则筛选 → 事件发现 → 优选 → 中英韩稿件撰写的实际运行流程。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用投资原则筛选，机器人来撰稿——Money-Robo 投资助手">
+<meta property="og:description" content="2017 创业先导大学 · 创业项目商业化。用三个条件筛选公司，从公告中发现事件并撰写成稿件，亲自运行整个过程。">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.ez{display:inline-block;margin-top:6px;font-size:14px;color:#7a3fd6}
+.art{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff;margin:10px 0}
+.art h4{margin:0 0 6px;font-size:17px}
+.mail{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.mail .mh{background:var(--panel2);padding:8px 14px;font-size:13.5px;color:var(--muted)}
+.mail .mb{padding:4px 14px 12px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+table.t td.y{color:var(--good);font-weight:700}table.t td.n{color:var(--bad);font-weight:700}
+table.t tr.pass td:first-child{box-shadow:inset 4px 0 0 var(--good)}
+.tw{overflow:auto}
+.seg{display:inline-flex;border:1px solid #b9c1cc;border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;background:#fff;color:var(--ink);font-weight:600;padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=range]{width:220px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["로봇저널리즘","투자 원칙","이벤트 추출","자동 기사 작성","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="用投资原则筛选，机器人来撰稿——Money-Robo 投资助手 · 2017 创业先导大学 | AHNBOAT 实验室">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — 2017 年创业先导大学两篇">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 01</b>
+<nav aria-label="页面内导航"><a href="#three">三行摘要</a><a href="#project">项目概要</a><a href="#try">服务体验</a><a href="#s1">1 原则</a><a href="#s2">2 事件</a><a href="#s3">3 优选</a><a href="#s4">4 稿件</a><a href="#duel">对决</a><a href="#kg">索引</a><a href="../">目录</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="公告资料堆旁，绿色、蓝色、金色三层筛网中只有通过的公司落到下方，研究室成员聚集在稿件卡片和邮件界面前的封面插图"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo 遗产 04 · 2017 创业先导大学培育项目</span>
+  <h1>用投资原则筛选，机器人来撰稿——Money-Robo 投资助手</h1>
+  <p class="sub">为个人投资者打造的投资助手。只使用可靠的公告资料，查看 2,000 多只全部股票，并以机器人新闻学简单快速地告知结果。</p>
+  <div class="say" data-who="doc" data-face="doc_front">2017 年，在创业第二年，我们把这项服务作为商业化课题提交。目标只有一个：帮助个人投资者少失败。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">下面的体验界面是真正运行的。输入虚构公司的公告，就能立即看到从原则检查到中英韩稿件的全部结果。</div>
+  <div class="say" data-who="fly" data-face="fly_point">机器人写的投资稿件……一个数字错了不就直接亏钱了吗？</div>
+  <div class="say" data-who="robo" data-face="robo_coin">2,000 只股票一天之内人工是看不完的。快的一方才能赚钱。</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">致初次到访的你——用三行看懂本页</h2>
+    <ol>
+      <li><span class="tag">做什么：</span>用企业公告中的数字筛出好公司，发现醒目的变化（事件），写成稿件并通过邮件发送。</li>
+      <li><span class="tag">为何重要：</span>个人投资者知识、时间、资金都不足，简单的信息不可信，可信的信息又很难懂。</li>
+      <li><span class="tag">在工作中：</span>记者获得稿件初稿，投资者每天早上收到量身定制的报告。</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">不需要懂代码或公式。只要按按钮、读读结果，就能一直跟到最后。</p>
+    <details class="abbr"><summary>本页英文缩写说明</summary>
+      <p>DART — 金融监督院电子公示系统 · KIND — 韩国交易所企业公示频道 · API — 程序之间交换数据的接口（Application Programming Interface） · %p — 百分点，百分比之间的差值</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>项目概要 — 获得了什么支持，做到了哪一步</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>政府支持项目</h3>
+      <p><b>2017 年创业先导大学培育项目 · 创业项目商业化</b><br><span class="muted">申请领域：技术领域（专业技术人才）</span></p>
+      <p><b>课题</b> 基于机器人新闻学、面向个人投资者的策展服务 <b>Money-Robo</b></p>
+      <p><b>项目期间</b> 2017 年 7 月 ~ 2018 年 3 月</p>
+      <p><b>达到阶段</b> 原型（服务）开发完成 → Alpha 测试 → 准备正式服务上架</p>
+    </div>
+    <div class="box">
+      <h3>当时做出的东西</h3>
+      <ol>
+        <li>检索引擎——收集公告 → 提取事件 → 筛选。事件分为126类</li>
+        <li>报道 — 设定稿件视角（时点） → 撰写稿件 → 发送邮件。完成营业业绩、持股率稿件，并支持英文和中文稿件</li>
+        <li>投资原则搜索 — 寻找同时满足成长性、盈利性、流动性的公司（聊天机器人演示）</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">本页是对该服务的<b>介绍</b>。下面的体验界面是在浏览器中重新实现的<b>当时的处理顺序</b>（原则筛选 → 事件发现 → 优选 → 稿件撰写）。公司名称和数字均为教学用的虚构资料。</div>
+  <div class="say" data-who="doc" data-face="doc_board">此项目与同年的 BigKinds 项目（教机器人记者）相辅相成。在那里学习了“如何写稿”，在这里则把“向谁写什么”做成了服务。</div>
+</section>
+
+<section id="cast">
+  <h2>登场人物</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="博士" width="96" height="96"><figcaption>博士 · 讲解与判定</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="助手 Haru" width="96" height="96"><figcaption>助手 Haru · 实验与数字发布</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="果蝇研究员" width="96" height="96"><figcaption>果蝇研究员 · 质疑的一方</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="算盘宝" width="96" height="96"><figcaption>算盘宝 · 确信的一方</figcaption></figure>
+    <figure><img data-sprite="sia_smile" data-size="192" alt="实习生 Sia" width="96" height="96"><figcaption>实习生西娅 · 整理</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>为什么需要这项服务</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_investor.webp" width="1200" height="800" loading="lazy" alt="深夜，在报纸和公告资料堆前抱着头的上班族投资者，助手 Haru 递给他一页纸报告的场景" onerror="this.parentNode.hidden=true"></figure>
+  <div class="grid3">
+    <div class="box soft"><h3>① 知识不足</h3><p>如果没有读懂财务报表的基本知识，即使看了公告，也很难判断哪些是好消息。</p></div>
+    <div class="box soft"><h3>② 时间不足</h3><p>上班族投资者没有时间收集和分析信息。股票超过 2,000 只。</p></div>
+    <div class="box soft"><h3>③ 资金不足</h3><p>可靠的付费信息和专业服务订阅费很贵，对小额投资者是负担。</p></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>荐股服务</h3><p>容易理解，但<b>无法相信</b>。</p></div>
+    <div class="box"><h3>专业书籍、公告原文</h3><p>可靠，但<b>又难又耗时。</b>中小型股的信息往往只存在于公告中。</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">因此目标是“用简单的话、快速地提供可靠的资料”。这一困境在 <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/01_dilemma/">BigKinds 第 01 篇</a>中用数字做了更详细的讨论。</div>
+</section>
+
+<section id="map">
+  <h2>总体图景 — 一条公告如何变成邮箱里的稿件</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>公告资料</b>销售额·利润·现金流·持股</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 原则筛选</b>是否满足三个条件</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 事件发现</b>扭亏为盈·大幅增长等变化</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 优选</b>给要先写什么打分</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 稿件撰写</b>按读者用中·英·韩撰写</div>
+  </div>
+  <p class="small muted">当时的设计：探索（引擎）部分负责“数据收集 → 事件提取 → 事件优选”，报道部分负责“稿件撰写视角（时点）设定 → 稿件撰写”。第 1 步原则筛选是通过聊天机器人寻找优质企业的功能。</p>
+</section>
+
+<section id="try">
+  <h2>服务体验 — 虚构公司 12 家的年度公告 <span class="stamp real">实际运行</span></h2>
+  <div class="panel">
+    <p class="small">公司名称和数字均为教学用的虚构资料（单位：亿韩元）。下面第 1–4 步的实验面板共用这一份资料一起运作。</p>
+    <div class="tw"><table class="t" id="mr-data"></table></div>
+  </div>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>第 1 步 · 用三个条件筛选好公司 <span class="tagline">方法：投资原则检查</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">情况一。朋友说：“某公司销售额大增！”并推荐它。只看销售额就可以买吗？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情况</b>销售额增长了，却亏损；账面上有利润，但现金没有流入。</p>
+      <p><b>前一方法的局限</b>只看一个数字（销售额）的荐股简单，但很容易掉进陷阱。</p>
+      <p><b>解决办法</b>必须<b>同时</b>满足三个条件才能通过。① 成长性：销售额增长了吗 ② 盈利性：主业是否赚到了利润（营业利润） ③ 流动性：实际现金（经营活动现金流）是否流入。</p>
+      <p class="muted">简单说，就像选店铺时，要看客人是否增加、是否有盈余、金库里是否真有钱。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">一听到“销售增长率”就脑子一片空白。怎么算？</div>
+      <p><b>用学校数学来看</b>这是比与百分比单元。</p>
+      <div class="formula">增长率(%) = (今年 − 去年) ÷ 去年 × 100</div>
+      <table><tr><th>片段</th><th>读法</th><th>含义</th></tr>
+        <tr><td>今年 − 去年</td><td>增加的量</td><td>多卖了多少</td></tr>
+        <tr><td>÷ 去年</td><td>除以去年</td><td>相当于去年的几倍</td></tr>
+        <tr><td>× 100</td><td>乘以一百</td><td>换算成百分数</td></tr></table>
+      <p><b>用数字试算一下</b> 嘉朗材料销售额：去年 410 亿 → 今年 560 亿</p>
+      <p>(560 − 410) ÷ 410 × 100 = 150 ÷ 410 × 100 ≈ <b>36.6%</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">增加了 150 亿，约为去年的三分之一，所以是 36.6%。看看表格里是否得到同样的值。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>买二手车时，要同时确认外观（销售额）、油耗（利润）和实际行驶记录（现金）。</div><div><b>在投资报告中</b>只把通过三个条件的公司标为“优质候选”，并同时告知没通过的条件。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">晨春化妆品销售额增长 57%，营业利润也是盈利的，为什么会被淘汰呢？</div>
+    <div class="say" data-who="robo" data-face="robo_chart">销售增长 57% 还看什么，别管其他条件了。</div>
+    <div class="say" data-who="fly" data-face="fly_point">看现金那一项。利润说是有了，钱却没进来。打开或关闭下面的条件框试试。</div>
+    <div class="say" data-who="asst" data-face="asst_report">这是三个条件全部打开的结果。增长基准线也可以移动。</div>
+  </div>
+  <div class="panel"><h3>实验面板 ① 投资原则检查</h3>
+    <div class="row"><label><input type="checkbox" id="c1" checked> ① 成长性</label><label><input type="checkbox" id="c2" checked> ② 盈利性</label><label><input type="checkbox" id="c3" checked> ③ 流动性</label></div>
+    <div class="row"><label for="gth" class="small">销售增长率基准线</label><input type="range" id="gth" min="0" max="30" step="5" value="0"><b id="gth-v">0%</b> 以上</div>
+    <div id="mr-filter" aria-live="polite"></div>
+  </div>
+  <p><b>解读</b>三个条件全部打开时，12 家中剩下 <b id="pass-n">–</b> 家。每关闭一个条件，通过的公司就会增加。增加的那些公司正是该条件所过滤掉的陷阱。</p>
+  <div class="say" data-who="doc" data-face="doc_judge">这个数字在工作中的意思是：“通过”不代表“可以买”，而是“值得深入查看”。此检查不判断股价是否已经昂贵。</div>
+  <div class="limit"><b>本步骤的局限</b>只看一年的数字，一年的偶然好业绩也会通过。当时的服务也改为同时显示多年趋势。这里为简单起见只看了一年。</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 이익은 났지만 영업활동 현금흐름이 마이너스라 ③ 유동성에서 떨어져요." data-no="표의 마지막 숫자, 현금흐름을 다시 보세요.">
+    <p class="q">小测验 — 晨春化妆品被淘汰的条件是？</p>
+    <div class="opts"><button data-k="a">① 成长性</button><button data-k="b">② 盈利性</button><button data-k="c">③ 流动性</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">与下一步的衔接 — 选出了好公司之后，接下来要找出“今天值得告知的事件”。</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>第 2 步 · 从公告中发现“事件” <span class="tagline">方法：事件提取规则</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">情况一。每天有数百条公告发布。记者会把其中哪些称为“新闻”？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情况</b>数字只有轻微变化的公告不是新闻。读者需要知道的是“重大变化”。</p>
+      <p><b>前一方法的局限</b>第 1 步只选出好公司，并没有告诉你今天发生了什么。</p>
+      <p><b>解决办法</b>为每类变化制定规则，并命名为“事件（Event）”。当时制定了 126 个分类，这里只用其中 6 个代表性分类。</p>
+      <p class="muted">简单说，就像体温计超过 37.5 度才记为“发烧”。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">持股从 25% 变成 27.6%，是增加了百分之几？2.6% 吗？</div>
+      <p><b>用学校数学来看</b>这是区分百分比的差值和比例差异的问题。</p>
+      <div class="formula">百分点(%p) = 今年 % − 去年 %</div>
+      <table><tr><th>规则</th><th>事件名称</th></tr>
+        <tr><td>营业利润 0 以下 → 0 以上</td><td>扭亏为盈</td></tr>
+        <tr><td>营业利润 0 以上 → 0 以下</td><td>转为亏损</td></tr>
+        <tr><td>销售增长率 30% 以上 / −30% 以下</td><td>销售大增 / 大减</td></tr>
+        <tr><td>营业利润增长率 50% 以上（两期均为盈利）</td><td>营业利润大增</td></tr>
+        <tr><td>最大股东持股变动 1%p 以上</td><td>持股变动</td></tr></table>
+      <p><b>用数字试算一下</b> 自然能源最大股东持股：25.0% → 27.6%</p>
+      <p>差值：27.6 − 25.0 = <b>2.6%p</b><br>按比例：2.6 ÷ 25.0 × 100 = <b>增加 10.4%</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">两个数字都对，但含义不同。在稿件中写 2.6%p 才不会混淆。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>考试成绩从 60 分变成 66 分，说“涨了 6 分”和“涨了 10%”都对，但听的人感受不同。</div><div><b>在证券报道中</b>持股、利率、市占率等本身就是 % 的值用 %p，销售额、利润等金额值用 %。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">如果把大增标准从 30% 降到 10%，会怎样？</div>
+    <div class="say" data-who="robo" data-face="robo_coin">事件多，稿件就多。标准越低越好。</div>
+    <div class="say" data-who="fly" data-face="fly_point">如果把所有小变化都叫做“大增”，读者会相信吗？移动基准线看看事件数量。</div>
+  </div>
+  <div class="panel"><h3>实验面板 ② 事件列表</h3>
+    <div class="row"><label for="evth" class="small">销售大增·大减标准</label><input type="range" id="evth" min="10" max="50" step="5" value="30"><b id="evth-v">30%</b></div>
+    <div id="mr-events" aria-live="polite"></div>
+  </div>
+  <p><b>解读</b>降低标准事件数会增加，但新增的大多是小变化。事件太多时，第 3 步的优选就更重要了。</p>
+  <div class="limit"><b>本步骤的局限</b>规则之外的变化会被遗漏。诉讼、供应合同等非数字公告需要另制定规则。这就是需要 126 个分类的原因。</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 금리·지분처럼 원래 %인 값의 차이는 %p로 써요." data-no="'퍼센트끼리의 차이'는 무엇이라고 불렀죠?">
+    <p class="q">小测验 — 基准利率从 3% 变为 3.5%，稿件应该怎么写？</p>
+    <div class="opts"><button data-k="a">涨了 0.5%</button><button data-k="b">涨了 0.5%p</button><button data-k="c">涨了 50%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">与下一步的衔接 — 找到事件之后，决定邮件里先放什么。</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>第 3 步 · 给要先报道的事件打分 <span class="tagline">方法：优选评分（Scoring）</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">情况一。一封邮件只能放四篇稿件。有十二个事件时，该去掉哪些？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情况</b>每个事件的权重不同。扭亏为盈与微小的持股变动不能排在同一行。</p>
+      <p><b>前一方法的局限</b>第 2 步只是给事件命名，并没有排序。</p>
+      <p><b>解决办法</b>按事件类别赋予权重，再乘以变化幅度得出分数。当时通过用户访谈和市场测试来修正权重和优先级。</p>
+      <p class="muted">简单说，就像急诊室按“紧急程度 × 严重程度”给病人排队。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">权重乘以幅度……只是一个乘法，为什么这么紧张？</div>
+      <p><b>用学校数学来看</b>这是一次函数 y = a·x 的形式。a 是权重，x 是变化幅度。</p>
+      <div class="formula">优选分数 = 权重 × 变化幅度(%) ÷ 10</div>
+      <table><tr><th>事件</th><th>权重</th></tr>
+        <tr><td>扭亏为盈·转为亏损</td><td>3 （变化幅度按 100 计）</td></tr>
+        <tr><td>销售大增·大减、营业利润大增</td><td>2</td></tr>
+        <tr><td>持股变动</td><td>1.5 （1%p 按 20 换算）</td></tr></table>
+      <p><b>用数字试算一下</b></p>
+      <p>嘉朗材料扭亏为盈：3 × 100 ÷ 10 = <b>30</b><br>晨春化妆品销售大增（57.1%）：2 × 57.1 ÷ 10 ≈ <b>11.4</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">扭亏为盈的分数几乎是三倍。变化幅度封顶在 100，所以一个事件不会独占太多。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像按“重要性 × 紧急程度”给待办事项排序。</div><div><b>在编辑部中</b>就是把编辑决定今天版面稿件顺序的工作换算成数字。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">如果把扭亏为盈的权重从 3 降到 1，排序会怎样变化？</div>
+    <div class="say" data-who="robo" data-face="robo_calc">权重是我定的，排序马上可以重新算。</div>
+    <div class="say" data-who="fly" data-face="fly_point">改变权重，邮件里出现的公司会整体变化。移动滑块，看看上面四行。</div>
+  </div>
+  <div class="panel"><h3>实验面板 ③ 优选排序（以下四条在今天的邮件中发布）</h3>
+    <div class="row"><label for="w-turn" class="small">扭亏·转亏权重</label><input type="range" id="w-turn" min="1" max="4" step="0.5" value="3"><b id="w-turn-v">3</b></div>
+    <div id="mr-rank" aria-live="polite"></div>
+  </div>
+  <p><b>解读</b>权重是对“我们的读者更看重什么”的假设。看似数字，其实包含了人的判断。</p>
+  <div class="say" data-who="doc" data-face="doc_judge">这个数字在工作中的意思是：30 分不是“30% 的概率”，而只是“今天邮件中的排名位置”这一顺序信息。</div>
+  <div class="limit"><b>本步骤的局限</b>读者不知道权重是谁、如何定的。所以当时也通过问卷和市场测试重新调整了权重（见第 02 篇）。</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 2 × 40 ÷ 10 = 8이에요." data-no="무게 2 × 변화 크기 40 ÷ 10을 계산해 보세요.">
+    <p class="q">小测验 — 销售额增长 40% 的事件，优选分数是多少？</p>
+    <div class="opts"><button data-k="a">8</button><button data-k="b">80</button><button data-k="c">40</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">与下一步的衔接 — 决定要发布的事件后，接下来决定写给谁、用什么话来写。</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>第 4 步 · 按读者撰写稿件 <span class="tagline">方法：视角设定 + 模板填空</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">情况一。同样的扭亏为盈消息，能同时发给证券记者和投资新手吗？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情况</b>记者只想要快速的数字，投资新手则想知道这个数字是什么意思。</p>
+      <p><b>前一方法的局限</b>如果由人按读者分别撰写，无法跟上 2,000 只股票。</p>
+      <p><b>解决办法</b>为每类事件准备句子模板，再填入数字。先设定视角（写给谁、与什么期间比较），若是新手视角则补充解释句。同样的模板也制作了英文和中文版本。</p>
+      <p class="muted">简单说，就像同一份天气预报，儿童节目与新闻节目用不同的话来传达。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">只是把数字填进模板，那没什么好算的吧？</div>
+      <p><b>用学校数学来看</b>这是函数的代入。把值代入模板 f(公司, 事件) 就得到句子。</p>
+      <div class="formula">稿件 = 模板(事件类别, 视角, 语言) ← 代入公司数字</div>
+      <p><b>用数字试算一下</b>将嘉朗材料（−12 亿、8 亿）代入模板「{公司}的营业利润从去年 {去年} 韩元变为今年 {今年} 韩元，转为盈利。」</p>
+      <p>「嘉朗材料的营业利润从去年 <b>-12 亿</b> 韩元变为今年 <b>8 亿</b> 韩元，转为盈利。」</p>
+      <div class="say" data-who="asst" data-face="asst_spark">没有计算，但关键在于选择哪个模板。选错模板会写出奇怪的句子。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像短信提醒“OO 先生，包裹已于 OO 市送达”，只需把姓名和时间替换进空白处。</div><div><b>在投资报告中</b>每天早上只把“我关注的股票”的稿件发到订阅者的邮箱。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">把韩语模板翻译成英文时，最需要小心的是什么？</div>
+    <div class="say" data-who="robo" data-face="robo_happy">用翻译器一跑就完了，只换单词就行。</div>
+    <div class="say" data-who="fly" data-face="fly_point">“亿”在英文里没有对应单位。请确认英文版金额是如何变化的。</div>
+    <div class="say" data-who="asst" data-face="asst_report">英文版改为以十亿韩元（billion）为单位书写，8 亿写作 0.8 billion。</div>
+  </div>
+  <div class="panel"><h3>实验面板 ④ 今早的邮件</h3>
+    <div class="row"><span class="small"><b>视角</b></span><div class="seg" id="v-seg"><button aria-pressed="true" data-v="easy">投资新手</button><button aria-pressed="false" data-v="pro">证券记者</button></div>
+      <span class="small"><b>语言</b></span><div class="seg" id="l-seg"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="zh">中文</button></div></div>
+    <div id="mr-mail" aria-live="polite"></div>
+  </div>
+  <p><b>解读</b>第 3 步选出的四条直接成为稿件。切换视角时，解释句会增减；切换语言时，单位写法也会改变。</p>
+
+  <div class="aicheck" id="ai-check">
+    <b>AI 判断角落 — 检查机器记者第一版的句子</b>
+    <figure class="scene"><img src="../assets/img/scene_01_wrongword.webp" width="1200" height="800" loading="lazy" alt="果蝇研究员拿着放大镜看打印出来的稿件上的红线，算盘宝头顶冒出负号并满头大汗的场景" onerror="this.parentNode.hidden=true"></figure>
+    <p>早期版本对所有利润变化都使用同一种增长率模板。下面是该模板对嘉朗材料写出的句子。</p>
+    <div class="art" id="bug-art"></div>
+    <div class="say" data-who="robo" data-face="robo_coin">计算是按公式做的，没有错吧？</div>
+    <p class="q"><b>提问</b>这个句子哪里奇怪？</p>
+    <div class="quiz" data-answer="b" data-ok="맞아요. 작년 값이 음수(손실)이면 증가율 공식이 뜻을 잃어요. −166.7%가 '증가'라니, 숫자도 말도 틀렸죠. 그래서 흑자전환이라는 별도 사건과 틀을 만든 거예요." data-no="작년 영업이익의 부호(+, −)를 보세요. 음수로 나누면 어떻게 될까요?">
+      <div class="opts"><button data-k="a">公司名字写错了</button><button data-k="b">把从亏损变为盈利的情况按增长率计算了</button><button data-k="c">缺了金额单位</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">按公式算了不代表就对。基准值为负数时，百分比就没有意义。</div>
+    <div class="say" data-who="doc" data-face="doc_judge">无论是 AI 还是程序生成的句子，都必须追问“假设是否成立、数字是否看起来合理”。这一陷阱在 <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/03_newsbot/">BigKinds 第 03 篇</a>的第 1、2、3 代机器人对比中也出现过。</div>
+  </div>
+
+  <div class="limit"><b>本步骤的局限</b>模板中没有的事件无法撰写，而且句子总是很相似。但优点是不会编造原始数字中没有的内容。</div>
+  <details class="code"><summary>从当时代码的角度看（不懂也没关系）</summary>
+    <pre>if prev_op &lt;= 0 &lt; cur_op: template = "扭亏为盈"</pre><p>意思是：若去年不高于 0 且今年大于 0，则不用增长率，而改用扭亏为盈的模板。</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 틀은 정해진 숫자만 채우니 없는 사실을 지어내지 않아요." data-no="틀 채우기는 문장 모양이 정해져 있어요. 그 덕분에 생기는 장점은?">
+    <p class="q">小测验 — 模板填空方式最大的优点是？</p>
+    <div class="opts"><button data-k="a">每次句子都是新的</button><button data-k="b">不会编造原始数字中没有的内容</button><button data-k="c">任何公告都能写</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>对决 — 今天邮件的四个位置，该放谁的？</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="果蝇研究员" width="120" height="120"><div><b>果蝇研究员</b><br><span class="small">先选知名大公司</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="算盘宝" width="120" height="120"><div><b>算盘宝</b><br><span class="small">优选分数从高到低</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">读者熟悉的公司消息更多。市值大的公司四家就很安全。</div>
+    <div class="say" data-who="robo" data-face="robo_coin">大公司今天没有什么大事。要押在变化大的地方，才能赚到钱。</div>
+    <p class="small muted">评分标准：在 12 家虚构公司中，有“大变化”（扭亏/转亏、销售 ±30% 以上、营业利润增长 50% 以上）的公司，放进四个位置的有几家？同时也计算放了几家中小型股。</p>
+    <button id="d-run">看结果</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>总结</h2>
+  <div class="box">
+    <ol>
+      <li>筛选同时满足成长性、盈利性、流动性三个条件的公司（第 1 步）。</li>
+      <li>从公告数字中用规则发现扭亏为盈、大幅增长等事件（第 2 步），并以权重 × 变化幅度决定顺序（第 3 步）。</li>
+      <li>按读者视角和语言设定，把数字填入模板撰写稿件，并通过邮件发送（第 4 步）。</li>
+    </ol>
+    <p><b>这些数字在工作中的意思</b>——这项服务提供的不是“要买的股票”，而是“值得查看的理由”。投资判断与责任在投资者本人。</p>
+  </div>
+  <div class="box soft">
+    <h3>项目之后 — 下一篇</h3>
+    <p>第 02 篇记录了这项服务在 9 个月中实际运行、自动生成约 5,000 篇稿件、交给记者测试，并尝试开拓海外市场的历程。</p>
+    <p><a class="btn" href="../02_service_record/">查看第 02 篇 · 做出、运行、卖出的 9 个月</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>结语</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">投资助手的核心不是“多”，而是“挑选”。用原则筛选，用事件挑选，按读者撰写。</div>
+  <div class="say" data-who="robo" data-face="robo_happy">按变化幅度从大到小下的注，这次赢了。但那句除以负数的话……连本钱都没找回来。</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">只看大公司会错过今天的新闻，这点我承认。不过数字检查还是由我来负责。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">下一篇我们将讲这项服务实际运行、测试、销售的故事。</div>
+  <div class="say" data-who="sia" data-face="sia_smile">整理一下就是四步：筛选、发现、挑选、撰写。辛苦了。</div>
+</section>
+
+<section id="kg-table">
+  <h2>本页的概念</h2>
+  <table class="t">
+    <tr><th>概念</th><th>本页内容</th><th>延伸概念</th></tr>
+    <tr><td>增长率·百分比</td><td>第 1 步 成长性</td><td>年均复合增长率</td></tr>
+    <tr><td>经营活动现金流</td><td>第 1 步 流动性</td><td>现金流量表、利润质量</td></tr>
+    <tr><td>百分点</td><td>第 2 步 持股变动</td><td>利率·市占率公告</td></tr>
+    <tr><td>基于规则的事件提取</td><td>第 2 步 事件列表</td><td>异常检测、事件研究</td></tr>
+    <tr><td>加权评分（Scoring）</td><td>第 3 步 优选排序</td><td>推荐系统、个性化</td></tr>
+    <tr><td>基于模板的自然语言生成</td><td>第 4 步 稿件撰写</td><td>生成式摘要、幻觉检查</td></tr>
+  </table>
+  <div class="hashtags"><span>#创业先导大学</span><span>#创业项目商业化</span><span>#MoneyRobo</span><span>#投资助手</span><span>#机器人新闻学</span><span>#扭亏为盈</span><span>#百分点</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念和方法汇总于一处。可搜索，点击条目查看相邻关系，并通过“前往说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多个页面（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__01_money_robo__index", "nodes": [{"id": "lab:concept/growth-rate", "type": "Concept", "label": {"ko": "증가율", "en": "growth rate", "zh": "增长率"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "definition": {"ko": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "zh": "(今年 − 去年) ÷ 去年 × 100。若去年值为负数则失去意义。"}}, {"id": "lab:concept/operating-cash-flow", "type": "Concept", "label": {"ko": "영업활동 현금흐름", "en": "operating cash flow", "zh": "经营活动现金流"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "zh": "以主业实际流入和流出的现金。可能与账面利润不同。"}}, {"id": "lab:concept/percentage-point", "type": "Concept", "label": {"ko": "퍼센트포인트", "en": "percentage point", "zh": "百分点"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "zh": "以百分数表示的两个值之差。25%→27.6% 为 2.6%p。"}}, {"id": "lab:concept/event-extraction", "type": "Concept", "label": {"ko": "규칙 기반 이벤트 추출", "en": "rule-based event extraction", "zh": "基于规则的事件提取"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "data"], "match": [], "definition": {"ko": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "zh": "用预先设定的规则（扭亏为盈、±30% 等）为数字变化赋予事件名称的做法。"}}, {"id": "lab:concept/weighted-scoring", "type": "Concept", "label": {"ko": "가중 점수", "en": "weighted scoring", "zh": "加权分数"}, "page": "startup2017__01_money_robo__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "biz"], "match": [], "definition": {"ko": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "zh": "以事件权重 × 变化幅度来确定优先级的方法。"}}, {"id": "lab:concept/template-nlg", "type": "Concept", "label": {"ko": "템플릿 기반 자연어 생성", "en": "template-based NLG", "zh": "基于模板的自然语言生成"}, "page": "startup2017__01_money_robo__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "genai"], "match": [], "definition": {"ko": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "zh": "为每类事件准备句子模板，填入数字生成稿件的方法。"}}, {"id": "lab:topic/financial-ratios", "type": "Topic", "label": {"ko": "재무비율 분석", "en": "Financial ratio analysis", "zh": "财务比率分析"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "zh": "描述统计"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/information-extraction", "type": "Topic", "label": {"ko": "정보 추출", "en": "Information extraction", "zh": "信息抽取"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/recommender-systems", "type": "Topic", "label": {"ko": "추천 시스템", "en": "Recommender systems", "zh": "推荐系统"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/robot-journalism", "type": "Topic", "label": {"ko": "로봇저널리즘", "en": "Robot journalism", "zh": "机器人新闻学"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/growth-rate", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/operating-cash-flow", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/percentage-point", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/event-extraction", "p": "lab:broader", "o": "lab:topic/information-extraction", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/weighted-scoring", "p": "lab:broader", "o": "lab:topic/recommender-systems", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/template-nlg", "p": "lab:broader", "o": "lab:topic/robot-journalism", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/01", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/growth-rate"}, {"@id": "lab:concept/operating-cash-flow"}, {"@id": "lab:concept/percentage-point"}, {"@id": "lab:concept/event-extraction"}, {"@id": "lab:concept/weighted-scoring"}, {"@id": "lab:concept/template-nlg"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/growth-rate", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "증가율", "@language": "ko"}, {"@value": "growth rate", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/operating-cash-flow", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "영업활동 현금흐름", "@language": "ko"}, {"@value": "operating cash flow", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/percentage-point", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "퍼센트포인트", "@language": "ko"}, {"@value": "percentage point", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/event-extraction", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "규칙 기반 이벤트 추출", "@language": "ko"}, {"@value": "rule-based event extraction", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/information-extraction"}]}, {"@id": "lab:concept/weighted-scoring", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "가중 점수", "@language": "ko"}, {"@value": "weighted scoring", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/recommender-systems"}]}, {"@id": "lab:concept/template-nlg", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "템플릿 기반 자연어 생성", "@language": "ko"}, {"@value": "template-based NLG", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/robot-journalism"}]}, {"@id": "lab:topic/financial-ratios", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "재무비율 분석", "@language": "ko"}, {"@value": "Financial ratio analysis", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/information-extraction", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "정보 추출", "@language": "ko"}, {"@value": "Information extraction", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/recommender-systems", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "추천 시스템", "@language": "ko"}, {"@value": "Recommender systems", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/robot-journalism", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "로봇저널리즘", "@language": "ko"}, {"@value": "Robot journalism", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "用投资原则筛选，机器人来撰稿——Money-Robo 投资助手 · 2017 创业先导大学 | AHNBOAT 实验室", "number": "01", "series": "startup2017 — 2017 年创业先导大学两篇", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/growth-rate", "lab:concept/operating-cash-flow", "lab:concept/percentage-point", "lab:concept/event-extraction", "lab:concept/weighted-scoring", "lab:concept/template-nlg"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安相善 (2026)。用投资原则筛选，机器人来撰稿——Money-Robo 投资助手 · 2017 创业先导大学 | AHNBOAT 实验室。startup2017 — 2017 年创业先导大学两篇，v1.0。", "title_ko": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>文：安相善 (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · (株)M-Robo 代表</p>
+  <p class="privacy">原始项目文件中的联系方式、营业地址、成员姓名及出生日期、项目费用与补助金、销售额·投资·财务、雇员人数、知识产权申请号、交易对象名称等信息未收录于本页。公司名称和数字为教学用虚构资料，与实际企业无关，不构成投资建议。</p>
+  <p class="small"><a href="../">startup2017 目录</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">GitHub 仓库</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="moneyrobo.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

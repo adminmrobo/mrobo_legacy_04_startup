@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>做了、运行、跨海卖过的9个月——Money-Robo 业务记录 · 2017 创业先导大学 | AHNBOAT 实验室</title>
+<meta name="description" content="2017 年创业先导大学培育项目中，Money-Robo 实际运营 9 个月的记录。约 5,000 篇自动稿件、本地与云端两处运行、面向记者的 Alpha 测试与问卷、东南亚市场开拓以及 B2B 转型，均以实验形式重新呈现。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="做了、运行、跨海卖过的9个月——Money-Robo 业务记录">
+<meta property="og:description" content="直接计算三个目标及其达成度、两处服务器的概率、问卷的误差范围，以及广告型与 B2B 商业模式。">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+.tw{overflow:auto}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) 220px 56px;gap:12px;align-items:center;border-bottom:1px dashed var(--rule);padding:10px 0}
+.goal .bar{height:14px}.goal .bar>i{background:var(--good)}.goal .bar.part>i{background:var(--warn)}
+@media (max-width:640px){.goal{grid-template-columns:1fr 70px}.goal .bar{grid-column:1/-1}}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:2px;margin:10px 0}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:#cfe8d5}
+.cal i.local{background:#ffd98a}.cal i.cloud{background:#bcd7ff}.cal i.both,.cal i.miss{background:#e57373}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+input[type=range]{width:200px}
+input[type=number]{font:inherit;font-size:15px;border:1px solid #b9c1cc;border-radius:10px;padding:6px 10px;width:130px}
+.big{font-size:26px;font-weight:900}
+.tl{border-left:3px solid var(--ink);margin:14px 0 0 8px;padding-left:18px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div::before{content:"";position:absolute;left:-26px;top:7px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.tl b{display:block}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["서비스 운영","이중화","표본 오차","사업 모델","피봇팅","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="做了、运行、跨海卖过的9个月——Money-Robo 业务记录 · 2017 创业先导大学 | AHNBOAT 实验室">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — 2017 年创业先导大学两篇">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 02</b>
+<nav aria-label="页面内导航"><a href="#three">三行摘要</a><a href="#goals">目标与实绩</a><a href="#s1">1 生产</a><a href="#s2">2 双地运营</a><a href="#s3">3 测试</a><a href="#s4">4 销路</a><a href="#duel">对决</a><a href="#after">之后</a><a href="../">目录</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="云端服务器向办公室服务器递出邮件信封，唯一的红色日子在绿色日历上，从韩国到东南亚的地图前，博士与小哈鲁在展会摊位挥手的封面插画"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">M-Robo 遗产 04 · 2017 创业先导大学培育项目</span>
+  <h1>做了、运行、跨海卖过的9个月——Money-Robo 业务记录</h1>
+  <p class="sub">2017年7月至2018年3月。完成服务、实际运营、接受记者测试、叩开东南亚销路的记录。</p>
+  <div class="say" data-who="doc" data-face="doc_front">原型不是做完就结束。要确认它每天能否运转、使用者是否满意、是否有人愿意付费，这才是业务。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">本页用数字追踪这三件事。服务器、问卷、业务模型计算，都是真正在运行的。</div>
+  <div class="say" data-who="robo" data-face="robo_coin">说到底是营收。新闻5,000篇，不就已经是赚钱生意了吗？</div>
+  <div class="say" data-who="fly" data-face="fly_point">得分开看：这5,000篇有谁读了，有谁付了钱。</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">致初次到访的你——用三行看懂本页</h2>
+    <ol>
+      <li><span class="tag">做什么：</span>看三个业务目标（服务开发、运营与测试、拓展销路）是怎么达成的，又在哪里不足。</li>
+      <li><span class="tag">为什么重要：</span>小公司的第一个服务，胜负往往取决于“不停机”“让人相信”“找到付费的人”。</li>
+      <li><span class="tag">在工作中：</span>判断为什么要在两处放服务器，问卷要多少人才可信，广告型和企业销售型哪个更合适。</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">不需要懂代码或公式。只要拖动滑块、读懂结果，就能跟到最后。</p>
+    <details class="abbr"><summary>本页英文缩写说明</summary>
+      <p>B2B——面向企业销售的业务（Business to Business）· B2C——面向个人消费者销售的业务（Business to Consumer）· API——程序之间交换数据的接口 · MOU——业务合作意向书（谅解备忘录）· VC——风险投资，向创业公司投资的公司</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>登场人物</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="博士" width="96" height="96"><figcaption>博士 · 讲解与判定</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="助手 Haru" width="96" height="96"><figcaption>助手 Haru · 实验与数字发布</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="果蝇研究员" width="96" height="96"><figcaption>果蝇研究员 · 质疑的一方</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="算盘宝" width="96" height="96"><figcaption>算盘宝 · 确信的一方</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="实习生茉雅" width="96" height="96"><figcaption>实习生茉雅 · 加油</figcaption></figure>
+  </div>
+</section>
+
+<section id="goals">
+  <h2>目标与实绩——三个承诺，各自做到哪一步？</h2>
+  <p>业务目标是顺利完成开发（Developing）阶段，分为三项。最终报告中记载的达成度如下。</p>
+  <div class="box">
+    <div class="goal"><div><b>① 开发可实际运营的服务</b><span class="small muted">完成服务并运营，自动生成证券信息新闻与内容约5,000篇</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>② 服务运营与 alpha 测试</b><span class="small muted">本地与云端两处运营，向经济报纸记者自动发送约5,000篇，现场与线上问卷</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>③ 确保营收与拓展销路</b><span class="small muted">首笔营收与附加营收（概率分析算法），东南亚 demo day、买家洽谈、与当地 VC 签署 MOU</span></div><div class="bar part"><i style="width:70%"></i></div><b>70%</b></div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_board">三项中最后一项达成70%。做与跑都完成了，卖的部分延续到了下一年。本页也会看这30%为什么留下。</div>
+  <div class="calm">本页<b>介绍</b>业务记录。不收录销售额、投资金额、雇员人数、客户名称；计算器中的金额全部是教育用示例值。</div>
+</section>
+
+<section id="map">
+  <h2>全局图——9个月的流程</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>1 生产</b>每日新闻自动生成</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 双地运营</b>本地 + 云端</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 测试</b>发给记者，做问卷</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 销路</b>东南亚市场，转向 B2B</div>
+  </div>
+  <p class="small muted">第01篇讲“做了什么”，第02篇讲“做出来的东西在世界上如何存活”。每个阶段都是上一阶段的下一个担忧：做出来会不会停，不停了有没有用，有用了能不能赚钱。</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>第1阶段 · 5,000篇相当于每天多少篇？ <span class="tagline">设置：产量计算</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">情境：社长宣布“9个月写了5,000篇新闻”。这算多还是少？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么这样看</h3>
+      <p><b>问题情境</b> 累计数字很惊人，但没有告诉我们每天是否稳定。</p>
+      <p><b>前一方法的局限</b> 只看“5,000篇”，无法判断相当于几名人类记者的工作量，服务器到底干了多少。</p>
+      <p><b>解决方法</b> 按时间平分，求出日均，再与人类记者对比。</p>
+      <p class="muted">简单说，就像把“一年读了50本书”换算成“每周一本”来理解。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">9个月大约270天吧？准确说是多少天？</div>
+      <p><b>用学校数学来看</b> 就是除法和平均。</p>
+      <div class="formula">日均 = 总篇数 ÷ 天数</div>
+      <p><b>用数字算一遍</b> 2017年7月1日 ~ 2018年3月31日</p>
+      <p>31+31+30+31+30+31+31+28+31 = <b>274天</b><br>5,000 ÷ 274 ≈ <b>18.2篇</b> / 天</p>
+      <div class="say" data-who="asst" data-face="asst_spark">周末也不休息，每天18篇。如果人类记者每天写3~4篇业绩新闻，相当于五个人的工作量。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像把月薪换算成时薪，就能看出自己的时间值多少钱。</div><div><b>服务运营中</b>要有日均数字，才能确定服务器规模、发送量与测试人数。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">新闻数量翻倍，服务也会变好两倍吗？</div>
+    <div class="say" data-who="robo" data-face="robo_chart">当然越多越好。每天100篇就冲吧。</div>
+    <div class="say" data-who="fly" data-face="fly_point">第01篇说过吧，一封邮件只能放四篇。用下面的计算器看看“真正被读到”的有多少篇。</div>
+  </div>
+  <div class="panel"><h3>实验面板① 产量计算器</h3>
+    <div class="row"><label class="small">累计新闻 <input type="number" id="n-arts" value="5000" min="0" step="100"></label><label class="small">天数 <input type="number" id="n-days" value="274" min="1"></label><label class="small">每封邮件放的篇数 <input type="number" id="n-mail" value="4" min="1" max="20"></label></div>
+    <div id="prod-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>解析</b> 即使每天写18篇，每位订阅者收到的只是一封邮件、四篇。其余是别的订阅者关注的股票，或是记者的参考资料。比起产量，“写给谁、写什么”更重要。</p>
+  <div class="limit"><b>本阶段的局限</b> 平均抹平了每天的差异。业绩发布集中的月份一天可能有数百篇，平静的日子只有几篇。这里为了简单只看了平均。</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 1,800 ÷ 90 = 20건이에요." data-no="전체 건수를 일수로 나눠 보세요.">
+    <p class="q">随堂测验——90天写了1,800篇，日均是多少？</p>
+    <div class="opts"><button data-k="a">20篇</button><button data-k="b">18篇</button><button data-k="c">200篇</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">与下一阶段的衔接——要每天写18篇，服务器就不能停一天。所以放在了两个地方。</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>第2阶段 · 两台服务器放在两处，能多安全？ <span class="tagline">方法：双地运营（冗余）</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_servers.webp" width="1200" height="800" loading="lazy" alt="办公室服务器闪着雷电标志时，窗外云端服务器用绳子把邮件信封放下来，小哈鲁竖起大拇指，初蝇研究员在检查表上打勾的场景" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">情境：某个早晨办公室服务器因停电停了，订阅者没收到邮件。怎么防止？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b> 一台服务器会因停电、故障、更新而偶尔停止。停机那天的新闻不会再来。</p>
+      <p><b>前一方法的局限</b> 即使买了好服务器，停机概率也不会是零。</p>
+      <p><b>解决方法</b> 在办公室的本地服务器与云端服务器两处运行相同服务。只有两者<b>同时</b>停机时，新闻才会漏掉。</p>
+      <p class="muted">简单说，就像同时设定手机闹钟和台式闹钟。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">4%和2%，加起来是6%吗？还是减去得2%？</div>
+      <p><b>用学校数学来看</b> 是概率的乘法，也就是独立试验。</p>
+      <div class="formula">两者同时停机的概率 = p₁ × p₂</div>
+      <table><tr><th>符号</th><th>读法</th><th>含义</th></tr>
+        <tr><td>p₁</td><td>p₁</td><td>本地服务器一天内停机的概率</td></tr>
+        <tr><td>p₂</td><td>p₂</td><td>云端服务器一天内停机的概率</td></tr></table>
+      <p><b>用数字算一遍</b> p₁ = 0.04（4%），p₂ = 0.02（2%）</p>
+      <p>0.04 × 0.02 = <b>0.0008</b>（0.08%）<br>274天 × 0.04 ≈ <b>11天</b>（只用一处时会漏掉的天数）<br>274天 × 0.0008 ≈ <b>0.2天</b>（两处时）</p>
+      <div class="say" data-who="asst" data-face="asst_spark">原来不是相加而是相乘。11天变成0.2天！</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像多配一把钥匙交给家人，两把同时丢的可能几乎为零。</div><div><b>服务运营中</b>银行、门户网站把服务器分放在多个地区，一处停了由另一处接手。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">如果两台服务器放在同一栋楼、接同一个电源会怎样？</div>
+    <div class="say" data-who="robo" data-face="robo_calc">相乘就行。0.08%，结束。</div>
+    <div class="say" data-who="fly" data-face="fly_point">停电的话两个都关掉。那就不是“独立”了。所以才把一台放在云端。</div>
+    <div class="say" data-who="asst" data-face="asst_report">下面的日历模拟了274天。拖动滑块改变停机概率看看。</div>
+  </div>
+  <div class="panel"><h3>实验面板② 274天运营日历</h3>
+    <div class="row"><label for="p1" class="small">本地服务器停机概率</label><input type="range" id="p1" min="0" max="10" step="1" value="4"><b id="p1-v">4%</b></div>
+    <div class="row"><label for="p2" class="small">云端服务器停机概率</label><input type="range" id="p2" min="0" max="10" step="1" value="2"><b id="p2-v">2%</b><button class="ghost" id="reseed">换一年重新运行</button></div>
+    <div class="legend"><span style="--c:#cfe8d5">正常</span><span style="--c:#ffd98a">本地停机（云端接手）</span><span style="--c:#bcd7ff">云端停机（本地接手）</span><span style="--c:#e57373">两者都停机（新闻漏发）</span></div>
+    <div class="cal" id="cal" aria-label="274天运营日历"></div>
+    <div id="cal-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>解析</b> 黄色和蓝色的日子是一方停机、另一方接手、新闻照常发出的日子。只有红色的日子才是真正漏掉的。即使提高概率，红色的日子依然会少量残留。</p>
+  <div class="say" data-who="doc" data-face="doc_judge">这个数字在工作中的意思是：“两处运营”不是多花一倍的钱，而是几乎消除订阅者早晨收不到邮件的日子的保险。</div>
+  <div class="limit"><b>本阶段的局限</b> 实际上两台服务器并不完全独立。同一个程序的错误会同时让两处停机。另外云端按用量收费，测试期间我们在获得的积分额度内运营。</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 0.1 × 0.1 = 0.01, 곧 1%예요." data-no="독립이면 두 확률을 곱해요.">
+    <p class="q">随堂测验——两台各自以10%概率停机的服务器（彼此独立），同时停机的概率是？</p>
+    <div class="opts"><button data-k="a">20%</button><button data-k="b">10%</button><button data-k="c">1%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">与下一阶段的衔接——既然不停了，接下来就该问问人：它到底有没有用。</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>第3阶段 · 发给记者，问问大家 <span class="tagline">方法：alpha 测试与问卷</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">情境：收到63份问卷，“满意”占70%。这70%能相信吗？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b> 在做的人眼里，每篇新闻都不错。需要使用者的判断。</p>
+      <p><b>前一方法的局限</b> 几个人的意见很容易受偶然影响而摇摆。</p>
+      <p><b>解决方法</b> 分两路提问。① 把经济报纸记者设为测试员，实际发送约5,000篇自动新闻，打磨格式 ② 在理财博览会、青年活动现场做了63份问卷，线上问卷400人。据此确定了内容方案。</p>
+      <p class="muted">简单说，就像不是只尝一勺汤的咸淡，而是尝好几勺再判断。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">新闻里每天都听到“误差范围±几个百分点”，但我第一次算这个。</div>
+      <p><b>用学校数学来看</b> 是平方根与比例。样本越多，波动越小。</p>
+      <div class="formula">误差范围 ≈ 1.96 × √( p × (1 − p) ÷ n )</div>
+      <table><tr><th>符号</th><th>读法</th><th>含义</th></tr>
+        <tr><td>n</td><td>n</td><td>回答的人数</td></tr>
+        <tr><td>p</td><td>p</td><td>回答“是”的比例（不知道时取最宽的0.5）</td></tr>
+        <tr><td>1.96</td><td>Z</td><td>95%置信水平下使用的固定数字</td></tr></table>
+      <p><b>用数字算一遍</b> p = 0.5 时</p>
+      <p>n = 400: √(0.25 ÷ 400) = 0.025 → 1.96 × 0.025 ≈ <b>±4.9%p</b><br>n = 63: √(0.25 ÷ 63) ≈ 0.063 → 1.96 × 0.063 ≈ <b>±12.3%p</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">现场63份的70%，实际可能在58%到82%之间某处。所以又向400人线上提问了。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像餐厅3条评价的5.0星，不如300条评价的4.5星更可信。</div><div><b>产品测试中</b>现场获得深入的故事，线上获得大量数字，两者互补。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">回答者增加四倍，误差范围也会变成四分之一吗？</div>
+    <div class="say" data-who="robo" data-face="robo_coin">问了四倍，就该准确四倍。投入多少就得到多少。</div>
+    <div class="say" data-who="fly" data-face="fly_point">公式里有平方根。把n从100改成400自己看看。</div>
+  </div>
+  <div class="panel"><h3>实验面板③ 问卷误差范围</h3>
+    <div class="row"><label for="sn" class="small">回答者人数 n</label><input type="range" id="sn" min="20" max="1000" step="1" value="63"><b id="sn-v">63人</b></div>
+    <div class="row"><label for="sp" class="small">“满意”比例 p</label><input type="range" id="sp" min="5" max="95" step="5" value="70"><b id="sp-v">70%</b></div>
+    <div class="row"><button class="ghost" data-n="63">现场63份</button><button class="ghost" data-n="400">线上400人</button><button class="ghost" data-n="100">100人</button></div>
+    <div id="sv-out" aria-live="polite"></div>
+  </div>
+  <p><b>解析</b> 即使回答者增加四倍，误差范围也只减半。因为有平方根。所以小公司会混合使用“深度的少数”和“广泛的多数”。</p>
+  <div class="say" data-who="doc" data-face="doc_judge">在工作中，这个数字的意思是：±12个百分点的70%只能说“大体喜欢”，不能宣布“70%的人喜欢”。</div>
+
+  <div class="aicheck" id="ai-check">
+    <b>AI 判断角——这份报告语句能照单全收吗？</b>
+    <p>假设某个AI摘要工具把现场问卷结果整理成了这样。</p>
+    <div class="box soft"><p style="margin:0">「在63名回答者中有70%表示满意，据此可见在全部500万名个人投资者中，有350万人希望使用此服务。」</p></div>
+    <div class="say" data-who="robo" data-face="robo_happy">350万人？太好了！马上放进商业计划书！</div>
+    <div class="quiz" data-answer="c" data-ok="맞아요. 박람회에 온 사람은 이미 투자에 관심이 많은 사람이라 전체 투자자를 대표하지 않아요. 게다가 오차범위도 ±12%p 가까이 됩니다." data-no="설문을 받은 장소가 어디였는지 떠올려 보세요.">
+      <p class="q">最大的问题是？</p>
+      <div class="opts"><button data-k="a">计算错了（500万的70%不是350万）</button><button data-k="b">漏了单位</button><button data-k="c">把博览会的63名访客推广成了全体投资者</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">计算没错，但问题错了。先看向谁提问，比数字更重要。</div>
+  </div>
+
+  <div class="limit"><b>本阶段的局限</b> 误差范围公式假设是“随机抽取的人”。像博览会访客那样主动前来的人并不适用。本页没有收录满意度数据本身，70%是计算练习用的示例值。</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. √4 = 2라서 오차범위는 절반이 돼요." data-no="식에 제곱근이 있어요. √4는?">
+    <p class="q">随堂测验——回答者增加到4倍，误差范围会变成？</p>
+    <div class="opts"><button data-k="a">四分之一</button><button data-k="b">一半</button><button data-k="c">不变</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">与下一阶段的衔接——既然确认了有用，接下来就要找出谁会付钱。这是目标③的故事。</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>第4阶段 · 靠广告赚，还是卖给企业？ <span class="tagline">方法：业务模式比较与转型（pivoting）</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_roadshow.webp" width="1200" height="800" loading="lazy" alt="东南亚金融科技展会台前，博士与助手小哈鲁演示笔记本上的股票图表，三位当地访客探头观看，后方摄像机在拍摄的场景" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">情境：最初的计划是免费吸引大量访问、靠广告赚钱。每天要多少人来，公司才能运转？</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b> 广告型（流量）模式只有访问量非常大才赚钱。小公司很难聚集那么多人。</p>
+      <p><b>前一方法的局限</b> 商业计划书中的预估营收，只要访问率、点击数的假设错一个，就会大幅波动。</p>
+      <p><b>解决方法</b> 反推达到同样营收需要多少访问者，并转向让企业客户（如媒体）按月付费的 B2B。这种改变服务方向的做法称为转型（pivoting）。</p>
+      <p class="muted">简单说，就像不必在街上卖一千个鱼饼，而是找到每月给公司食堂供货的路子。</p>
+    </div>
+    <div class="box mathbox">
+      <h3>怕数学公式的助手替你问</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">乘法连着出现了五个。请一个一个读。</div>
+      <p><b>用学校数学来看</b> 是由乘法连接的一次式，以及反过来解它的方程。</p>
+      <div class="formula">广告月营收 = 每日访问者 × 每人点击 × 广告数 × 每次单价 × 30</div>
+      <p><b>用数字算一遍</b>（全部为示例值）每人点击3次，广告2个，每次1元时</p>
+      <p>一名访问者每月带来的钱 = 3 × 2 × 1 × 30 = <b>180元</b><br>B2B 5家客户 × 每月100万元 = 500万元<br>500万 ÷ 180 ≈ <b>27,778人</b> / 天</p>
+      <div class="say" data-who="asst" data-face="asst_spark">五家企业相当于每天 2.8 万人的份额。用数字看，小公司选择 B2B 的理由一目了然。</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>用日常来比喻</b>就像靠YouTube播放量赚生活费，与签约几家公司做视频制作的区别。</div><div><b>创业公司中</b>最初的营收大多来自 B2B，B2C 要等名声建立后才会扩大。</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">广告单价从1元变成2元，所需访问者会怎样？</div>
+    <div class="say" data-who="robo" data-face="robo_wow">单价翻倍的话广告型肯定赢！访问者很快就会来。</div>
+    <div class="say" data-who="fly" data-face="fly_point">即使减半，也还有一万多人。拖动滑块看看“所需访问者”。</div>
+  </div>
+  <div class="panel"><h3>实验面板④ 业务模式计算器（全部为示例值）</h3>
+    <div class="row"><label for="bv" class="small">每日访问者</label><input type="range" id="bv" min="500" max="50000" step="500" value="5000"><b id="bv-v">5,000人</b></div>
+    <div class="row"><label for="bc" class="small">每人点击次数</label><input type="range" id="bc" min="1" max="6" step="0.5" value="3"><b id="bc-v">3次</b>
+      <label for="bp" class="small">每次广告单价</label><input type="range" id="bp" min="0.5" max="3" step="0.5" value="1"><b id="bp-v">1元</b></div>
+    <div class="row"><label for="bn" class="small">B2B 客户</label><input type="range" id="bn" min="1" max="20" step="1" value="5"><b id="bn-v">5家</b>
+      <label for="bf" class="small">月使用费</label><input type="range" id="bf" min="10" max="300" step="10" value="100"><b id="bf-v">100万元</b></div>
+    <div id="bm-out" aria-live="polite"></div>
+  </div>
+  <p><b>解析</b> 广告型与访问者数量成正比，B2B 与客户数量成正比。对小公司来说，找到五家客户比聚集数万访问者来得快。</p>
+  <div class="box soft">
+    <h3>实际尝试过的销路</h3>
+    <ol>
+      <li><b>国内 B2B</b> ——与报社洽谈新闻供应（每月使用费）合约，并与信用评级方面签订内容协议，改造投资信息服务。</li>
+      <li><b>API 服务</b> ——开发投资信息报告 API，让其他服务调用。同年，金融科技 API 开发课题也通过了最终评审。</li>
+      <li><b>东南亚</b> ——参加 demo day（KOTRA、金融科技支援中心），在马来西亚接受当地媒体采访、与买家洽谈，并与印尼风险投资公司签订业务合作 MOU。中英文自动新闻当时就派上了用场。</li>
+    </ol>
+  </div>
+  <div class="limit"><b>本阶段的局限</b> 计算器只展示广告型的“最低条件”。获取访问者的成本、企业销售所花的时间都没有算进去。目标③只完成70%，是因为合同推迟到了项目期之后。</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 한 명이 벌어 주는 돈이 두 배가 되니 필요한 방문자는 절반이에요." data-no="필요한 방문자 = 목표 매출 ÷ (한 명이 벌어 주는 돈)이에요.">
+    <p class="q">随堂测验——广告单价翻倍后，相同营收所需的每日访问者是？</p>
+    <div class="opts"><button data-k="a">一半</button><button data-k="b">翻倍</button><button data-k="c">不变</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>对决——用一台服务器省钱，还是分两处放？</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="果蝇研究员" width="120" height="120"><div><b>初蝇研究员</b><br><span class="small">本地 + 云端两处</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="算盘宝" width="120" height="120"><div><b>算盘宝</b><br><span class="small">一台本地服务器省成本</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="robo" data-face="robo_coin">云端费用是漏掉的钱。办公室一台服务器就够了。</div>
+    <div class="say" data-who="fly" data-face="fly_point">早晨邮件漏发的日子，订阅者要是走了，那损失更大。</div>
+    <p class="small muted">评分标准：模拟274天十次（本地4%，云端2%），统计平均有几天早晨邮件漏发。越少越赢。数字是教育用的模拟结果。</p>
+    <button id="d-run">看结果</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="after">
+  <h2>之后——业务走向了哪里</h2>
+  <div class="tl">
+    <div><b>2017年12月 · 知识产权</b>申请了机器人新闻相关的专利2项和商标。专利的故事在<a href="https://adminmrobo.github.io/patent_lab/">专利实验室</a>。</div>
+    <div><b>2017年12月 · 数据升级</b>通过大数据服务升级的实物支持与内容支持协议，开始向信用评级方向转型（pivoting）。</div>
+    <div><b>2018年1~3月 · 海外与宣传</b>与印尼风险投资签署 MOU，平昌奥运会 ICT 宣传，参加韩马金融科技活动，入选专利代金券项目。</div>
+    <div><b>2018年 · 一人创造企业营销支持</b>在泰国、印尼、越南，将当地客户100余人分为五类进行调研，并据此制定了使原型适应当地的计划。</div>
+    <div><b>后续课题 · 区块链</b>最终报告中“需要后续支持”的意见是结合加密货币与区块链的服务，这一想法延续到了<a href="https://adminmrobo.github.io/mrobo_legacy_01_kisa/">金融科技 API 开发支援项目</a>中的2019年加密货币 Token 数据 API。</div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_judge">最终报告的综合意见是“非常满意”。原定的服务开发目标已完成，并且在拓展海外市场的过程中，学到了服务应该往哪里改。</div>
+</section>
+
+<section id="summary">
+  <h2>总结</h2>
+  <div class="box">
+    <ol>
+      <li>9个月、274天内平均每天约18篇，自动生成约5,000篇新闻（第1阶段）。</li>
+      <li>在本地与云端两处运行，只有两者同时停机时新闻才会漏掉（第2阶段）。</li>
+      <li>通过记者测试员与现场、线上问卷打磨了格式，并考虑到样本越小误差越大（第3阶段）。</li>
+      <li>确认了广告型所需的高访问量条件，并将销路拓展到 B2B、API、东南亚（第4阶段）。</li>
+    </ol>
+    <p><b>这些数字在工作中的意思</b> ——达成度100%、100%、70%，是“做与跑已完成，卖还在进行中”的状态报告。</p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>结语</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">小公司的第一个服务要经受三次考验：是否不停机，是否有用，谁来付钱。前两个可以用数字来设计。</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">两处运营，这次我赢了。保险是在事故发生之前买的。</div>
+  <div class="say" data-who="robo" data-face="robo_sigh">为了省服务器费，早晨邮件漏了十天……本钱都没赚回来。</div>
+  <div class="say" data-who="asst" data-face="asst_smile">后续故事见 Big Kinds 2017 与金融科技 API 篇。可以直接从目录进入。</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">两篇都读完的各位，辛苦了！喝杯茶再走吧。</div>
+</section>
+
+<section id="kg-table">
+  <h2>本页的概念</h2>
+  <table class="t">
+    <tr><th>概念</th><th>本页内容</th><th>延伸概念</th></tr>
+    <tr><td>平均（每日产量）</td><td>第1阶段 产量计算器</td><td>处理量、容量规划</td></tr>
+    <tr><td>独立事件的乘法法则</td><td>第2阶段 双地运营</td><td>冗余、可用性</td></tr>
+    <tr><td>样本误差·误差范围</td><td>第3阶段 问卷</td><td>置信区间、样本设计</td></tr>
+    <tr><td>样本偏差</td><td>AI 判断角</td><td>随机抽样、代表性</td></tr>
+    <tr><td>单位经济性（一人带来的收入）</td><td>第4阶段 业务模式计算器</td><td>盈亏平衡点、转型（pivoting）</td></tr>
+  </table>
+  <div class="hashtags"><span>#创业先导大学</span><span>#alpha测试</span><span>#冗余</span><span>#误差范围</span><span>#B2B</span><span>#转型</span><span>#东南亚销路</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念和方法汇总于一处。可搜索，点击条目查看相邻关系，并通过“前往说明”返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多个页面（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__02_service_record__index", "nodes": [{"id": "lab:concept/mean-throughput", "type": "Concept", "label": {"ko": "하루 평균 생산량", "en": "daily throughput", "zh": "日均产量"}, "page": "startup2017__02_service_record__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "zh": "总篇数 ÷ 天数。5,000 ÷ 274 ≈ 18.2篇。"}}, {"id": "lab:concept/independent-events", "type": "Concept", "label": {"ko": "독립 사건의 곱셈 법칙", "en": "multiplication rule for independent events", "zh": "独立事件的乘法法则"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math"], "match": [], "definition": {"ko": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "zh": "互不影响的两个事件同时发生的概率等于两个概率之积。"}}, {"id": "lab:concept/redundancy", "type": "Concept", "label": {"ko": "이중화", "en": "redundancy", "zh": "冗余"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data"], "match": [], "definition": {"ko": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "zh": "在两处以上运行同一服务，使一处停机时仍能继续的设计。"}}, {"id": "lab:concept/margin-of-error", "type": "Concept", "label": {"ko": "오차범위", "en": "margin of error", "zh": "误差范围"}, "page": "startup2017__02_service_record__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "zh": "1.96 × √(p(1−p)/n)。样本增加为4倍，误差减半。"}}, {"id": "lab:concept/sampling-bias", "type": "Concept", "label": {"ko": "표본 편향", "en": "sampling bias", "zh": "样本偏差"}, "page": "startup2017__02_service_record__index", "anchor": "#ai-check", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "zh": "样本不能代表整体而产生的偏向。例如对博览会访客的问卷。"}}, {"id": "lab:concept/unit-economics", "type": "Concept", "label": {"ko": "단위 경제성", "en": "unit economics", "zh": "单位经济性"}, "page": "startup2017__02_service_record__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "zh": "以一名客户（访问者）带来的收入来衡量业务模式的方法。"}}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "zh": "描述统计"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/probability", "type": "Topic", "label": {"ko": "확률", "en": "Probability", "zh": "概率"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/availability", "type": "Topic", "label": {"ko": "가용성", "en": "Availability", "zh": "可用性"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/confidence-interval", "type": "Topic", "label": {"ko": "신뢰구간", "en": "Confidence intervals", "zh": "置信区间"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/survey-design", "type": "Topic", "label": {"ko": "표본 설계", "en": "Survey design", "zh": "样本设计"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/business-model", "type": "Topic", "label": {"ko": "사업 모델", "en": "Business models", "zh": "业务模式"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/mean-throughput", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/independent-events", "p": "lab:broader", "o": "lab:topic/probability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/redundancy", "p": "lab:broader", "o": "lab:topic/availability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/margin-of-error", "p": "lab:broader", "o": "lab:topic/confidence-interval", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/sampling-bias", "p": "lab:broader", "o": "lab:topic/survey-design", "anchor": "#ai-check", "confidence": "medium"}, {"s": "lab:concept/unit-economics", "p": "lab:broader", "o": "lab:topic/business-model", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/02", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/mean-throughput"}, {"@id": "lab:concept/independent-events"}, {"@id": "lab:concept/redundancy"}, {"@id": "lab:concept/margin-of-error"}, {"@id": "lab:concept/sampling-bias"}, {"@id": "lab:concept/unit-economics"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/mean-throughput", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "하루 평균 생산량", "@language": "ko"}, {"@value": "daily throughput", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/independent-events", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "독립 사건의 곱셈 법칙", "@language": "ko"}, {"@value": "multiplication rule for independent events", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/probability"}]}, {"@id": "lab:concept/redundancy", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "이중화", "@language": "ko"}, {"@value": "redundancy", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/availability"}]}, {"@id": "lab:concept/margin-of-error", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "오차범위", "@language": "ko"}, {"@value": "margin of error", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/confidence-interval"}]}, {"@id": "lab:concept/sampling-bias", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 편향", "@language": "ko"}, {"@value": "sampling bias", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#ai-check", "skos:definition": [{"@value": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/survey-design"}]}, {"@id": "lab:concept/unit-economics", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "단위 경제성", "@language": "ko"}, {"@value": "unit economics", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/business-model"}]}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/probability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "확률", "@language": "ko"}, {"@value": "Probability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/availability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "가용성", "@language": "ko"}, {"@value": "Availability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/confidence-interval", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "신뢰구간", "@language": "ko"}, {"@value": "Confidence intervals", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/survey-design", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 설계", "@language": "ko"}, {"@value": "Survey design", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/business-model", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "사업 모델", "@language": "ko"}, {"@value": "Business models", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "做了、运行、跨海卖过的9个月——Money-Robo 业务记录 · 2017 创业先导大学 | AHNBOAT 实验室", "number": "02", "series": "startup2017 — 2017 年创业先导大学两篇", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean-throughput", "lab:concept/independent-events", "lab:concept/redundancy", "lab:concept/margin-of-error", "lab:concept/sampling-bias", "lab:concept/unit-economics"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "安尚善 (2026). 做了、运行、跨海卖过的9个月——Money-Robo 业务记录 · 2017 创业先导大学 | AHNBOAT 实验室. startup2017 — 2017年创业先导大学两篇，v1.0.", "title_ko": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>文：安相善 (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · (株)M-Robo 代表</p>
+  <p class="privacy">原业务文件中的联系方式、办公地址、成员姓名与出生日期、业务经费与补助金、营收与投资金额、雇员人数、知识产权申请号、客户与协议对象名称等信息，本页未收录。计算器中的金额与满意比例为教育用示例值。</p>
+  <p class="small"><a href="../">startup2017 目录</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">GitHub 仓库</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="record.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

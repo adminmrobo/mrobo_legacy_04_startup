@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Девять месяцев: создали, запустили, продали за границей — журнал проекта Money-Robo · 2017 Startup University | Лаборатория AHNBOAT</title>
+<meta name="description" content="Журнал работы Money-Robo за 9 месяцев в рамках программы Startup University 2017: около 5000 автоматических статей, работа на локальном и облачном серверах, альфа-тестирование и опрос журналистов, выход на рынки Юго-Восточной Азии и переход к B2B — разобрано в экспериментах.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Девять месяцев: создали, запустили, продали за границей — журнал проекта Money-Robo">
+<meta property="og:description" content="Посчитайте сами: три цели и степень их достижения, вероятности для двух серверов, погрешность опроса, бизнес-модели рекламного и B2B-формата.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_02.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+.tw{overflow:auto}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) 220px 56px;gap:12px;align-items:center;border-bottom:1px dashed var(--rule);padding:10px 0}
+.goal .bar{height:14px}.goal .bar>i{background:var(--good)}.goal .bar.part>i{background:var(--warn)}
+@media (max-width:640px){.goal{grid-template-columns:1fr 70px}.goal .bar{grid-column:1/-1}}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:2px;margin:10px 0}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:#cfe8d5}
+.cal i.local{background:#ffd98a}.cal i.cloud{background:#bcd7ff}.cal i.both,.cal i.miss{background:#e57373}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+input[type=range]{width:200px}
+input[type=number]{font:inherit;font-size:15px;border:1px solid #b9c1cc;border-radius:10px;padding:6px 10px;width:130px}
+.big{font-size:26px;font-weight:900}
+.tl{border-left:3px solid var(--ink);margin:14px 0 0 8px;padding-left:18px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div::before{content:"";position:absolute;left:-26px;top:7px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.tl b{display:block}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["서비스 운영","이중화","표본 오차","사업 모델","피봇팅","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="Девять месяцев: создали, запустили, продали за границей — журнал проекта Money-Robo · 2017 Startup University | Лаборатория AHNBOAT">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — два текста 2017 года о стартап-программе">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 02</b>
+<nav aria-label="Навигация по странице"><a href="#three">Сводка в три пункта</a><a href="#goals">Цели и результаты</a><a href="#s1">1 Производство</a><a href="#s2">2 Две площадки</a><a href="#s3">3 Тест</a><a href="#s4">4 Сбыт</a><a href="#duel">Поединок</a><a href="#after">Что дальше</a><a href="../">Оглавление</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_02.webp" width="1600" height="900" alt="Облачный сервер отправляет конверт с письмом на сервер офиса; на зелёном календаре только один красный день, а на карте от Кореи до Юго-Восточной Азии Доктор и Хару машут на выставочном стенде — обложка"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">Наследие M-Robo 04 · Программа Startup University 2017</span>
+  <h1>Девять месяцев: создали, запустили, продали за границей — журнал проекта Money-Robo</h1>
+  <p class="sub">С июля 2017 по март 2018. Запись о том, как сервис доделали, запустили в работу, проверили у журналистов и постучались на рынок Юго-Восточной Азии.</p>
+  <div class="say" data-who="doc" data-face="doc_front">Прототип — это ещё не бизнес. Нужно проверить, работает ли он каждый день, доволен ли им пользователь и найдётся ли тот, кто заплатит.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">На этой странице мы проследим эти три вещи в цифрах. Расчёты серверов, опроса и бизнес-модели работают прямо здесь.</div>
+  <div class="say" data-who="robo" data-face="robo_coin">В итоге всё упирается в выручку. 5000 статей — это уже прибыльный бизнес, нет?</div>
+  <div class="say" data-who="fly" data-face="fly_point">Нужно отдельно смотреть, кто прочитал 5 000 записей, а кто заплатил.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Для тех, кто здесь впервые — страница в трёх пунктах</h2>
+    <ol>
+      <li><span class="tag">Что:</span> смотрим, как выполнялись три цели проекта (разработка сервиса, эксплуатация и тест, поиск сбыта) и где не хватило.</li>
+      <li><span class="tag">Почему важно:</span> первый сервис маленькой компании решается тем, не остановится ли он, поверят ли в него и найдётся ли тот, кто заплатит.</li>
+      <li><span class="tag">В работе:</span> почему серверов два, сколько человек в опросе достаточно для доверия и какая модель подходит — реклама или продажа компаниям.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Не нужно знать код или формулы. Достаточно двигать ползунки и читать результаты, и вы пройдёте всё до конца.</p>
+    <details class="abbr"><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p>B2B — бизнес для компаний (Business to Business) · B2C — бизнес для частных клиентов (Business to Consumer) · API — канал, через который программы обмениваются данными · MOU — меморандум о сотрудничестве · VC — венчурный фонд, инвестирующий в стартапы</p>
+    </details>
+  </div>
+</section>
+
+<section id="cast">
+  <h2>Персонажи</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Доктор" width="96" height="96"><figcaption>Доктор · объяснения и вердикты</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Ассистент Хару" width="96" height="96"><figcaption>Ассистент Хару · эксперименты и оглашение цифр</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Исследователь-дрозофила" width="96" height="96"><figcaption>Исследователь-дрозофила · сомневающаяся сторона</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="АбаБот" width="96" height="96"><figcaption>АбаБот · уверенная сторона</figcaption></figure>
+    <figure><img data-sprite="moa_smile" data-size="192" alt="Стажёрка Моа" width="96" height="96"><figcaption>Стажёрка Моа · поддержка</figcaption></figure>
+  </div>
+</section>
+
+<section id="goals">
+  <h2>Цели и результаты — три обещания, сколько выполнено</h2>
+  <p>Целью проекта было успешно завершить этап разработки (Developing), и её разделили на три пункта. Степень выполнения по итоговому отчёту — ниже.</p>
+  <div class="box">
+    <div class="goal"><div><b>① Разработка сервиса, пригодного для реальной эксплуатации</b><span class="small muted">сервис доведён до работы: автоматически созданы более 5000 статей и материалов со сводками по ценным бумагам</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>② Эксплуатация сервиса и альфа-тест</b><span class="small muted">работа на двух площадках (локально и в облаке), более 5000 статей автоматически отправлены журналистам экономических изданий, очные и онлайн-опросы</span></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div>
+    <div class="goal"><div><b>③ Получение клиентов и расширение сбыта</b><span class="small muted">первая выручка и дополнительная (алгоритмы анализа вероятностей), демо-день, переговоры с покупателями и MOU с местными VC в Юго-Восточной Азии</span></div><div class="bar part"><i style="width:70%"></i></div><b>70%</b></div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_board">Последний пункт выполнен на 70%. Разработать и запустить получилось, а продавать — дело следующего года. На этой странице видно, почему остались эти 30%.</div>
+  <div class="calm">Эта страница <b>рассказывает</b> о записи бизнес-проекта. Суммы выручки и расходов, число сотрудников и имена контрагентов не приводятся; все суммы в калькуляторах — учебные примерные значения.</div>
+</section>
+
+<section id="map">
+  <h2>Общая картина — ход девяти месяцев</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>1 Производство</b>ежедневная автоматическая генерация статей</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Две площадки</b>локально + облако</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Тест</b>отправка журналистам и опрос</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Сбыт</b>рынок Юго-Восточной Азии, переход к B2B</div>
+  </div>
+  <p class="small muted">Если часть 01 — про то, «что создали», то часть 02 — про то, «как созданное держалось в мире». Каждый этап — следующая забота после предыдущего. Сначала боимся, что всё остановится; когда не останавливается — боимся, что никому не нужно; когда нужно — боимся, что не окупится.</p>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Этап 1 · Сколько в день — 5000 статей? <span class="tagline">Расчёт: объём производства</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Ситуация. Руководитель объявляет: «За девять месяцев написали 5000 статей». Много это или мало?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Почему смотрим так</h3>
+      <p><b>Проблема</b> Большое накопленное число впечатляет, но не говорит о том, как стабильно работали каждый день.</p>
+      <p><b>Ограничение прежнего способа</b> По одним «5000 статьям» не понять, сколько это работы живых журналистов и сколько труда сервера.</p>
+      <p><b>Решение</b> Делим на период, получаем среднее в день и сравниваем с живыми журналистами.</p>
+      <p class="muted">Проще говоря, это как перевести «50 книг за год» в «по одной книге в неделю».</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Девять месяцев — это примерно 270 дней? Сколько точно?</div>
+      <p><b>С точки зрения школьной математики</b> — это деление и среднее.</p>
+      <div class="formula">Среднее в день = общее число ÷ число дней</div>
+      <p><b>Посчитаем сами</b> с 1 июля 2017 по 31 марта 2018</p>
+      <p>31+31+30+31+30+31+31+28+31 = <b>274 дня</b><br>5000 ÷ 274 ≈ <b>18,2 статьи</b> / день</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Без выходных по 18 статей в день. Если живой журналист пишет 3–4 отчётные статьи в день, это работа примерно пяти человек.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — как перевести зарплату в почасовую ставку и увидеть, сколько стоит ваше время.</div><div><b>В работе сервиса</b> нужно знать среднее в день, чтобы подобрать мощность сервера, объём рассылки и число тестировщиков.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Если удвоить число статей, сервис станет вдвое лучше?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Чем больше, тем лучше. Давайте по 100 в день.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Ты же видела в части 01: в одно письмо влезает четыре статьи. Посмотри на калькулятор ниже — сколько статей реально «читаемо».</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ① Калькулятор объёма производства</h3>
+    <div class="row"><label class="small">Накопленные статьи <input type="number" id="n-arts" value="5000" min="0" step="100"></label><label class="small">Число дней <input type="number" id="n-days" value="274" min="1"></label><label class="small">Статей в одном письме <input type="number" id="n-mail" value="4" min="1" max="20"></label></div>
+    <div id="prod-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Решение</b> Даже при 18 статьях в день подписчик получает одно письмо из четырёх статей. Остальные — для других подписчиков с их интересами или для журналистов. Поэтому важнее было «кому и что», а не объём.</p>
+  <div class="limit"><b>Ограничение этого этапа</b> Среднее стирает различия между днями. В месяцы отчётов в день выходят сотни статей, в тихие дни — несколько. Здесь мы упростили.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 1,800 ÷ 90 = 20건이에요." data-no="전체 건수를 일수로 나눠 보세요.">
+    <p class="q">Проверочный вопрос — при 1800 статьях за 90 дней сколько в среднем в день?</p>
+    <div class="opts"><button data-k="a">20 статей</button><button data-k="b">18 статей</button><button data-k="c">200 статей</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Связь со следующим этапом — чтобы писать по 18 статей в день, сервер не должен останавливаться ни на день. Поэтому его поставили на двух площадках.</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Этап 2 · Насколько безопаснее, если серверов два? <span class="tagline">Метод: работа на двух площадках (резервирование)</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_servers.webp" width="1200" height="800" loading="lazy" alt="За окном, пока на сервере офиса мигает значок молнии, облачный сервер на верёвке спускает конверт с письмом, Хару показывает большой палец, а Исследователь-дрозофила ставит галочку в чек-листе" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Ситуация. Утром сервер офиса отключился из-за отключения электричества, и письма подписчикам не ушли. Как это предотвратить?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> Один сервер время от времени останавливается — от отключения, поломки или обновления. Статьи за остановленный день потом не появляются.</p>
+      <p><b>Ограничение прежнего способа</b> Даже купив хороший сервер, вероятность остановки никогда не станет нулём.</p>
+      <p><b>Решение</b> Запускаем один и тот же сервис на двух площадках: локальном сервере в офисе и облачном. Статьи теряются, только если оба <b>одновременно</b> остановятся.</p>
+      <p class="muted">Проще говоря, это как поставить будильник и на телефоне, и на настольных часах.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">4% и 2% — это… сложить, получится 6%? Или вычесть, получится 2%?</div>
+      <p><b>С точки зрения школьной математики</b> — умножение вероятностей, то есть независимые испытания.</p>
+      <div class="formula">Оба остановятся вместе = p₁ × p₂</div>
+      <table><tr><th>символ</th><th>Как читать</th><th>Смысл</th></tr>
+        <tr><td>p₁</td><td>p₁</td><td>вероятность остановки локального сервера за день</td></tr>
+        <tr><td>p₂</td><td>p₂</td><td>вероятность остановки облачного сервера за день</td></tr></table>
+      <p><b>Посчитаем сами</b> p₁ = 0,04 (4%), p₂ = 0,02 (2%)</p>
+      <p>0,04 × 0,02 = <b>0,0008</b> (0,08%)<br>274 × 0,04 ≈ <b>11 дней</b> (дни выпадения, если работает только одна площадка)<br>274 × 0,0008 ≈ <b>0,2 дня</b> (если две)</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Оказывается, не складывать, а умножать. С 11 дней до 0,2!</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — как сделать дубликат ключа и отдать семье: потерять оба почти невозможно.</div><div><b>В работе сервиса</b> банки и порталы держат серверы в разных регионах, и если один встал, другой подхватывает.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">А если два сервера стоят в одном здании и на одном электричестве?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Умножаем, и всё. 0,08%. Готово.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Если отключится электричество, оба выключатся. Значит, это не «независимо». Поэтому один и поставили в облако.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Календарь ниже имитирует 274 дня. Двигайте ползунки, чтобы менять вероятность остановки.</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ② Календарь работы за 274 дня</h3>
+    <div class="row"><label for="p1" class="small">Вероятность остановки локального сервера</label><input type="range" id="p1" min="0" max="10" step="1" value="4"><b id="p1-v">4%</b></div>
+    <div class="row"><label for="p2" class="small">Вероятность остановки облачного сервера</label><input type="range" id="p2" min="0" max="10" step="1" value="2"><b id="p2-v">2%</b><button class="ghost" id="reseed">Запустить другой год</button></div>
+    <div class="legend"><span style="--c:#cfe8d5">Норма</span><span style="--c:#ffd98a">Остановка локального (подхватил облачный)</span><span style="--c:#bcd7ff">Остановка облачного (подхватил локальный)</span><span style="--c:#e57373">Оба остановлены (статьи выпали)</span></div>
+    <div class="cal" id="cal" aria-label="Календарь работы за 274 дня"></div>
+    <div id="cal-out" class="result" aria-live="polite"></div>
+  </div>
+  <p><b>Решение</b> Жёлтые и синие дни — когда один сервер встал, но другой подхватил и статьи ушли. Только красные дни реально выпали. Даже при большей вероятности красные дни остаются редкими.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Что значат эти цифры в работе: «две площадки» — это не двойная плата, а страховка, которая почти убирает день, когда подписчик не получает утреннее письмо.</div>
+  <div class="limit"><b>Ограничение этого этапа</b> На деле два сервера не полностью независимы: одна и та же ошибка программы остановит обе площадки. Кроме того, облако тарифицируется по использованию, поэтому в тестовый период работали в рамках полученных кредитов.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 0.1 × 0.1 = 0.01, 곧 1%예요." data-no="독립이면 두 확률을 곱해요.">
+    <p class="q">Проверочный вопрос — два сервера (независимые), каждый останавливается с вероятностью 10%. Какова вероятность, что оба остановятся одновременно?</p>
+    <div class="opts"><button data-k="a">20%</button><button data-k="b">10%</button><button data-k="c">1%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Связь со следующим этапом — раз сервис не останавливается, пора спросить людей, нужен ли он им.</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Этап 3 · Отправить журналистам и спросить людей <span class="tagline">Метод: альфа-тест и опрос</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Ситуация. Получили 63 анкеты, и 70% написали «доволен». Можно ли верить этим 70%?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> Тому, кто делал, все статьи кажутся хорошими. Нужно мнение пользователя.</p>
+      <p><b>Ограничение прежнего способа</b> Мнение нескольких человек сильно зависит от случайности.</p>
+      <p><b>Решение</b> Спрашивали двумя путями. ① Журналисты экономических изданий стали тестировщиками: им отправили более 5000 автоматических статей, чтобы отточить формат. ② Очный опрос на выставке по личным финансам и молодёжном мероприятии — 63 анкеты, онлайн — 400 человек. По результатам утвердили концепцию контента.</p>
+      <p class="muted">Проще говоря, это как попробовать суп не одной ложкой, а несколькими.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Погрешность ±несколько %п — я слышу это в новостях каждый день, но сам расчёт вижу впервые.</div>
+      <p><b>С точки зрения школьной математики</b> — квадратный корень и доли. Чем больше людей, тем меньше колебания.</p>
+      <div class="formula">Погрешность ≈ 1,96 × √( p × (1 − p) ÷ n )</div>
+      <table><tr><th>символ</th><th>Как читать</th><th>Смысл</th></tr>
+        <tr><td>n</td><td>n</td><td>число ответивших</td></tr>
+        <tr><td>p</td><td>p</td><td>доля ответивших «да» (если не знаем — берём самый широкий 0,5)</td></tr>
+        <tr><td>1.96</td><td>Один и шесть десятых</td><td>постоянная для 95%-го доверительного уровня</td></tr></table>
+      <p><b>Посчитаем сами</b> при p = 0,5</p>
+      <p>n = 400: √(0.25 ÷ 400) = 0.025 → 1.96 × 0.025 ≈ <b>±4.9%p</b><br>n = 63: √(0.25 ÷ 63) ≈ 0.063 → 1.96 × 0.063 ≈ <b>±12.3%p</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">70% из 63 анкет на деле может лежать где-то между 58% и 82%. Поэтому и спросили ещё 400 человек онлайн.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — рейтинг 5,0 по трём отзывам в ресторане менее надёжен, чем 4,5 по 300 отзывам.</div><div><b>В тестировании продукта</b> — на месте получаем глубокие рассказы, онлайн — много цифр, и они дополняют друг друга.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Если увеличить число ответивших вчетверо, погрешность тоже станет в четыре раза меньше?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Опросили вчетверо больше — будет вчетверо точнее. Сколько вложил, столько и получишь.</div>
+    <div class="say" data-who="fly" data-face="fly_point">В формуле есть корень. Поменяй n со 100 на 400 и посмотри сам.</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ③ Погрешность опроса</h3>
+    <div class="row"><label for="sn" class="small">Число ответивших n</label><input type="range" id="sn" min="20" max="1000" step="1" value="63"><b id="sn-v">63 человека</b></div>
+    <div class="row"><label for="sp" class="small">Доля «доволен» p</label><input type="range" id="sp" min="5" max="95" step="5" value="70"><b id="sp-v">70%</b></div>
+    <div class="row"><button class="ghost" data-n="63">Очно 63 анкеты</button><button class="ghost" data-n="400">Онлайн 400 человек</button><button class="ghost" data-n="100">100 человек</button></div>
+    <div id="sv-out" aria-live="polite"></div>
+  </div>
+  <p><b>Решение</b> Даже при увеличении ответивших вчетверо погрешность уменьшается только вдвое. Виноват корень. Поэтому маленькие компании смешивают «глубоко по малому» и «широко по многим».</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Что значат эти цифры в работе: 70% при ±12%п можно назвать только «в основном нравится», а объявлять «70% любят» нельзя.</div>
+
+  <div class="aicheck" id="ai-check">
+    <b>Раздел ИИ-проверки — можно ли верить этой фразе из отчёта?</b>
+    <p>Допустим, какой-то ИИ-сервис для резюме обработал результаты очного опроса так:</p>
+    <div class="box soft"><p style="margin:0">「응답자 63명 가운데 70%가 만족해, 전체 개인투자자 500만 명 중 350만 명이 이 서비스를 원하는 것으로 나타났다.」</p></div>
+    <div class="say" data-who="robo" data-face="robo_happy">350만 명이면 대박이네! 바로 사업계획서에 넣자.</div>
+    <div class="quiz" data-answer="c" data-ok="맞아요. 박람회에 온 사람은 이미 투자에 관심이 많은 사람이라 전체 투자자를 대표하지 않아요. 게다가 오차범위도 ±12%p 가까이 됩니다." data-no="설문을 받은 장소가 어디였는지 떠올려 보세요.">
+      <p class="q">Что самое серьёзное?</p>
+      <div class="opts"><button data-k="a">계산이 틀렸다(70%의 500만은 350만이 아니다)</button><button data-k="b">Пропущена единица измерения</button><button data-k="c">Посетители выставки (63 человека) распространены на всех инвесторов</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Расчёт верный, но вопрос неверный. Кого спрашивали — важнее цифр.</div>
+  </div>
+
+  <div class="limit"><b>Ограничение этого этапа</b> Формула погрешности предполагает «случайно выбранных людей». Для тех, кто сам пришёл на выставку, она не годится. На этой странице мы не приводим цифры удовлетворённости, 70% — учебный пример для расчёта.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. √4 = 2라서 오차범위는 절반이 돼요." data-no="식에 제곱근이 있어요. √4는?">
+    <p class="q">Проверочный вопрос — если увеличить число ответивших в 4 раза, погрешность станет…?</p>
+    <div class="opts"><button data-k="a">В четыре раза меньше</button><button data-k="b">Вдвое меньше</button><button data-k="c">Так же</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Связь со следующим этапом — раз пользу проверили, пора искать, кто заплатит. Это история цели ③.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Этап 4 · Зарабатывать на рекламе или продавать компаниям? <span class="tagline">Метод: сравнение бизнес-моделей и пивотинг</span></h2>
+  <figure class="scene"><img src="../assets/img/scene_02_roadshow.webp" width="1200" height="800" loading="lazy" alt="На выставке финтеха в Юго-Восточной Азии Доктор и ассистентка Хару показывают на ноутбуке график акций, трое местных посетителей смотрят, а позади снимает телекамера" onerror="this.parentNode.hidden=true"></figure>
+  <div class="say" data-who="doc" data-face="doc_board">Ситуация. Исходный план был бесплатный и много показов, заработок на рекламе. Сколько людей в день нужно, чтобы компания держалась?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> Рекламная модель (трафик) зарабатывает, только если посетителей очень много. Маленькой компании трудно их набрать.</p>
+      <p><b>Ограничение прежнего способа</b> Прогнозная выручка в бизнес-плане сильно колеблется, если хоть одно допущение о посещаемости или кликах неверно.</p>
+      <p><b>Решение</b> Считаем обратно, сколько посетителей нужно для той же выручки, и переходим к B2B: помесячная плата от корпоративных клиентов (например, СМИ). Такое изменение направления сервиса называется пивотингом.</p>
+      <p class="muted">Проще говоря, вместо продажи тысячи лепёшек на улице — найти путь к ежемесячным поставкам в столовую компании.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Умножений пять подряд. Читайте по одному.</div>
+      <p><b>С точки зрения школьной математики</b> — линейная функция из произведений и уравнение, которое решаем в обратную сторону.</p>
+      <div class="formula">Месячная выручка от рекламы = посетителей в день × кликов на человека × число объявлений × цена одного показа × 30</div>
+      <p><b>Посчитаем сами</b> (всё — примерные значения) 3 клика на человека, 2 объявления, 1 вона за показ</p>
+      <p>Вклад одного посетителя в месяц = 3 × 2 × 1 × 30 = <b>180 вон</b><br>Чтобы сравниться с 5 клиентами B2B × 1 млн вон в месяц = 5 млн вон<br>5 млн ÷ 180 ≈ <b>27 778 человек</b> / день</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Пять компаний дают то же, что 28 тысяч посетителей в день. Видно, почему маленькая компания пошла в B2B.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — разница между заработком на просмотрах на YouTube и договорами с несколькими компаниями на производство видео.</div><div><b>В стартапе</b> первая выручка обычно из B2B, а B2C растёт позже, когда имя уже известно.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Если цена показа вырастет с 1 до 2 вон, сколько посетителей понадобится?</div>
+    <div class="say" data-who="robo" data-face="robo_wow">Если цена вдвое — рекламная модель точно выиграет! Посетители быстро соберутся.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Даже вдвое меньше — больше десяти тысяч. Подвигайте ползунок и посмотрите «нужных посетителей».</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ④ Калькулятор бизнес-модели (всё — примерные значения)</h3>
+    <div class="row"><label for="bv" class="small">Посетителей в день</label><input type="range" id="bv" min="500" max="50000" step="500" value="5000"><b id="bv-v">5 000 человек</b></div>
+    <div class="row"><label for="bc" class="small">Кликов на человека</label><input type="range" id="bc" min="1" max="6" step="0.5" value="3"><b id="bc-v">3 раза</b>
+      <label for="bp" class="small">Цена одного показа</label><input type="range" id="bp" min="0.5" max="3" step="0.5" value="1"><b id="bp-v">1 вона</b></div>
+    <div class="row"><label for="bn" class="small">Клиенты B2B</label><input type="range" id="bn" min="1" max="20" step="1" value="5"><b id="bn-v">5 компаний</b>
+      <label for="bf" class="small">Ежемесячная плата</label><input type="range" id="bf" min="10" max="300" step="10" value="100"><b id="bf-v">1 млн вон</b></div>
+    <div id="bm-out" aria-live="polite"></div>
+  </div>
+  <p><b>Решение</b> Рекламная модель прямо пропорциональна числу посетителей, B2B — числу клиентов. Для маленькой компании найти пять клиентов быстрее, чем собрать десятки тысяч посетителей.</p>
+  <div class="box soft">
+    <h3>Каналы сбыта, которые реально опробовали</h3>
+    <ol>
+      <li><b>Российский B2B</b> — обсуждали с СМИ поставку статей (ежемесячная плата) и заключили соглашение о контенте, адаптируя инвестиционный сервис под кредитно-рейтинговую сферу.</li>
+      <li><b>API-сервис</b> — создали API инвестиционной отчётности, которым могут пользоваться другие сервисы. В тот же год прошёл итоговую оценку проект по разработке финтех-API.</li>
+      <li><b>Юго-Восточная Азия</b> — участвовали в демо-дне (KOTRA, центр поддержки финтеха), дали местное интервью на телевидении в Малайзии, провели переговоры с покупателями и заключили MOU о сотрудничестве с венчурным фондом в Индонезии. Англоязычные и китайские автоматические статьи пригодились именно тогда.</li>
+    </ol>
+  </div>
+  <div class="limit"><b>Ограничение этого этапа</b> Калькулятор показывает только «минимальные условия» рекламной модели. Не учтены затраты на привлечение посетителей и время на продажи компаниям. Цель ③ выполнена на 70% потому, что контракты сдвинулись за рамки срока проекта.</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 한 명이 벌어 주는 돈이 두 배가 되니 필요한 방문자는 절반이에요." data-no="필요한 방문자 = 목표 매출 ÷ (한 명이 벌어 주는 돈)이에요.">
+    <p class="q">Проверочный вопрос — если цена показа вырастет вдвое, сколько посетителей в день понадобится для той же выручки?</p>
+    <div class="opts"><button data-k="a">Вдвое меньше</button><button data-k="b">Вдвое</button><button data-k="c">Так же</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Поединок — один сервер ради экономии или два, разделённых?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Исследователь-дрозофила" width="120" height="120"><div><b>Исследователь-дрозофила</b><br><span class="small">Локально + облако, две площадки</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="АбаБот" width="120" height="120"><div><b>АбаБот</b><br><span class="small">Один локальный сервер ради экономии</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="robo" data-face="robo_coin">Плата за облако — утекающие деньги. Одного сервера в офисе хватит.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Если утром письмо не придёт и подписчики уйдут — это будет куда большим убытком.</div>
+    <p class="small muted">Критерий: имитируем 274 дня десять раз (локально 4%, облако 2%) и считаем, сколько дней в среднем не придёт утреннее письмо. Чем меньше, тем лучше. Числа — учебная имитация.</p>
+    <button id="d-run">Показать результат</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="after">
+  <h2>Что дальше — куда привела эта история</h2>
+  <div class="tl">
+    <div><b>Декабрь 2017 · интеллектуальная собственность</b>Подали две заявки на патенты и товарный знак, связанные с роботожурналистикой. История патентов — в <a href="https://adminmrobo.github.io/patent_lab/">Патентной лаборатории</a>.</div>
+    <div><b>Декабрь 2017 · углублённая работа с данными</b>Получили поддержку в виде ресурсов и соглашения о контенте в рамках углубления сервиса по большим данным и начали пивотинг в сторону кредитного рейтинга.</div>
+    <div><b>Январь–март 2018 · зарубежье и PR</b>Меморандум с венчурным фондом из Индонезии, ИКТ-продвижение Олимпиады в Пхёнчхане, участие в финтех-мероприятии Корея–Малайзия, выбор в программу ваучеров на патенты.</div>
+    <div><b>2018 · маркетинговая поддержка самозанятых и малого бизнеса</b>В Таиланде, Индонезии и Вьетнаме опросили около 100 местных клиентов, разделив их на пять типов, и на основе результатов составили план адаптации прототипа к местным условиям.</div>
+    <div><b>Следующая задача · блокчейн</b>В итоговом отчёте рекомендация о «необходимости дальнейшей поддержки» указывала на сервис, сочетающий криптовалюту и блокчейн. Эта идея привела к API криптотокенов 2019 года в рамках <a href="https://adminmrobo.github.io/mrobo_legacy_01_kisa/">программы поддержки разработки финтех-API</a>.</div>
+  </div>
+  <div class="say" data-who="doc" data-face="doc_judge">Общая оценка в итоговом отчёте — «очень удовлетворительно». Исходная цель, разработка сервиса, выполнена, а выход на зарубежные рынки показал, в каком направлении доработать сервис.</div>
+</section>
+
+<section id="summary">
+  <h2>Итог</h2>
+  <div class="box">
+    <ol>
+      <li>За девять месяцев, 274 дня, автоматически создано около 5000 статей, примерно 18 в день (этап 1).</li>
+      <li>Работа на локальном и облачном серверах: статьи пропадают, только если оба остановились одновременно (этап 2).</li>
+      <li>Формат отточили тестом журналистов и опросами на месте и онлайн, учитывая, что на малой выборке погрешность велика (этап 3).</li>
+      <li>Проверили жёсткие условия посещаемости рекламной модели и расширили сбыт на B2B, API и Юго-Восточную Азию (этап 4).</li>
+    </ol>
+    <p><b>Что значат эти цифры в работе</b> — выполнение 100%·100%·70% означает статус «разработка и запуск готовы, продажа продолжается».</p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Заключение</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Первый сервис маленькой компании проходит три проверки: не останавливается ли он, полезен ли он и кто за него заплатит. Первые две можно спроектировать цифрами.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Две площадки — в этот раз я выиграл. Страховка покупается до аварии.</div>
+  <div class="say" data-who="robo" data-face="robo_sigh">Хотел сэкономить на сервере, а утренние письма пропали на целых десять дней… Даже вложения не вернул.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Продолжение — в частях про Big Kinds 2017 и API финтеха. Можно перейти прямо из оглавления.</div>
+  <div class="say" data-who="moa" data-face="moa_cheer">Для тех, кто прочитал обе части — спасибо за терпение! Заходите, выпьем чаю.</div>
+</section>
+
+<section id="kg-table">
+  <h2>Понятия этой страницы</h2>
+  <table class="t">
+    <tr><th>понятие</th><th>На этой странице</th><th>Связанные понятия</th></tr>
+    <tr><td>Среднее (объём производства в день)</td><td>Калькулятор объёма производства, этап 1</td><td>Пропускная способность, планирование мощности</td></tr>
+    <tr><td>Правило умножения для независимых событий</td><td>Работа на двух площадках, этап 2</td><td>Резервирование, доступность</td></tr>
+    <tr><td>Ошибка выборки, погрешность</td><td>Опрос, этап 3</td><td>Доверительный интервал, план выборки</td></tr>
+    <tr><td>Смещение выборки</td><td>Раздел ИИ-проверки</td><td>Случайная выборка, репрезентативность</td></tr>
+    <tr><td>Юнит-экономика (сколько приносит один человек)</td><td>Калькулятор бизнес-модели, этап 4</td><td>Точка безубыточности, пивотинг</td></tr>
+  </table>
+  <div class="hashtags"><span>#СтартапУниверситет</span><span>#АльфаТест</span><span>#Резервирование</span><span>#Погрешность</span><span>#B2B</span><span>#Пивотинг</span><span>#СбытЮгоВосточнаяАзия</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия и методы, упомянутые на этой странице. Ищите, нажимайте на пункты, чтобы увидеть связи, и возвращайтесь к тексту по ссылке «Перейти к объяснению».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в файле. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и для объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__02_service_record__index", "nodes": [{"id": "lab:concept/mean-throughput", "type": "Concept", "label": {"ko": "하루 평균 생산량", "en": "daily throughput", "ru": "Среднее производство в день"}, "page": "startup2017__02_service_record__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "ru": "Общее число ÷ число дней. 5000 ÷ 274 ≈ 18,2 статьи."}}, {"id": "lab:concept/independent-events", "type": "Concept", "label": {"ko": "독립 사건의 곱셈 법칙", "en": "multiplication rule for independent events", "ru": "Правило умножения для независимых событий"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "math"], "match": [], "definition": {"ko": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "ru": "Вероятность того, что два независимых события произойдут вместе, равна произведению их вероятностей."}}, {"id": "lab:concept/redundancy", "type": "Concept", "label": {"ko": "이중화", "en": "redundancy", "ru": "Резервирование"}, "page": "startup2017__02_service_record__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data"], "match": [], "definition": {"ko": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "ru": "Один и тот же сервис работает на двух и более площадках, так что при остановке одной продолжает работать другая."}}, {"id": "lab:concept/margin-of-error", "type": "Concept", "label": {"ko": "오차범위", "en": "margin of error", "ru": "Погрешность"}, "page": "startup2017__02_service_record__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "ru": "1,96 × √(p(1−p)/n). Если выборка в 4 раза больше, погрешность уменьшается вдвое."}}, {"id": "lab:concept/sampling-bias", "type": "Concept", "label": {"ko": "표본 편향", "en": "sampling bias", "ru": "Смещение выборки"}, "page": "startup2017__02_service_record__index", "anchor": "#ai-check", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "ru": "Искажение, когда выборка не представляет всех, например опрос посетителей выставки."}}, {"id": "lab:concept/unit-economics", "type": "Concept", "label": {"ko": "단위 경제성", "en": "unit economics", "ru": "Юнит-экономика"}, "page": "startup2017__02_service_record__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "ru": "Способ оценки бизнес-модели через то, сколько приносит один клиент (посетитель)."}}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "ru": "Описательная статистика"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/probability", "type": "Topic", "label": {"ko": "확률", "en": "Probability", "ru": "Вероятность"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/availability", "type": "Topic", "label": {"ko": "가용성", "en": "Availability", "ru": "Доступность"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/confidence-interval", "type": "Topic", "label": {"ko": "신뢰구간", "en": "Confidence intervals", "ru": "Доверительный интервал"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/survey-design", "type": "Topic", "label": {"ko": "표본 설계", "en": "Survey design", "ru": "План выборки"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/business-model", "type": "Topic", "label": {"ko": "사업 모델", "en": "Business models", "ru": "Бизнес-модель"}, "page": "startup2017__02_service_record__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/mean-throughput", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/independent-events", "p": "lab:broader", "o": "lab:topic/probability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/redundancy", "p": "lab:broader", "o": "lab:topic/availability", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/margin-of-error", "p": "lab:broader", "o": "lab:topic/confidence-interval", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/sampling-bias", "p": "lab:broader", "o": "lab:topic/survey-design", "anchor": "#ai-check", "confidence": "medium"}, {"s": "lab:concept/unit-economics", "p": "lab:broader", "o": "lab:topic/business-model", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/02", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/mean-throughput"}, {"@id": "lab:concept/independent-events"}, {"@id": "lab:concept/redundancy"}, {"@id": "lab:concept/margin-of-error"}, {"@id": "lab:concept/sampling-bias"}, {"@id": "lab:concept/unit-economics"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/mean-throughput", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "하루 평균 생산량", "@language": "ko"}, {"@value": "daily throughput", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "전체 건수 ÷ 일수. 5,000 ÷ 274 ≈ 18.2건.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/independent-events", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "독립 사건의 곱셈 법칙", "@language": "ko"}, {"@value": "multiplication rule for independent events", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "서로 영향을 주지 않는 두 사건이 함께 일어날 확률은 두 확률의 곱.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/probability"}]}, {"@id": "lab:concept/redundancy", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "이중화", "@language": "ko"}, {"@value": "redundancy", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "같은 서비스를 두 곳 이상에서 돌려 한 곳이 멈춰도 이어지게 하는 설계.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/availability"}]}, {"@id": "lab:concept/margin-of-error", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "오차범위", "@language": "ko"}, {"@value": "margin of error", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "1.96 × √(p(1−p)/n). 표본이 4배가 되면 절반이 된다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/confidence-interval"}]}, {"@id": "lab:concept/sampling-bias", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 편향", "@language": "ko"}, {"@value": "sampling bias", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#ai-check", "skos:definition": [{"@value": "표본이 전체를 대표하지 못해 생기는 치우침. 박람회 방문자 설문 등.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/survey-design"}]}, {"@id": "lab:concept/unit-economics", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "단위 경제성", "@language": "ko"}, {"@value": "unit economics", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "고객(방문자) 한 명이 벌어 주는 돈으로 사업 모델을 따지는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/business-model"}]}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/probability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "확률", "@language": "ko"}, {"@value": "Probability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/availability", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "가용성", "@language": "ko"}, {"@value": "Availability", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/confidence-interval", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "신뢰구간", "@language": "ko"}, {"@value": "Confidence intervals", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/survey-design", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "표본 설계", "@language": "ko"}, {"@value": "Survey design", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/business-model", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "사업 모델", "@language": "ko"}, {"@value": "Business models", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__02_service_record__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Девять месяцев: создали, запустили, продали за границей — журнал проекта Money-Robo · 2017 Startup University | Лаборатория AHNBOAT", "number": "02", "series": "startup2017 — два текста 2017 года о стартап-программе", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean-throughput", "lab:concept/independent-events", "lab:concept/redundancy", "lab:concept/margin-of-error", "lab:concept/sampling-bias", "lab:concept/unit-economics"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/02_service_record/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сансун (2026). Девять месяцев: создали, запустили, продали за границей — журнал проекта Money-Robo · 2017 Startup University | Лаборатория AHNBOAT. startup2017 — две части о Startup University 2017, v1.0.", "title_ko": "만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 만들고, 돌리고, 바다 건너 팔아 본 9개월 — Money-Robo 사업 기록 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Автор · Ан Сансун (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · генеральный директор M-Robo</p>
+  <p class="privacy">Контакты, адрес, имена и даты рождения участников, суммы гранта и расходов, выручка и инвестиции, число сотрудников, номера заявок на интеллектуальную собственность, имена контрагентов и партнёров из исходных документов на этой странице не публикуются. Суммы в калькуляторе и доли удовлетворённости — учебные примерные значения.</p>
+  <p class="small"><a href="../">Оглавление startup2017</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">Репозиторий GitHub</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="record.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

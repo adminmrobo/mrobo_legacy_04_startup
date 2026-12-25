@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ru", "auto": true, "key": "mrobo_legacy_04_startup_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Инвестиционный помощник Money-Robo: отбор по инвестиционным правилам, текст пишет робот — 2017 Startup Univ. | Лаборатория AHNBOAT</title>
+<meta name="description" content="Представляем Money-Robo, инвестиционного помощника для частных инвесторов, разработанного M-Robo Co., Ltd. в рамках программы поддержки стартапов Startup University 2017 (коммерциализация стартап-идеи). Страница заново реализует в браузере процесс: отбор по правилам инвестирования → поиск событий → приоритизация → написание статей на корейском, английском и китайском.">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Инвестиционный помощник Money-Robo: отбор по правилам и текст от робота">
+<meta property="og:description" content="2017 Startup University · коммерциализация стартап-идеи. Отфильтруйте компании по трём условиям и посмотрите, как событие из отчётности превращается в статью.">
+<meta property="og:image" content="https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/assets/img/cover_01.webp">
+<link rel="stylesheet" href="../assets/lab.css">
+<style>
+.ez{display:inline-block;margin-top:6px;font-size:14px;color:#7a3fd6}
+.art{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff;margin:10px 0}
+.art h4{margin:0 0 6px;font-size:17px}
+.mail{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.mail .mh{background:var(--panel2);padding:8px 14px;font-size:13.5px;color:var(--muted)}
+.mail .mb{padding:4px 14px 12px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+table.t td.y{color:var(--good);font-weight:700}table.t td.n{color:var(--bad);font-weight:700}
+table.t tr.pass td:first-child{box-shadow:inset 4px 0 0 var(--good)}
+.tw{overflow:auto}
+.seg{display:inline-flex;border:1px solid #b9c1cc;border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;background:#fff;color:var(--ink);font-weight:600;padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=range]{width:220px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서","inLanguage":"ko","author":{"@type":"Person","name":"안상선","affiliation":"(주)M-Robo"},"about":["로봇저널리즘","투자 원칙","이벤트 추출","자동 기사 작성","창업선도대학 육성사업"],"isPartOf":{"@type":"CreativeWorkSeries","name":"M-Robo 레거시 04 · startup2017"},"url":"https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/"}
+</script>
+<!-- lab-kg:head -->
+<meta name="dc.title" content="Инвестиционный помощник Money-Robo: отбор по инвестиционным правилам, текст пишет робот — 2017 Startup Univ. | Лаборатория AHNBOAT">
+<meta name="dc.date" content="2026-12-20">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="startup2017 — два текста 2017 года о стартап-программе">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="progress"></div>
+<header class="topnav"><div class="wrap"><b>startup2017 · 01</b>
+<nav aria-label="Навигация по странице"><a href="#three">Кратко в трёх пунктах</a><a href="#project">Описание проекта</a><a href="#try">Попробовать сервис</a><a href="#s1">1 Правила</a><a href="#s2">2 События</a><a href="#s3">3 Отбор</a><a href="#s4">4 Статья</a><a href="#duel">Дуэль</a><a href="#kg">Указатель</a><a href="../">Оглавление</a></nav></div></header>
+
+<main class="wrap">
+<figure class="cover"><img src="../assets/img/cover_01.webp" width="1600" height="900" alt="Обложка: рядом с кипой документов отчётности проходят три кольца фильтра — зелёное, синее и золотое; наверх поднимаются только компании, прошедшие все три; сотрудники лаборатории собрались у карточек статей и экрана с письмами"></figure>
+
+<section class="hero" id="top">
+  <span class="kicker">Наследие M-Robo 04 · Программа Startup University 2017</span>
+  <h1>Инвестиционный помощник Money-Robo: отбор по правилам и текст от робота</h1>
+  <p class="sub">Инвестиционный помощник для частных инвесторов. Использует только надёжные данные отчётности, просматривает все ~2000 компаний и быстро, просто сообщает новости с помощью роботжурналистики.</p>
+  <div class="say" data-who="doc" data-face="doc_front">В 2017 году, на втором году существования компании, мы подали этот сервис на программу коммерциализации. Цель была одна: помочь частным инвесторам меньше ошибаться.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">Экран ниже работает по-настоящему. Введите отчётность вымышленной компании — и сразу получите проверку правил и статьи на трёх языках.</div>
+  <div class="say" data-who="fly" data-face="fly_point">Инвестиционная статья, написанная роботом… а если одна цифра окажется неверной, это же прямой убыток?</div>
+  <div class="say" data-who="robo" data-face="robo_coin">Человек не может за день просмотреть 2000 компаний. Кто быстрее, тот и в выигрыше.</div>
+</section>
+
+<section id="three">
+  <div class="three">
+    <h2 style="margin-top:0">Для тех, кто здесь впервые — страница в трёх пунктах</h2>
+    <ol>
+      <li><span class="tag">Что:</span> по цифрам отчётности компаний отбираем хорошие и находим заметные изменения (события), превращаем их в статьи и отправляем по почте.</li>
+      <li><span class="tag">Зачем:</span> у частных инвесторов не хватает знаний, времени и денег: простая информация не внушает доверия, а надёжная — слишком сложна.</li>
+      <li><span class="tag">На практике:</span> журналист получает черновик статьи, а инвестор — персональный отчёт, который приходит каждое утро.</li>
+    </ol>
+    <p class="small muted" style="margin:10px 0 0">Знать код или формулы не нужно. Достаточно нажимать кнопки и читать результат — и вы всё поймёте.</p>
+    <details class="abbr"><summary>Расшифровка английских сокращений на этой странице</summary>
+      <p>DART — электронная система раскрытия информации Финансовой надзорной службы Кореи · KIND — канал корпоративного раскрытия Корейской биржи · API — интерфейс для обмена данными между программами (Application Programming Interface) · %p — процентный пункт, разница между процентами</p>
+    </details>
+  </div>
+</section>
+
+<section id="project">
+  <h2>Описание проекта — что получили и до какого этапа довели</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Программа поддержки</h3>
+      <p><b>Startup University 2017 · коммерциализация стартап-идеи</b><br><span class="muted">Направление: технологии (технические специалисты)</span></p>
+      <p><b>Проект</b> Персонализированный сервис курирования для частных инвесторов на основе роботжурналистики — <b>Money-Robo</b></p>
+      <p><b>Срок</b> июль 2017 — март 2018</p>
+      <p><b>Достигнутый этап</b> разработан прототип сервиса → альфа-тестирование → подготовка к регистрации коммерческого сервиса</p>
+    </div>
+    <div class="box">
+      <h3>Что было создано тогда</h3>
+      <ol>
+        <li>Поисковый движок — сбор отчётности → извлечение событий → отбор. События разбиты на 126 категорий</li>
+        <li>Репортинг — задание точки зрения статьи → написание → рассылка по почте. Готовы статьи о результатах деятельности и доле владения, а также англоязычные и китайские версии</li>
+        <li>Поиск по инвестиционным правилам — отбор компаний, удовлетворяющих одновременно условиям роста, рентабельности и ликвидности (демонстрация чат-бота)</li>
+      </ol>
+    </div>
+  </div>
+  <div class="calm">Эта страница <b>описывает</b> тот сервис. Экран ниже заново реализует в браузере <b>порядок обработки, созданный тогда</b> (отбор по правилам → поиск событий → приоритизация → написание статьи). Названия компаний и цифры — вымышленные учебные данные.</div>
+  <div class="say" data-who="doc" data-face="doc_board">Этот проект дополняет одновременно выполнявшийся проект BigKinds (обучение робота-журналиста). Если там мы учились «писать статьи», то здесь мы превратили в сервис вопрос «кому и что писать».</div>
+</section>
+
+<section id="cast">
+  <h2>Персонажи</h2>
+  <div class="cast-row">
+    <figure><img data-sprite="doc_front" data-size="192" alt="Доктор" width="96" height="96"><figcaption>Доктор · объяснения и вердикты</figcaption></figure>
+    <figure><img data-sprite="asst_smile" data-size="192" alt="Ассистент Хару" width="96" height="96"><figcaption>Ассистент Хару · эксперименты и оглашение цифр</figcaption></figure>
+    <figure><img data-sprite="fly_clip" data-size="192" alt="Исследователь-дрозофила" width="96" height="96"><figcaption>Исследователь-дрозофила · сомневающаяся сторона</figcaption></figure>
+    <figure><img data-sprite="robo_smile" data-size="192" alt="АбаБот" width="96" height="96"><figcaption>АбаБот · уверенная сторона</figcaption></figure>
+    <figure><img data-sprite="sia_smile" data-size="192" alt="Стажёрка Сия" width="96" height="96"><figcaption>Стажёрка Сия · сводка</figcaption></figure>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Зачем понадобился этот сервис</h2>
+  <figure class="scene"><img src="../assets/img/scene_01_investor.webp" width="1200" height="800" loading="lazy" alt="Поздно вечером над горой газет и документов отчётности, обхватив голову руками, инвестор-работник получает от ассистента Хару одностраничный отчёт" onerror="this.parentNode.hidden=true"></figure>
+  <div class="grid3">
+    <div class="box soft"><h3>① Не хватает знаний</h3><p>Без базовых знаний о финансовой отчётности даже прочитав раскрытие, трудно понять, что хорошо, а что плохо.</p></div>
+    <div class="box soft"><h3>② Не хватает времени</h3><p>У работающего инвестора нет свободного времени, чтобы собирать и анализировать информацию. Компаний больше 2000.</p></div>
+    <div class="box soft"><h3>③ Не хватает денег</h3><p>Надёжные платные данные и профессиональные сервисы дороги, и для мелких инвесторов это становится бременем.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>Сервисы рекомендаций акций</h3><p>Их легко понять, но <b>нельзя доверять</b>.</p></div>
+    <div class="box"><h3>Специальная литература · первоисточники раскрытия</h3><p>Надёжно, но <b>сложно и долго</b>. Сведения о мелких и средних компаниях часто есть только в раскрытии.</p></div>
+  </div>
+  <div class="say" data-who="asst" data-face="asst_report">Поэтому цель была: «надёжные данные простыми словами и быстро». Эта дилемма подробнее разобрана в <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/01_dilemma/">части 01 о BigKinds</a> на цифрах.</div>
+</section>
+
+<section id="map">
+  <h2>Общая картина — путь одного раскрытия до статьи в вашем почтовом ящике</h2>
+  <div class="flow" role="list">
+    <div role="listitem"><b>Раскрытие</b>выручка, прибыль, денежные потоки, доли владения</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>1 Отбор по правилам</b>выполняются ли все три условия</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>2 Поиск событий</b>изменения вроде перехода в прибыль или резкого роста</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>3 Отбор</b>что публиковать первым: расстановка баллов</div><div class="arrow" aria-hidden="true">→</div>
+    <div role="listitem"><b>4 Статья</b>на трёх языках, под читателя</div>
+  </div>
+  <p class="small muted">Исходный замысел: часть «Поиск» отвечала за «сбор данных → извлечение событий → отбор событий», а часть «Репортинг» — за «задание точки зрения (ракурса) статьи → написание статьи». Первый шаг, отбор по правилам, был функцией чат-бота, находившего качественные компании.</p>
+</section>
+
+<section id="try">
+  <h2>Попробовать сервис — отчётность 12 вымышленных компаний за год <span class="stamp real">реальная работа</span></h2>
+  <div class="panel">
+    <p class="small">Названия компаний и цифры — вымышленные учебные данные (единица: 100 млн вон). Эксперименты 1–4 ниже работают вместе, на одних и тех же данных.</p>
+    <div class="tw"><table class="t" id="mr-data"></table></div>
+  </div>
+</section>
+
+<!-- 1단계 -->
+<section class="stage" id="s1">
+  <h2>Шаг 1 · Отбор хороших компаний по трём условиям <span class="tagline">Метод: проверка инвестиционных правил</span></h2>
+  <div class="say" data-who="doc" data-face="doc_think">Ситуация. Друг говорит: «Выручка у них выросла очень сильно!» и рекомендует компанию. Можно ли покупать, глядя только на выручку?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> Выручка может расти, а компания — терять деньги, или же в бухгалтерии есть прибыль, но реальные деньги не поступают.</p>
+      <p><b>Ограничение прежнего подхода</b> Рекомендации, опирающиеся лишь на одну цифру (выручку), просты, но легко приводят в ловушку.</p>
+      <p><b>Решение</b> Пропускаем компанию, только если выполнены <b>все</b> три условия. ① Рост: выросла ли выручка ② Рентабельность: получила ли компания прибыль от основной деятельности (операционную прибыль) ③ Ликвидность: поступают ли реальные деньги (денежный поток от операционной деятельности).</p>
+      <p class="muted">Проще говоря, это как выбирать магазин: смотреть, прибавилось ли покупателей, остаётся ли прибыль и действительно ли в кассе появляются деньги.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Стоит услышать «темп роста выручки» — и голова идёт кругом. Как это считать?</div>
+      <p><b>Если по школьной математике</b> — это тема «пропорции и проценты».</p>
+      <div class="formula">Темп роста (%) = (этот год − прошлый год) ÷ прошлый год × 100</div>
+      <table><tr><th>Часть</th><th>Как читать</th><th>Смысл</th></tr>
+        <tr><td>этот год − прошлый год</td><td>величина роста</td><td>насколько больше продали</td></tr>
+        <tr><td>÷ прошлый год</td><td>деление на прошлый год</td><td>во сколько раз выросло по сравнению с прошлым годом</td></tr>
+        <tr><td>× 100</td><td>умножить на сто</td><td>перевести в проценты</td></tr></table>
+      <p><b>Попробуйте посчитать</b> Выручка «Галамсоджэ»: прошлый год 41 млрд → этот год 56 млрд</p>
+      <p>(560 − 410) ÷ 410 × 100 = 150 ÷ 410 × 100 ≈ <b>36.6%</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Выросло на 15 млрд — это примерно треть от прошлогодней выручки, значит 36,6%. Посмотрим, совпадает ли значение в таблице.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — это как при покупке подержанной машины проверять и внешний вид (выручку), и расход топлива (прибыль), и реальный пробег (деньги).</div><div><b>В инвестиционном отчёте</b> компании, прошедшие все три условия, отмечаются как «кандидаты», а нарушенные условия тоже перечисляются.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">«Сэбом Косметикс»: выручка выросла на 57%, и прибыль положительная. Почему же она не проходит?</div>
+    <div class="say" data-who="robo" data-face="robo_chart">Раз выручка выросла на 57%, там и смотреть нечего. Ну выбьется одно условие — и ладно.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Посмотри на денежные статьи. Прибыль есть, а деньги не пришли. Выключи и включи карточки условий ниже.</div>
+    <div class="say" data-who="asst" data-face="asst_report">Результат при включённых всех трёх условиях. Порог роста тоже можно сдвигать.</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ① Проверка инвестиционных правил</h3>
+    <div class="row"><label><input type="checkbox" id="c1" checked> ① Рост</label><label><input type="checkbox" id="c2" checked> ② Рентабельность</label><label><input type="checkbox" id="c3" checked> ③ Ликвидность</label></div>
+    <div class="row"><label for="gth" class="small">Порог роста выручки</label><input type="range" id="gth" min="0" max="30" step="5" value="0"><b id="gth-v">0%</b> и выше</div>
+    <div id="mr-filter" aria-live="polite"></div>
+  </div>
+  <p><b>Пояснение</b> При включённых трёх условиях из 12 компаний остаётся <b id="pass-n">–</b>. Каждый раз, когда вы выключаете одно условие, проходящих компаний становится больше. Именно те компании, которые отсеивало выключенное условие, и есть ловушки.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Что эта цифра означает на практике: «прошла» не значит «стоит покупать», а значит «стоит присмотреться». Проверка не смотрит, дорога ли уже цена акции.</div>
+  <div class="limit"><b>Ограничение этого шага</b> Здесь смотрятся только цифры за один год. Компания, которая однажды показала хороший год, тоже пройдёт. Позже сервис был доработан так, чтобы показывать и тренд за несколько лет. Здесь мы сделали проще.</div>
+  <div class="quiz" data-answer="c" data-ok="맞아요. 이익은 났지만 영업활동 현금흐름이 마이너스라 ③ 유동성에서 떨어져요." data-no="표의 마지막 숫자, 현금흐름을 다시 보세요.">
+    <p class="q">Проверочный вопрос — какое условие не выполнила «Сэбом Косметикс»?</p>
+    <div class="opts"><button data-k="a">① Рост</button><button data-k="b">② Рентабельность</button><button data-k="c">③ Ликвидность</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Связь со следующим шагом — отобрав хорошие компании, переходим к поиску тех, у кого появилось «то, о чём сегодня стоит рассказать».</p>
+</section>
+
+<!-- 2단계 -->
+<section class="stage" id="s2">
+  <h2>Шаг 2 · Поиск «событий» в отчётности <span class="tagline">Метод: правила извлечения событий</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Ситуация. В день в раскрытии появляются сотни документов. Что журналист считает «новостью»?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> Раскрытие, где цифры немного изменились, — не новость. Читателю нужно знать «крупные изменения».</p>
+      <p><b>Ограничение прежнего подхода</b> Шаг 1 лишь отбирает хорошие компании, но не говорит, что произошло сегодня.</p>
+      <p><b>Решение</b> Для каждого вида изменения задаётся правило и присваивается имя «событие». Тогда мы создали 126 категорий, а здесь показаны 6 основных.</p>
+      <p class="muted">Проще говоря, как термометр: слово «жар» пишется только тогда, когда температура превышает 37,5 градуса.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Если доля выросла с 25% до 27,6%, на сколько процентов она выросла? На 2,6%?</div>
+      <p><b>Если по школьной математике</b> — это задача на различие между разностью процентов и относительным изменением.</p>
+      <div class="formula">Процентный пункт (%p) = этот год % − прошлый год %</div>
+      <table><tr><th>Правило</th><th>Название события</th></tr>
+        <tr><td>Операционная прибыль ≤ 0 → > 0</td><td>Переход в прибыль</td></tr>
+        <tr><td>Операционная прибыль > 0 → ≤ 0</td><td>Переход в убыток</td></tr>
+        <tr><td>Рост выручки ≥ 30% / падение ≤ −30%</td><td>Резкий рост / падение выручки</td></tr>
+        <tr><td>Рост операционной прибыли ≥ 50% (обе положительные)</td><td>Резкий рост прибыли</td></tr>
+        <tr><td>Изменение доли крупнейшего акционера ≥ 1 п.п.</td><td>Изменение доли владения</td></tr></table>
+      <p><b>Попробуйте посчитать</b> Доля крупнейшего акционера «Чаянэнерджи»: 25,0% → 27,6%</p>
+      <p>Разница: 27,6 − 25,0 = <b>2,6 п.п.</b><br>В относительных величинах: 2,6 ÷ 25,0 × 100 = <b>10,4%</b> прироста</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Обе цифры верны, но смысл разный. В статье стоит писать 2,6 п.п., чтобы не путаться.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — если оценка на экзамене выросла с 60 до 66, то «прибавилось 6 баллов» и «выросло на 10%» обе верны, но впечатление у слушателя разное.</div><div><b>В финансовых статьях</b> величины, которые уже выражены в %, как доли, ставки и доли рынка, пишем в п.п., а суммы, как выручка и прибыль, — в %.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Что будет, если порог резкого роста снизить с 30% до 10%?</div>
+    <div class="say" data-who="robo" data-face="robo_coin">Больше изменений — больше статей. Чем ниже порог, тем лучше.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Если называть «резким ростом» любое мелкое изменение, поверят ли читатели? Двигайте порог и смотрите на число событий.</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ② Список событий</h3>
+    <div class="row"><label for="evth" class="small">Порог резкого роста/падения выручки</label><input type="range" id="evth" min="10" max="50" step="5" value="30"><b id="evth-v">30%</b></div>
+    <div id="mr-events" aria-live="polite"></div>
+  </div>
+  <p><b>Пояснение</b> Понизив порог, вы увеличите число событий, но новые — в основном мелкие изменения. Если событий слишком много, становится важнее шаг 3 — отбор.</p>
+  <div class="limit"><b>Ограничение этого шага</b> Изменения, которых нет в правилах, пропускаются. Раскрытия без цифр, например судебные иски или контракты на поставку, требовали отдельных правил. Поэтому понадобилось 126 категорий.</div>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 금리·지분처럼 원래 %인 값의 차이는 %p로 써요." data-no="'퍼센트끼리의 차이'는 무엇이라고 불렀죠?">
+    <p class="q">Проверочный вопрос — ставка выросла с 3% до 3,5%. Какая формулировка подходит для статьи?</p>
+    <div class="opts"><button data-k="a">Выросла на 0,5%</button><button data-k="b">Выросла на 0,5 п.п.</button><button data-k="c">Выросла на 50%</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Связь со следующим шагом — события найдены, теперь определяем порядок, в каком стоит показать их в письме (одном письме).</p>
+</section>
+
+<!-- 3단계 -->
+<section class="stage" id="s3">
+  <h2>Шаг 3 · Расстановка «что важнее» по баллам <span class="tagline">Метод: баллы приоритета (скоринг)</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Ситуация. В одном письме помещаются только четыре статьи. Если событий двенадцать, что убрать?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> Разные события имеют разный вес. Переход в прибыль и небольшое изменение доли нельзя ставить в один ряд.</p>
+      <p><b>Ограничение прежнего подхода</b> Шаг 2 лишь присваивает имена событиям, но не определяет порядок.</p>
+      <p><b>Решение</b> Каждому типу события присваивается вес, и баллы считаются как вес, умноженный на величину изменения. Тогда вес и приоритет уточнялись опросами пользователей и тестами на рынке.</p>
+      <p class="muted">Проще говоря, как в приёмном покое: пациентов выстраивают по «степени тяжести × силе симптомов».</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_shock">Вес умножить на величину… Всего одно умножение, но почему так напряжённо?</div>
+      <p><b>Если по школьной математике</b> — это линейная функция вида y = a·x. a — вес, x — величина изменения.</p>
+      <div class="formula">Баллы отбора = вес × величина изменения (%) ÷ 10</div>
+      <table><tr><th>Событие</th><th>Вес</th></tr>
+        <tr><td>Переход в прибыль/убыток</td><td>3 (величина изменения принимается за 100)</td></tr>
+        <tr><td>Резкий рост/падение выручки, резкий рост прибыли</td><td>2</td></tr>
+        <tr><td>Изменение доли владения</td><td>1,5 (1 п.п. переводится в 20)</td></tr></table>
+      <p><b>Попробуйте посчитать</b></p>
+      <p>«Галамсоджэ», переход в прибыль: 3 × 100 ÷ 10 = <b>30</b><br>«Сэбом Косметикс», резкий рост выручки (57,1%): 2 × 57,1 ÷ 10 ≈ <b>11,4</b></p>
+      <div class="say" data-who="asst" data-face="asst_spark">Переход в прибыль набирает почти втрое больше баллов. Величина изменения ограничена сверху значением 100, чтобы одно событие не разрасталось слишком сильно.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — это как сортировать список дел по «важности × срочности».</div><div><b>В редакции</b> это перевод решения редактора о том, какие статьи пойдут в сегодняшний номер, в числа.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Что будет с порядком, если вес перехода в прибыль снизить с 3 до 1?</div>
+    <div class="say" data-who="robo" data-face="robo_calc">Вес — моё дело, порядок потом быстро пересчитаю.</div>
+    <div class="say" data-who="fly" data-face="fly_point">Если менять вес, то в письмо попадёт совсем другой набор компаний. Двигайте ползунок и смотрите на четыре строки сверху.</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ③ Порядок отбора (четыре верхние попадают в сегодняшнее письмо)</h3>
+    <div class="row"><label for="w-turn" class="small">Вес перехода в прибыль/убыток</label><input type="range" id="w-turn" min="1" max="4" step="0.5" value="3"><b id="w-turn-v">3</b></div>
+    <div id="mr-rank" aria-live="polite"></div>
+  </div>
+  <p><b>Пояснение</b> Вес — это предположение о том, что для ваших читателей важнее. Выглядит как число, но в нём есть человеческое суждение.</p>
+  <div class="say" data-who="doc" data-face="doc_judge">Что эта цифра означает на практике: балл 30 — это не «30% вероятности», а лишь порядковая позиция: «самое верхнее место в сегодняшнем письме».</div>
+  <div class="limit"><b>Ограничение этого шага</b> Читатель не знает, кто и как назначил веса. Поэтому тогда веса тоже корректировались по опросам и тестам на рынке (часть 02).</div>
+  <div class="quiz" data-answer="a" data-ok="맞아요. 2 × 40 ÷ 10 = 8이에요." data-no="무게 2 × 변화 크기 40 ÷ 10을 계산해 보세요.">
+    <p class="q">Проверочный вопрос — каков балл отбора для события «резкий рост выручки на 40%»?</p>
+    <div class="opts"><button data-k="a">8</button><button data-k="b">80</button><button data-k="c">40</button></div><p class="fb" role="status"></p></div>
+  <p class="small muted">Связь со следующим шагом — отобрали, что публиковать. Теперь определяем, кому и каким языком писать.</p>
+</section>
+
+<!-- 4단계 -->
+<section class="stage" id="s4">
+  <h2>Шаг 4 · Написание статьи под читателя <span class="tagline">Метод: задание точки зрения + заполнение шаблона</span></h2>
+  <div class="say" data-who="doc" data-face="doc_board">Ситуация. Можно ли отправить одно и то же сообщение о переходе в прибыль и журналисту-финансисту, и новичку-инвестору?</div>
+  <div class="grid2">
+    <div class="box why">
+      <h3>Зачем нужен этот метод</h3>
+      <p><b>Проблема</b> Журналисту нужны быстро цифры, а начинающему инвестору важно понять, что эти цифры значат.</p>
+      <p><b>Ограничение прежнего подхода</b> Если писать для каждого читателя вручную, 2000 компаний не охватить.</p>
+      <p><b>Решение</b> Для каждого события заготавливаются шаблоны предложений, и в них подставляются цифры. Сначала задаётся точка зрения (для кого, с каким сравнением), а для новичков добавляется пояснительное предложение. Тот же шаблон сделан и на английском, и на китайском.</p>
+      <p class="muted">Проще говоря, как один и тот же прогноз погоды детские и новостные передачи рассказывают разными словами.</p>
+    </div>
+    <div class="box mathbox">
+      <h3>Ассистент, который боится математических формул, спрашивает напрямую</h3>
+      <div class="say" data-who="asst" data-face="asst_firm">Если подставлять цифры в шаблон, то считать ничего не надо?</div>
+      <p><b>Если по школьной математике</b> — это подстановка в функцию. Подставляя значения в шаблон f(компания, событие), получаем предложение.</p>
+      <div class="formula">Статья = шаблон(тип события, точка зрения, язык) ← подстановка цифр компании</div>
+      <p><b>숫자로 한 번 해 보기</b> 틀 「{회사}의 영업이익이 지난해 {작년} 원에서 올해 {올해} 원으로 흑자로 돌아섰다.」에 가람소재(−12억, 8억)를 넣으면</p>
+      <p>「가람소재의 영업이익이 지난해 <b>-12억</b> 원에서 올해 <b>8억</b> 원으로 흑자로 돌아섰다.」</p>
+      <div class="say" data-who="asst" data-face="asst_spark">Вычислений нет, но ключевое — выбрать шаблон. Если выбрать не тот, получится странное предложение.</div>
+    </div>
+  </div>
+  <div class="daily"><div><b>В быту</b> — как SMS-уведомление «Ваша посылка прибудет в OO» — только имя и время подставляются в пустые места.</div><div><b>В инвестиционном отчёте</b> каждое утро в почтовый ящик подписчика приходят только статьи о его интересах.</div></div>
+  <div class="talk">
+    <div class="say" data-who="doc" data-face="doc_think">Что самое важное при переводе шаблона с корейского на английский?</div>
+    <div class="say" data-who="robo" data-face="robo_happy">Прогоним через переводчик — и готово. Просто поменяем слова.</div>
+    <div class="say" data-who="fly" data-face="fly_point">В английском нет единицы «эок» (100 млн вон). Проверьте, как меняются суммы в английской версии.</div>
+    <div class="say" data-who="asst" data-face="asst_report">В английской версии суммы пришлось пересчитать в миллиарды (billion). 800 млн вон — это 0.8 billion.</div>
+  </div>
+  <div class="panel"><h3>Экспериментальная панель ④ Утреннее письмо</h3>
+    <div class="row"><span class="small"><b>Точка зрения</b></span><div class="seg" id="v-seg"><button aria-pressed="true" data-v="easy">Начинающий инвестор</button><button aria-pressed="false" data-v="pro">Журналист-финансист</button></div>
+      <span class="small"><b>Язык</b></span><div class="seg" id="l-seg"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="zh">中文</button></div></div>
+    <div id="mr-mail" aria-live="polite"></div>
+  </div>
+  <p><b>Пояснение</b> Четыре события, отобранные на шаге 3, становятся статьями. Смена точки зрения добавляет или убирает пояснительные фразы, а смена языка меняет и обозначение единиц.</p>
+
+  <div class="aicheck" id="ai-check">
+    <b>Раздел проверки ИИ — проверьте предложения первой версии робота-журналиста</b>
+    <figure class="scene"><img src="../assets/img/scene_01_wrongword.webp" width="1200" height="800" loading="lazy" alt="Исследователь-дрозофила разглядывает через лупу одну красную строку статьи, вышедшей из принтера, а над головой АбаБота висит знак минуса, и он вытирает пот" onerror="this.parentNode.hidden=true"></figure>
+    <p>В первой версии все изменения прибыли описывались одним шаблоном роста в процентах. Ниже — предложение этого шаблона про «Галамсоджэ».</p>
+    <div class="art" id="bug-art"></div>
+    <div class="say" data-who="robo" data-face="robo_coin">Посчитал по формуле, всё верно. Ведь так?</div>
+    <p class="q"><b>Вопрос</b> Что здесь странно?</p>
+    <div class="quiz" data-answer="b" data-ok="맞아요. 작년 값이 음수(손실)이면 증가율 공식이 뜻을 잃어요. −166.7%가 '증가'라니, 숫자도 말도 틀렸죠. 그래서 흑자전환이라는 별도 사건과 틀을 만든 거예요." data-no="작년 영업이익의 부호(+, −)를 보세요. 음수로 나누면 어떻게 될까요?">
+      <div class="opts"><button data-k="a">Неверно назван компанией</button><button data-k="b">Переход из убытка в прибыль посчитан как рост в процентах</button><button data-k="c">Пропущена единица измерения суммы</button></div><p class="fb" role="status"></p></div>
+    <div class="say" data-who="fly" data-face="fly_magnify">Посчитать по формуле ещё не значит быть правым. Если базовое значение отрицательное, проценты использовать нельзя.</div>
+    <div class="say" data-who="doc" data-face="doc_judge">Даже текст, написанный ИИ или программой, нужно проверять: «верны ли допущения, правдоподобны ли цифры». Эта ловушка также встречается в сравнении трёх версий бота в <a href="https://adminmrobo.github.io/mrobo_legacy_03_bigkinds/bigkinds2017/03_newsbot/">части 03 о BigKinds</a>.</div>
+  </div>
+
+  <div class="limit"><b>Ограничение этого шага</b> События, которых нет в шаблонах, описать нельзя, а тексты получаются однообразными. Зато есть достоинство: не выдумываются слова, которых нет в цифрах исходного раскрытия.</div>
+  <details class="code"><summary>Замысел из кода того времени (знать необязательно)</summary>
+    <pre>if prev_op &lt;= 0 &lt; cur_op: template = "переход в прибыль"</pre><p>Если в прошлом году значение было ≤ 0, а в этом больше 0, вместо роста в процентах используется шаблон «переход в прибыль».</p></details>
+  <div class="quiz" data-answer="b" data-ok="맞아요. 틀은 정해진 숫자만 채우니 없는 사실을 지어내지 않아요." data-no="틀 채우기는 문장 모양이 정해져 있어요. 그 덕분에 생기는 장점은?">
+    <p class="q">Проверочный вопрос — какое главное преимущество метода заполнения шаблона?</p>
+    <div class="opts"><button data-k="a">Каждый текст получается новым</button><button data-k="b">Не выдумываются слова, которых нет в цифрах исходного раскрытия</button><button data-k="c">Можно писать о любом раскрытии</button></div><p class="fb" role="status"></p></div>
+</section>
+
+<section id="duel">
+  <h2>Дуэль — какие четыре места в сегодняшнем письме займёт каждый?</h2>
+  <div class="duel">
+    <div class="duel-head">
+      <div><img data-sprite="fly_point" data-size="192" alt="Исследователь-дрозофила" width="120" height="120"><div><b>Исследователь-дрозофила</b><br><span class="small">Сначала крупные известные компании</span></div><div class="score" id="d-fly">–</div></div>
+      <div class="vs">VS</div>
+      <div><img class="flip" data-sprite="robo_coin" data-size="192" alt="АбаБот" width="120" height="120"><div><b>АбаБот</b><br><span class="small">По убыванию баллов отбора</span></div><div class="score" id="d-robo">–</div></div>
+    </div>
+    <div class="say" data-who="fly" data-face="fly_point">Читатели читают новости о знакомых компаниях. Четыре крупнейших по капитализации — безопасный выбор.</div>
+    <div class="say" data-who="robo" data-face="robo_coin">У крупных компаний сегодня ничего особенного не случилось. Нужно ставить на тех, где изменения велики, иначе не заработаешь.</div>
+    <p class="small muted">Критерии оценки: из 12 вымышленных компаний сколько с «крупными изменениями» (переход в прибыль/убыток, рост/падение выручки ≥ 30%, рост прибыли ≥ 50%) попало в четыре места. Также считаем, сколько мелких и средних компаний попало в список.</p>
+    <button id="d-run">Показать результат</button>
+    <div id="d-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="summary">
+  <h2>Итог</h2>
+  <div class="box">
+    <ol>
+      <li>Отбираем компании, одновременно удовлетворяющие условиям роста, рентабельности и ликвидности (шаг 1).</li>
+      <li>По цифрам отчётности правилами находим события — переход в прибыль, резкий рост и т. п. (шаг 2), а порядок задаём по формуле «вес × величина изменения» (шаг 3).</li>
+      <li>Выбираем точку зрения и язык читателя, заполняем шаблоны цифрами, пишем статьи и отправляем по почте (шаг 4).</li>
+    </ol>
+    <p><b>Что это значит на практике</b> — сервис даёт не «акции, которые стоит купить», а «повод присмотреться». Решения и ответственность за инвестиции остаются за инвестором.</p>
+  </div>
+  <div class="box soft">
+    <h3>После проекта — в следующей части</h3>
+    <p>Часть 02 — это история о том, как сервис в течение 9 месяцев работал в реальных условиях, автоматически создал около 5000 статей, был протестирован у журналистов и пытался выйти на зарубежные рынки.</p>
+    <p><a class="btn" href="../02_service_record/">Часть 02 · Девять месяцев: разработка, запуск и попытки продажи</a></p>
+  </div>
+</section>
+
+<section id="outro">
+  <h2>Заключение</h2>
+  <div class="say" data-who="doc" data-face="doc_judge">Суть инвестиционного помощника — не «много», а «отбирать». Отсеиваем по правилам, выбираем по событиям и пишем под читателя.</div>
+  <div class="say" data-who="robo" data-face="robo_happy">Вы ставили на крупнейшие изменения — и на этот раз угадали. Но та статья с делением на отрицательное число… Даже не отбили вложения.</div>
+  <div class="say" data-who="fly" data-face="fly_coffee">Признаю: если смотреть только на крупные компании, пропустишь сегодняшние новости. Зато проверку цифр я оставлю за собой.</div>
+  <div class="say" data-who="asst" data-face="asst_smile">В следующей части расскажем, как этот сервис запускали, тестировали и пытались продавать.</div>
+  <div class="say" data-who="sia" data-face="sia_smile">Подведём итоги в четырёх шагах: отбор, поиск, выбор, написание. Спасибо за внимание.</div>
+</section>
+
+<section id="kg-table">
+  <h2>Понятия этой страницы</h2>
+  <table class="t">
+    <tr><th>понятие</th><th>На этой странице</th><th>Связанные понятия</th></tr>
+    <tr><td>Темп роста · проценты</td><td>Шаг 1 · Рост</td><td>Среднегодовой темп роста</td></tr>
+    <tr><td>Денежный поток от операционной деятельности</td><td>Шаг 1 · Ликвидность</td><td>Отчёт о движении денежных средств, качество прибыли</td></tr>
+    <tr><td>Процентный пункт</td><td>Шаг 2 · Изменение доли владения</td><td>Освещение ставок и доли рынка</td></tr>
+    <tr><td>Извлечение событий по правилам</td><td>Список событий шага 2</td><td>Поиск аномалий, событийное исследование</td></tr>
+    <tr><td>Взвешенный балл (скоринг)</td><td>Порядок отбора, шаг 3</td><td>Рекомендательная система, персонализация</td></tr>
+    <tr><td>Генерация текста на основе шаблонов</td><td>Написание статьи, шаг 4</td><td>Генеративное резюме, проверка галлюцинаций</td></tr>
+  </table>
+  <div class="hashtags"><span>#СтартапУниверситет</span><span>#КоммерциализацияСтартапа</span><span>#MoneyRobo</span><span>#ИнвестиционныйПомощник</span><span>#РоботЖурналистика</span><span>#ПереходВПрибыль</span><span>#ПроцентныйПункт</span><span>#M-Robo</span></div>
+</section>
+</main>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия и методы, упомянутые на этой странице. Ищите, нажимайте на пункты, чтобы увидеть связи, и возвращайтесь к тексту по ссылке «Перейти к объяснению».</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачайте указатель знаний вместе с источниками в файле. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и для объединения нескольких страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "startup2017__01_money_robo__index", "nodes": [{"id": "lab:concept/growth-rate", "type": "Concept", "label": {"ko": "증가율", "en": "growth rate", "ru": "Темп роста"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz"], "match": [], "definition": {"ko": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "ru": "(этот год − прошлый год) ÷ прошлый год × 100. Если значение прошлого года отрицательно, показатель теряет смысл."}}, {"id": "lab:concept/operating-cash-flow", "type": "Concept", "label": {"ko": "영업활동 현금흐름", "en": "operating cash flow", "ru": "Денежный поток от операционной деятельности"}, "page": "startup2017__01_money_robo__index", "anchor": "#s1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz"], "match": [], "definition": {"ko": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "ru": "Реальные поступления и выплаты денег от основной деятельности. Может отличаться от прибыли в бухгалтерии."}}, {"id": "lab:concept/percentage-point", "type": "Concept", "label": {"ko": "퍼센트포인트", "en": "percentage point", "ru": "Процентный пункт"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "definition": {"ko": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "ru": "Разность двух значений, выраженных в процентах. 25% → 27,6% — это 2,6 п.п."}}, {"id": "lab:concept/event-extraction", "type": "Concept", "label": {"ko": "규칙 기반 이벤트 추출", "en": "rule-based event extraction", "ru": "Извлечение событий по правилам"}, "page": "startup2017__01_money_robo__index", "anchor": "#s2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "data"], "match": [], "definition": {"ko": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "ru": "Присвоение имени событию по изменению цифр в соответствии с заданными правилами (переход в прибыль, ±30% и т. п.)."}}, {"id": "lab:concept/weighted-scoring", "type": "Concept", "label": {"ko": "가중 점수", "en": "weighted scoring", "ru": "Взвешенный балл"}, "page": "startup2017__01_money_robo__index", "anchor": "#s3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "biz"], "match": [], "definition": {"ko": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "ru": "Метод определения приоритета: вес события × величина изменения."}}, {"id": "lab:concept/template-nlg", "type": "Concept", "label": {"ko": "템플릿 기반 자연어 생성", "en": "template-based NLG", "ru": "Генерация текста на основе шаблонов"}, "page": "startup2017__01_money_robo__index", "anchor": "#s4", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "genai"], "match": [], "definition": {"ko": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "ru": "Метод написания статей: для каждого события есть шаблон предложения, в который подставляются цифры."}}, {"id": "lab:topic/financial-ratios", "type": "Topic", "label": {"ko": "재무비율 분석", "en": "Financial ratio analysis", "ru": "Анализ финансовых коэффициентов"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/descriptive-stats", "type": "Topic", "label": {"ko": "기술통계", "en": "Descriptive statistics", "ru": "Описательная статистика"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/information-extraction", "type": "Topic", "label": {"ko": "정보 추출", "en": "Information extraction", "ru": "Извлечение информации"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/recommender-systems", "type": "Topic", "label": {"ko": "추천 시스템", "en": "Recommender systems", "ru": "Рекомендательная система"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}, {"id": "lab:topic/robot-journalism", "type": "Topic", "label": {"ko": "로봇저널리즘", "en": "Robot journalism", "ru": "Роботжурналистика"}, "page": "startup2017__01_money_robo__index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": [], "match": []}], "edges": [{"s": "lab:concept/growth-rate", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/operating-cash-flow", "p": "lab:broader", "o": "lab:topic/financial-ratios", "anchor": "#s1", "confidence": "medium"}, {"s": "lab:concept/percentage-point", "p": "lab:broader", "o": "lab:topic/descriptive-stats", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/event-extraction", "p": "lab:broader", "o": "lab:topic/information-extraction", "anchor": "#s2", "confidence": "medium"}, {"s": "lab:concept/weighted-scoring", "p": "lab:broader", "o": "lab:topic/recommender-systems", "anchor": "#s3", "confidence": "medium"}, {"s": "lab:concept/template-nlg", "p": "lab:broader", "o": "lab:topic/robot-journalism", "anchor": "#s4", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/"}, "@graph": [{"@id": "urn:lab:page/01", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "schema:dateCreated": "2026-12-20", "schema:version": "1.0", "dct:isPartOf": "startup2017 — 2017년 창업선도대학 두 편", "schema:about": [{"@id": "lab:concept/growth-rate"}, {"@id": "lab:concept/operating-cash-flow"}, {"@id": "lab:concept/percentage-point"}, {"@id": "lab:concept/event-extraction"}, {"@id": "lab:concept/weighted-scoring"}, {"@id": "lab:concept/template-nlg"}], "schema:educationalLevel": "입문~중급", "dct:source": []}, {"@id": "lab:concept/growth-rate", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "증가율", "@language": "ko"}, {"@value": "growth rate", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "(올해 − 작년) ÷ 작년 × 100. 작년 값이 음수이면 뜻을 잃는다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/operating-cash-flow", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "영업활동 현금흐름", "@language": "ko"}, {"@value": "operating cash flow", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s1", "skos:definition": [{"@value": "본업으로 실제 들어오고 나간 현금. 장부상 이익과 다를 수 있다.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/financial-ratios"}]}, {"@id": "lab:concept/percentage-point", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "퍼센트포인트", "@language": "ko"}, {"@value": "percentage point", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "퍼센트로 나타낸 두 값의 차이. 25%→27.6%는 2.6%p.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/descriptive-stats"}]}, {"@id": "lab:concept/event-extraction", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "규칙 기반 이벤트 추출", "@language": "ko"}, {"@value": "rule-based event extraction", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s2", "skos:definition": [{"@value": "정해 둔 규칙(흑자전환, ±30% 등)으로 숫자 변화에 사건 이름을 붙이는 일.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/information-extraction"}]}, {"@id": "lab:concept/weighted-scoring", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "가중 점수", "@language": "ko"}, {"@value": "weighted scoring", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s3", "skos:definition": [{"@value": "사건 무게 × 변화 크기로 우선순위를 정하는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/recommender-systems"}]}, {"@id": "lab:concept/template-nlg", "@type": ["lab:Concept", "skos:Concept"], "skos:prefLabel": [{"@value": "템플릿 기반 자연어 생성", "@language": "ko"}, {"@value": "template-based NLG", "@language": "en"}], "lab:level": 2, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#s4", "skos:definition": [{"@value": "사건마다 문장 틀을 두고 숫자를 대입해 기사를 쓰는 방법.", "@language": "ko"}], "skos:broader": [{"@id": "lab:topic/robot-journalism"}]}, {"@id": "lab:topic/financial-ratios", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "재무비율 분석", "@language": "ko"}, {"@value": "Financial ratio analysis", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/descriptive-stats", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "기술통계", "@language": "ko"}, {"@value": "Descriptive statistics", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/information-extraction", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "정보 추출", "@language": "ko"}, {"@value": "Information extraction", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/recommender-systems", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "추천 시스템", "@language": "ko"}, {"@value": "Recommender systems", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}, {"@id": "lab:topic/robot-journalism", "@type": ["lab:Topic", "skos:Concept"], "skos:prefLabel": [{"@value": "로봇저널리즘", "@language": "ko"}, {"@value": "Robot journalism", "@language": "en"}], "lab:level": 3, "lab:page": "startup2017__01_money_robo__index", "lab:anchor": "#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Инвестиционный помощник Money-Robo: отбор по инвестиционным правилам, текст пишет робот — 2017 Startup Univ. | Лаборатория AHNBOAT", "number": "01", "series": "startup2017 — два текста 2017 года о стартап-программе", "date": "2026-12-20", "version": "1.0", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/growth-rate", "lab:concept/operating-cash-flow", "lab:concept/percentage-point", "lab:concept/event-extraction", "lab:concept/weighted-scoring", "lab:concept/template-nlg"], "basedOn": [], "educationalLevel": "입문~중급", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/mrobo_legacy_04_startup/startup2017/01_money_robo/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан С. (2026). Инвестиционный помощник Money-Robo: отбор по инвестиционным правилам, текст пишет робот — 2017 Startup Univ. | Лаборатория AHNBOAT. startup2017 — два текста 2017 года о стартап-программе, v1.0.", "title_ko": "투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실", "series_ko": "startup2017 — 2017년 창업선도대학 두 편", "suggestedCitation_ko": "안상선 (2026). 투자 원칙으로 거르고, 로봇이 써 준다 — Money-Robo 투자비서 · 2017 창업선도대학 | AHNBOAT 연구실. startup2017 — 2017년 창업선도대학 두 편, v1.0.", "language": ["ru"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p>Автор · Ан Сансун (<a href="https://www.ahnboat.xyz">ahnboat.xyz</a>) · генеральный директор M-Robo</p>
+  <p class="privacy">Контакты, адрес места ведения деятельности, имена и даты рождения участников, сумма расходов и гранта, выручка, инвестиции и финансы, численность сотрудников, номера заявок на интеллектуальную собственность и названия контрагентов, которые были в исходном бизнес-документе, на этой странице не публикуются. Названия компаний и цифры — вымышленные учебные данные, не относящиеся к реальным компаниям, и не являются инвестиционной рекомендацией.</p>
+  <p class="small"><a href="../">Оглавление startup2017</a> · <a href="https://github.com/adminmrobo/mrobo_legacy_04_startup">Репозиторий GitHub</a></p>
+</div></footer>
+
+<script src="../assets/lab.js"></script>
+<script src="moneyrobo.js"></script>
+<script src="page.js"></script>
+<!-- lab-kg:script -->
+<script src="../../kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
